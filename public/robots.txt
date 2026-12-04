@@ -2,4 +2,4 @@ User-agent: *
 Disallow: /warranty/
 Allow: /
 
-Sitemap: https://elsadek-alumetal.com/sitemap-index.xml
+Sitemap: https://elsadek-alumetal-web.pages.dev/sitemap-index.xml

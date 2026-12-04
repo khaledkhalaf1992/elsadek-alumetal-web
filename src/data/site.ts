@@ -1,7 +1,7 @@
 export const SITE = {
   name: 'الصادق للألوميتال',
   tagline: 'تصميم وتنفيذ مطابخ الألوميتال والشبابيك والـ UPVC بأعلى معايير الدقة في المنصورة والدقهلية',
-  domain: 'https://elsadek-alumetal.com',
+  domain: 'https://elsadek-alumetal-web.pages.dev',
   location: 'المنصورة، الدقهلية، مصر',
   serviceAreas: [
     'المنصورة',

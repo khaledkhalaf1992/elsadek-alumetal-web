@@ -10,13 +10,23 @@ interface Props {
   title: string;
   description: string;
   canonicalPath?: string;
+  ogImage?: string;
   faqs?: FAQItem[];
   breadcrumbs?: { name: string; url: string }[];
   noindex?: boolean;
 }
 
-const { title, description, canonicalPath = Astro.url.pathname, faqs = [], breadcrumbs = [], noindex = false } = Astro.props;
+const {
+  title,
+  description,
+  canonicalPath = Astro.url.pathname,
+  ogImage = '/images/kitchens/kitchen-wood-white-led-bar.jpg',
+  faqs = [],
+  breadcrumbs = [],
+  noindex = false,
+} = Astro.props;
 const canonicalUrl = new URL(canonicalPath, SITE.domain).toString();
+const ogImageUrl = new URL(ogImage, SITE.domain).toString();
 
 const localBusinessSchema = {
   '@context': 'https://schema.org',
@@ -83,10 +93,13 @@ const breadcrumbSchema =
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonicalUrl} />
 <meta property="og:site_name" content={SITE.name} />
+<meta property="og:image" content={ogImageUrl} />
+<meta property="og:image:alt" content={title} />
 
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImageUrl} />
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

@@ -3,7 +3,7 @@ import tailwind from '@astrojs/tailwind';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://elsadek-alumetal.com',
+  site: 'https://elsadek-alumetal-web.pages.dev',
   integrations: [
     tailwind(),
     sitemap({
