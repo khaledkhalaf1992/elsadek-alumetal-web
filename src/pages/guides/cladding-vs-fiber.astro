@@ -4,35 +4,39 @@ import FAQSection from '../../components/FAQSection.astro';
 
 const faqs = [
   {
-    q: 'هل الكلادينج بيتقشر مع البخار والحرارة؟',
-    a: 'الكلادينج الأصلي (المكون من طبقتين ألومنيوم وبينهما حشو بولي إيثيلين) لا يتقشر ولا يتأثر ببخار المطبخ أو الرطوبة عند تركيبه بقطاعات وإكسسوارات جيدة.',
+    q: 'ما الفرق بين كلادينج الدواخل والكلادينج الكامل والكلادينج الطري ضد الكسر؟',
+    a: 'الكلادينج يتوفر بسماكات وأنواع مختلفة: هناك كلادينج مخصص للدواخل والخلفيات، وكلادينج للمطبخ بالكامل (ضلف وجوانب بسماكات 3–4 مم)، وهناك الكلادينج الطري ضد الكسر وهو أعلى سعراً ويتميز بمرونة تمتص الصدمات ولا تتشقق أو تنكسر.',
   },
   {
-    q: 'أيهما أغلى: الكلادينج أم الفايبر؟',
-    a: 'الكلادينج أغلى نسبياً من الفايبر العادي لأنه يعطي مظهراً أفخم وأملس ومقاومة أعلى للخدش والحرارة.',
+    q: 'ما هي أعلى وأغلى خامة للمطابخ؟',
+    a: 'شيت الألومنيوم الكامل (Aluminum Sheet) هو الأغلى والأعلى متانةً وصلابةً لأنه مصنوع بالكامل من الألومنيوم الخالص بدون حشو، ولا يتأثر بالحرارة المباشرة أو المياه ويعيش لعقود.',
+  },
+  {
+    q: 'متى نختار الدبل فايبر؟',
+    a: 'الدبل فايبر خيار اقتصادي خفيف الوزن ومقاوم للماء، مناسب لمن يبحث عن مطبخ عملي بميزانية موفرة.',
   },
 ];
 ---
 
 <BaseLayout
-  title="إيه الفرق بين الكلادينج والفايبر في المطابخ؟ | دليل الصادق للألوميتال"
-  description="مقارنة شاملة بين مطابخ الكلادينج والفايبر من حيث السعر، المتانة، مقاومة الحرارة، التنظيف، والألوان لاختيار الأفضل لمطبخك."
+  title="الفرق بين الكلادينج الطري وشيت الألومنيوم والفايبر في المطابخ | الصادق للألوميتال"
+  description="مقارنة دقيقة لخامات مطابخ الألوميتال في مصر: شيت الألومنيوم الكامل، الكلادينج الطري ضد الكسر، كلادينج الدواخل والكامل، والدبل فايبر."
   faqs={faqs}
   breadcrumbs={[
     { name: 'الرئيسية', url: '/' },
     { name: 'أدلة المقارنة', url: '/guides' },
-    { name: 'الفرق بين الكلادينج والفايبر', url: '/guides/cladding-vs-fiber' },
+    { name: 'مقارنة خامات المطابخ', url: '/guides/cladding-vs-fiber' },
   ]}
 >
   <article class="py-16">
     <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-10">
       <header class="space-y-4 border-b border-ivory-300/80 pb-8">
-        <span class="text-xs font-bold text-bronze-600">دليل اختيار خامات المطابخ</span>
+        <span class="text-xs font-bold text-bronze-600">دليل اختيار خامات المطابخ في مصر</span>
         <h1 class="text-3xl sm:text-5xl font-black text-charcoal-900 leading-tight">
-          إيه الفرق بين <span class="text-gradient-bronze">الكلادينج والفايبر</span> في المطابخ الألوميتال؟
+          الفرق بين <span class="text-gradient-bronze">الكلادينج الطري وشيت الألومنيوم والفايبر</span>
         </h1>
         <p class="text-base text-charcoal-700 leading-relaxed">
-          ده أكتر سؤال بيتسأل قبل تفصيل أي مطبخ ألوميتال. الاتنين ممتازين في مقاومة المياه والحشرات، لكن الفرق الحقيقي في الشكل النهائي، التحمل، والميزانية.
+          قبل تفصيل مطبخك، لازم تعرف إن خامات المطابخ الألوميتال مش نوع واحد. فيه تفاوت واضح في السماكة، التحمل، والسعر بين شيت الألومنيوم الخالص، الكلادينج الطري ضد الكسر، الكلادينج القياسي (للدواخل أو كامل)، والفايبر.
         </p>
       </header>
 
@@ -40,31 +44,36 @@ const faqs = [
         <table class="w-full text-right text-sm">
           <thead class="bg-ivory-100 text-bronze-600 border-b border-ivory-300/80">
             <tr>
-              <th class="p-4 font-bold">وجه المقارنة</th>
-              <th class="p-4 font-bold">الكلادينج (Cladding)</th>
-              <th class="p-4 font-bold">الفايبر (Fiber)</th>
+              <th class="p-4 font-bold">الخامة</th>
+              <th class="p-4 font-bold">التركيب والسماكة</th>
+              <th class="p-4 font-bold">أهم المميزات</th>
+              <th class="p-4 font-bold">الفئة السعرية</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-ivory-200 text-charcoal-800">
             <tr>
-              <td class="p-4 font-bold text-charcoal-900">المظهر والتشطيب</td>
-              <td class="p-4">أملس وفخم جداً (مط أو لامع) يشبه المطابخ المودرن المستوردة</td>
-              <td class="p-4">مظهر عملي بسيط بتمويجة خفيفة</td>
+              <td class="p-4 font-bold text-charcoal-900">شيت الألومنيوم الكامل</td>
+              <td class="p-4">لوح ألومنيوم خالص بالكامل بدون حشو بلاستيكي</td>
+              <td class="p-4">أعلى متانة وصلابة، لا يتأثر بالحرارة المباشرة أو المياه</td>
+              <td class="p-4 font-bold text-bronze-600">الأعلى والأغلى</td>
             </tr>
             <tr>
-              <td class="p-4 font-bold text-charcoal-900">مقاومة الحرارة والخدش</td>
-              <td class="p-4">عالية جداً بفضل طبقة الألومنيوم والدهان الحراري</td>
-              <td class="p-4">جيدة لكنها أقل في مقاومة الخدش الحاد</td>
+              <td class="p-4 font-bold text-charcoal-900">كلادينج طري ضد الكسر</td>
+              <td class="p-4">طبقتين ألومنيوم + حشو مرن بسماكة عالية</td>
+              <td class="p-4">يمتص الصدمات ولا ينكسر أو يتشقق، ألوان مودرن أملس</td>
+              <td class="p-4 font-bold text-charcoal-900">فوق المتوسط</td>
             </tr>
             <tr>
-              <td class="p-4 font-bold text-charcoal-900">سهولة التنظيف</td>
-              <td class="p-4">سريع التنظيف بممسحة واحدة ولا يمتص الدهون</td>
-              <td class="p-4">سهل التنظيف ومقاوم للماء</td>
+              <td class="p-4 font-bold text-charcoal-900">كلادينج قياسي (دواخل / كامل)</td>
+              <td class="p-4">سماكات متعددة (للدواخل فقط أو للمطبخ بالكامل)</td>
+              <td class="p-4">شكل عصري أنيق، سهل التنظيف، مقاوم للرطوبة</td>
+              <td class="p-4">متوسط</td>
             </tr>
             <tr>
-              <td class="p-4 font-bold text-charcoal-900">التكلفة</td>
-              <td class="p-4">فئة متوسطة إلى فاخرة</td>
-              <td class="p-4">اقتصادي وموفر للميزانية</td>
+              <td class="p-4 font-bold text-charcoal-900">الدبل فايبر (Fiber)</td>
+              <td class="p-4">ألواح فايبر/PVC مزدوجة الوجه</td>
+              <td class="p-4">خفيف الوزن على المفصلات، مقاوم للماء 100%</td>
+              <td class="p-4 text-sage-700 font-bold">اقتصادي</td>
             </tr>
           </tbody>
         </table>
@@ -73,11 +82,11 @@ const faqs = [
       <div class="showroom-card rounded-2xl p-6 sm:p-8 border-bronze-400/40 space-y-4">
         <h2 class="text-xl font-extrabold text-charcoal-900">الخلاصة: تختار إيه لمطبخك؟</h2>
         <p class="text-sm text-charcoal-700 leading-relaxed">
-          لو بتجهز شقة العمر وعاوز شكل مودرن مط (زي الكشمير أو الرمادي الفحمي) وعمر افتراضي أطول، اختار <strong class="text-bronze-600">الكلادينج</strong>. ولو عاوز مطبخ عملي بميزانية اقتصادية أو لشقة إيجار، <strong class="text-charcoal-900">الفايبر</strong> هيؤدي الغرض بكفاءة.
+          لو بتدور على <strong class="text-charcoal-900">أعلى متانة وعمر افتراضي</strong> بدون تنازل، اختار <strong class="text-bronze-600">شيت الألومنيوم الكامل</strong>. ولو بتدور على <strong class="text-charcoal-900">المظهر المودرن الأملس مع أمان ضد الصدمات</strong>، فالـ <strong class="text-bronze-600">كلادينج الطري ضد الكسر</strong> هو الاختيار الأفضل. أما للميزانيات الاقتصادية أو التقفيل الداخلي، فـ <strong class="text-charcoal-900">كلادينج الدواخل أو الدبل فايبر</strong> خيار عملي جداً.
         </p>
         <div class="flex flex-wrap gap-3 pt-2">
           <a href="/design-3d" class="rounded-xl bg-bronze-500 px-5 py-3 text-sm font-bold text-white hover:bg-bronze-600 transition">
-            شوف مطبخك 3D بالخامتين قبل الاختيار ←
+            شوف مطبخك 3D واختر الخامة المناسبة ←
           </a>
           <a href="/kitchens" class="rounded-xl border border-ivory-300 bg-white px-5 py-3 text-sm font-bold text-charcoal-900">
             صفحة مطابخ الألوميتال
