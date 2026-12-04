@@ -12,9 +12,10 @@ interface Props {
   canonicalPath?: string;
   faqs?: FAQItem[];
   breadcrumbs?: { name: string; url: string }[];
+  noindex?: boolean;
 }
 
-const { title, description, canonicalPath = Astro.url.pathname, faqs = [], breadcrumbs = [] } = Astro.props;
+const { title, description, canonicalPath = Astro.url.pathname, faqs = [], breadcrumbs = [], noindex = false } = Astro.props;
 const canonicalUrl = new URL(canonicalPath, SITE.domain).toString();
 
 const localBusinessSchema = {
@@ -73,6 +74,7 @@ const breadcrumbSchema =
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <title>{title}</title>
 <meta name="description" content={description} />
+{noindex && <meta name="robots" content="noindex, nofollow" />}
 <link rel="canonical" href={canonicalUrl} />
 
 <meta property="og:type" content="website" />

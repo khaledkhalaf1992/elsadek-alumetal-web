@@ -6,7 +6,9 @@ export default defineConfig({
   site: 'https://elsadek-alumetal.com',
   integrations: [
     tailwind(),
-    sitemap(),
+    sitemap({
+      filter: (page) => !page.includes('/warranty/'),
+    }),
   ],
   output: 'static',
   build: {

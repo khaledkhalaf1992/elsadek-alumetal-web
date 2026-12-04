@@ -10,15 +10,16 @@ interface Props {
   description: string;
   faqs?: FAQItem[];
   breadcrumbs?: { name: string; url: string }[];
+  noindex?: boolean;
 }
 
-const { title, description, faqs = [], breadcrumbs = [] } = Astro.props;
+const { title, description, faqs = [], breadcrumbs = [], noindex = false } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="ar" dir="rtl">
   <head>
-    <SEOHead title={title} description={description} faqs={faqs} breadcrumbs={breadcrumbs} />
+    <SEOHead title={title} description={description} faqs={faqs} breadcrumbs={breadcrumbs} noindex={noindex} />
   </head>
   <body class="min-h-screen flex flex-col bg-ivory-50 text-charcoal-900">
     <Header />
