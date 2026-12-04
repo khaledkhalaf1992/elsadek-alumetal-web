@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Request3DForm from '../components/Request3DForm.astro';
+import FAQSection from '../components/FAQSection.astro';
+
+const faqs = [
+  {
+    q: 'ليه الألوميتال أفضل للعيادات والصيدليات من الخشب؟',
+    a: 'البيئة الطبية تحتاج تعقيم مستمر بمطهرات ومياه، والخشب يتأثر بالرطوبة وينتفخ. الألوميتال والكلادينج والزجاج السيكوريت يتحملون التعقيم اليومي ويعيشون سنوات بنفس الشكل.',
+  },
+  {
+    q: 'هل بتلتزموا بموعد تسليم محدد عشان افتتاح الصيدلية أو العيادة؟',
+    a: 'نعم، نضع جدولاً زمنياً واضحاً للتصنيع والتركيب قبل بدء العمل لضمان عدم تأخير الافتتاح.',
+  },
+];
+---
+
+<BaseLayout
+  title="تشطيب صيدليات وعيادات ومحلات تجارية بوحدات ألوميتال | الصادق للألوميتال"
+  description="تصميم وتنفيذ وحدات وأدراج الصيدليات، دواليب التعقيم للعيادات، وواجهات وقواطيع الألوميتال والسيكوريت للأنشطة التجارية في المنصورة والدقهلية."
+  faqs={faqs}
+  breadcrumbs={[
+    { name: 'الرئيسية', url: '/' },
+    { name: 'تشطيب صيدليات وعيادات', url: '/commercial-fitout' },
+  ]}
+>
+  <section class="bg-grid-architectural py-16 lg:py-24 border-b border-aluminum-300/10">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl space-y-5">
+        <span class="inline-block rounded-full bg-amber-500/10 border border-amber-400/30 px-3.5 py-1 text-xs font-bold text-amber-400">
+          حلول الأنشطة التجارية والطبية (B2B)
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-black text-white leading-tight">
+          تشطيب <span class="text-gradient-gold">صيدليات وعيادات ومحلات</span> بوحدات ألوميتال طبية وعصرية
+        </h1>
+        <p class="text-base sm:text-lg text-aluminum-300 leading-relaxed">
+          نصمم وننفذ وحدات العرض، أدراج الأدوية، كاونترات الاستقبال، والقواطيع الزجاجية والألوميتال بأعلى معايير النظافة والمتانة وسرعة التسليم في المنصورة والدقهلية.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid gap-6 md:grid-cols-3">
+      <div class="glass-card rounded-2xl p-6 space-y-3">
+        <h2 class="text-xl font-extrabold text-white">تجهيز الصيدليات</h2>
+        <p class="text-sm text-aluminum-300 leading-relaxed">
+          أدراج أدوية بتقسيمات ذكية ومجاري ثقيلة، أرفف عرض مضاءة، ومخزن خلفي منظم يتحمل الاستخدام المكثف.
+        </p>
+      </div>
+      <div class="glass-card rounded-2xl p-6 space-y-3">
+        <h2 class="text-xl font-extrabold text-white">العيادات والمعامل الطبية</h2>
+        <p class="text-sm text-aluminum-300 leading-relaxed">
+          وحدات تعقيم وأرشفة محكمة الغلق لمنع الأتربة، سهلة التطهير، ومقاومة للمواد الكيميائية والرطوبة.
+        </p>
+      </div>
+      <div class="glass-card rounded-2xl p-6 space-y-3">
+        <h2 class="text-xl font-extrabold text-white">المحلات والمكاتب الإدارية</h2>
+        <p class="text-sm text-aluminum-300 leading-relaxed">
+          واجهات ألوميتال وزجاج سيكوريت، فاترينات عرض، وقواطيع مكتبية عازلة للصوت بمظهر احترافي.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-obsidian-900 border-t border-aluminum-300/10">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <Request3DForm defaultService="تشطيب صيدلية / عيادة / نشاط تجاري" />
+    </div>
+  </section>
+
+  <FAQSection faqs={faqs} />
+</BaseLayout>

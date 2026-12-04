@@ -1,0 +1,91 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FAQSection from '../../components/FAQSection.astro';
+
+const faqs = [
+  {
+    q: 'هل الكلادينج بيتقشر مع البخار والحرارة؟',
+    a: 'الكلادينج الأصلي (المكون من طبقتين ألومنيوم وبينهما حشو بولي إيثيلين) لا يتقشر ولا يتأثر ببخار المطبخ أو الرطوبة عند تركيبه بقطاعات وإكسسوارات جيدة.',
+  },
+  {
+    q: 'أيهما أغلى: الكلادينج أم الفايبر؟',
+    a: 'الكلادينج أغلى نسبياً من الفايبر العادي لأنه يعطي مظهراً أفخم وأملس ومقاومة أعلى للخدش والحرارة.',
+  },
+];
+---
+
+<BaseLayout
+  title="إيه الفرق بين الكلادينج والفايبر في المطابخ؟ | دليل الصادق للألوميتال"
+  description="مقارنة شاملة بين مطابخ الكلادينج والفايبر من حيث السعر، المتانة، مقاومة الحرارة، التنظيف، والألوان لاختيار الأفضل لمطبخك."
+  faqs={faqs}
+  breadcrumbs={[
+    { name: 'الرئيسية', url: '/' },
+    { name: 'أدلة المقارنة', url: '/guides' },
+    { name: 'الفرق بين الكلادينج والفايبر', url: '/guides/cladding-vs-fiber' },
+  ]}
+>
+  <article class="py-16">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-10">
+      <header class="space-y-4 border-b border-aluminum-300/10 pb-8">
+        <span class="text-xs font-bold text-gold-400">دليل اختيار خامات المطابخ</span>
+        <h1 class="text-3xl sm:text-5xl font-black text-white leading-tight">
+          إيه الفرق بين <span class="text-gradient-gold">الكلادينج والفايبر</span> في المطابخ الألوميتال؟
+        </h1>
+        <p class="text-base text-aluminum-300 leading-relaxed">
+          ده أكتر سؤال بيتسأل قبل تفصيل أي مطبخ ألوميتال. الاتنين ممتازين في مقاومة المياه والحشرات، لكن الفرق الحقيقي في الشكل النهائي، التحمل، والميزانية.
+        </p>
+      </header>
+
+      <div class="overflow-x-auto glass-card rounded-2xl">
+        <table class="w-full text-right text-sm">
+          <thead class="bg-obsidian-950 text-gold-400 border-b border-aluminum-300/10">
+            <tr>
+              <th class="p-4 font-bold">وجه المقارنة</th>
+              <th class="p-4 font-bold">الكلادينج (Cladding)</th>
+              <th class="p-4 font-bold">الفايبر (Fiber)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-aluminum-300/10 text-aluminum-200">
+            <tr>
+              <td class="p-4 font-bold text-white">المظهر والتشطيب</td>
+              <td class="p-4">أملس وفخم جداً (مط أو لامع) يشبه المطابخ المودرن المستوردة</td>
+              <td class="p-4">مظهر عملي بسيط بتمويجة خفيفة</td>
+            </tr>
+            <tr>
+              <td class="p-4 font-bold text-white">مقاومة الحرارة والخدش</td>
+              <td class="p-4">عالية جداً بفضل طبقة الألومنيوم والدهان الحراري</td>
+              <td class="p-4">جيدة لكنها أقل في مقاومة الخدش الحاد</td>
+            </tr>
+            <tr>
+              <td class="p-4 font-bold text-white">سهولة التنظيف</td>
+              <td class="p-4">سريع التنظيف بممسحة واحدة ولا يمتص الدهون</td>
+              <td class="p-4">سهل التنظيف ومقاوم للماء</td>
+            </tr>
+            <tr>
+              <td class="p-4 font-bold text-white">التكلفة</td>
+              <td class="p-4">فئة متوسطة إلى فاخرة</td>
+              <td class="p-4">اقتصادي وموفر للميزانية</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="glass-card rounded-2xl p-6 sm:p-8 border-gold-500/30 space-y-4">
+        <h2 class="text-xl font-extrabold text-white">الخلاصة: تختار إيه لمطبخك؟</h2>
+        <p class="text-sm text-aluminum-300 leading-relaxed">
+          لو بتجهز شقة العمر وعاوز شكل مودرن مط (زي الكشمير أو الرمادي الفحمي) وعمر افتراضي أطول، اختار <strong class="text-gold-400">الكلادينج</strong>. ولو عاوز مطبخ عملي بميزانية اقتصادية أو لشقة إيجار، <strong class="text-white">الفايبر</strong> هيؤدي الغرض بكفاءة.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="/design-3d" class="rounded-xl bg-gold-500 px-5 py-3 text-sm font-bold text-obsidian-950 hover:bg-gold-400 transition">
+            شوف مطبخك 3D بالخامتين قبل الاختيار ←
+          </a>
+          <a href="/kitchens" class="rounded-xl border border-aluminum-300/20 bg-obsidian-800 px-5 py-3 text-sm font-bold text-white">
+            صفحة مطابخ الألوميتال
+          </a>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <FAQSection faqs={faqs} />
+</BaseLayout>

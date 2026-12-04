@@ -1,0 +1,110 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BeforeAfterSlider from '../components/BeforeAfterSlider.astro';
+import Request3DForm from '../components/Request3DForm.astro';
+import FAQSection from '../components/FAQSection.astro';
+import { SITE, whatsappUrl } from '../data/site';
+
+const faqs = [
+  {
+    q: 'هل بتفكوا وتنقلوا المطبخ الألوميتال من شقة لشقة في المنصورة؟',
+    a: 'نعم، نفك المطبخ باحترافية بدون كسر أو خدش، وننقله ونعدّل أي مقاسات أو زوايا ليركب مضبوطاً تماماً في الشقة الجديدة.',
+  },
+  {
+    q: 'إيه الأعطال اللي بتصلحوها في صيانة المطابخ؟',
+    a: 'تغيير المفصلات المكسورة بمفصلات سوفت كلوز، إصلاح مجاري الأدراج، تبديل ألواح الكلادينج أو الفايبر التالفة، تظبيط وزنية الضلف، وتعديل مكان الغسالة أو البوتاجاز.',
+  },
+  {
+    q: 'كم تستغرق خدمة الصيانة أو النقل في المنصورة؟',
+    a: 'معظم أعمال الصيانة السريعة تتم في نفس اليوم، وأعمال الفك والنقل والتعديل تستغرق من 24 إلى 48 ساعة بحد أقصى.',
+  },
+];
+---
+
+<BaseLayout
+  title="صيانة وتعديل وفك وتركيب ونقل مطابخ في المنصورة | الصادق للألوميتال"
+  description="أفضل خدمة صيانة مطابخ في المنصورة، تعديل مطابخ ألوميتال، فك وتركيب ونقل مطابخ في المنصورة والدقهلية خلال 48 ساعة مع ضمان على الشغل."
+  faqs={faqs}
+  breadcrumbs={[
+    { name: 'الرئيسية', url: '/' },
+    { name: 'صيانة وتعديل ونقل مطابخ في المنصورة', url: '/maintenance-mansoura' },
+  ]}
+>
+  <section class="bg-grid-architectural py-16 lg:py-24 border-b border-aluminum-300/10">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl space-y-5">
+        <span class="inline-block rounded-full bg-emerald-500/10 border border-emerald-400/30 px-3.5 py-1 text-xs font-bold text-emerald-400">
+          خدمة سريعة في المنصورة والدقهلية
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-black text-white leading-tight">
+          صيانة وتعديل وفك ونقل <span class="text-gradient-gold">مطابخ في المنصورة</span>
+        </h1>
+        <p class="text-base sm:text-lg text-aluminum-300 leading-relaxed">
+          بتنقل شقة جديدة أو مطبخك القديم محتاج تجديد وضبط مفصلات؟ فريق الصادق للألوميتال بيوصلك في المنصورة (حي الجامعة، توريل، المشاية، طلخا...) ومراكز الدقهلية لتنفيذ الصيانة أو التعديل في أسرع وقت.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a
+            href={whatsappUrl('السلام عليكم، محتاج خدمة صيانة / فك ونقل مطبخ في المنصورة')}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rounded-xl bg-emerald-600 px-6 py-3.5 text-sm font-extrabold text-white shadow-lg hover:bg-emerald-500 transition"
+          >
+            اطلب فني صيانة عبر واتساب الآن
+          </a>
+          <a href={`tel:${SITE.phones.primary}`} class="rounded-xl border border-aluminum-300/20 bg-obsidian-800 px-5 py-3.5 text-sm font-bold text-white" dir="ltr">
+            📞 {SITE.phones.primary}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
+      <div class="grid gap-6 md:grid-cols-3">
+        <div class="glass-card rounded-2xl p-6 space-y-2">
+          <h2 class="text-xl font-extrabold text-white">صيانة مطابخ في المنصورة</h2>
+          <p class="text-sm text-aluminum-300 leading-relaxed">
+            تغيير مفصلات تالفة، إصلاح مجاري أدراج، ضبط وزنية الضلف المائلة، وتغيير المقابض والأرجل.
+          </p>
+        </div>
+        <div class="glass-card rounded-2xl p-6 space-y-2">
+          <h2 class="text-xl font-extrabold text-white">تعديل مطابخ وتغيير الواجهة</h2>
+          <p class="text-sm text-aluminum-300 leading-relaxed">
+            تغيير لون الضلف لكلادينج حديث، فتح مكان لغسالة أطباق أو ميكروويف، أو إضافة وحدات جديدة.
+          </p>
+        </div>
+        <div class="glass-card rounded-2xl p-6 space-y-2">
+          <h2 class="text-xl font-extrabold text-white">فك وتركيب ونقل مطابخ</h2>
+          <p class="text-sm text-aluminum-300 leading-relaxed">
+            فك آمن بدون تلفيات، تغليف ونقل، وإعادة قص وتعديل الزوايا ليتطابق مع مطبخ الشقة الجديدة.
+          </p>
+        </div>
+      </div>
+
+      <BeforeAfterSlider
+        title="مثال حقيقي: تجديد وتعديل مطبخ في المنصورة"
+        subtitle="بدل ما تشتري مطبخ جديد بالكامل، عدّلنا المقاسات وغيرنا الواجهة والمفصلات خلال 48 ساعة."
+      />
+
+      <div class="glass-card rounded-2xl p-6">
+        <h3 class="text-lg font-extrabold text-white mb-3">المناطق التي نغطيها يومياً:</h3>
+        <div class="flex flex-wrap gap-2">
+          {SITE.serviceAreas.map((area) => (
+            <span class="rounded-lg bg-obsidian-950 border border-aluminum-300/10 px-3 py-1.5 text-xs text-aluminum-300">
+              📍 {area}
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-obsidian-900 border-t border-aluminum-300/10">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <Request3DForm defaultService="صيانة / تعديل / فك ونقل مطبخ بالمنصورة" />
+    </div>
+  </section>
+
+  <FAQSection faqs={faqs} />
+</BaseLayout>

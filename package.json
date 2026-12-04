@@ -1,0 +1,20 @@
+{
+  "name": "elsadek-alumetal-web",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
+    "@astrojs/tailwind": "^6.0.2",
+    "astro": "^7.4.1",
+    "tailwindcss": "^3.4.19"
+  }
+}

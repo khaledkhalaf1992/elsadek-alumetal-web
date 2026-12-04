@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="أدلة اختيار الخامات والمقارنات | الصادق للألوميتال"
+  description="مقارنات عملية بين الكلادينج والفايبر، الألوميتال و الـ HDF، والألوميتال و UPVC لمساعدتك في اتخاذ القرار الصحيح قبل التشطيب."
+  breadcrumbs={[
+    { name: 'الرئيسية', url: '/' },
+    { name: 'أدلة المقارنة', url: '/guides' },
+  ]}
+>
+  <section class="bg-grid-architectural py-16 border-b border-aluminum-300/10">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl space-y-4">
+        <span class="inline-block rounded-full bg-gold-500/10 border border-gold-500/30 px-3.5 py-1 text-xs font-bold text-gold-400">
+          دليل المشتري الذكي
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-black text-white">أدلة اختيار الخامات <span class="text-gradient-gold">قبل ما تبدأ تشطيب</span></h1>
+        <p class="text-base text-aluminum-300">
+          إجابات واضحة ومنصفة مبنية على خبرة التنفيذ الفعلي في المنصورة والدقهلية.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid gap-6 md:grid-cols-3">
+      <a href="/guides/cladding-vs-fiber" class="glass-card rounded-2xl p-7 hover:border-gold-500/40 transition flex flex-col justify-between space-y-4">
+        <div>
+          <span class="text-xs font-bold text-gold-400">مقارنة 01</span>
+          <h2 class="mt-2 text-xl font-extrabold text-white">إيه الفرق بين الكلادينج والفايبر؟</h2>
+          <p class="mt-2 text-sm text-aluminum-300 leading-relaxed">
+            اكتشف الفرق في السماكة، مقاومة الحرارة، اللمعة والمط، والسعر لتختار الأنسب لمطبخك.
+          </p>
+        </div>
+        <span class="text-xs font-bold text-gold-400">اقرأ الدليل الكامل ←</span>
+      </a>
+
+      <a href="/guides/alumetal-vs-hdf" class="glass-card rounded-2xl p-7 hover:border-gold-500/40 transition flex flex-col justify-between space-y-4">
+        <div>
+          <span class="text-xs font-bold text-gold-400">مقارنة 02</span>
+          <h2 class="mt-2 text-xl font-extrabold text-white">أفضل خامات المطابخ: ألوميتال أم HDF؟</h2>
+          <p class="mt-2 text-sm text-aluminum-300 leading-relaxed">
+            مقارنة صريحة في مقاومة المياه والبخار والحشرات والعمر الافتراضي في الجو المصري.
+          </p>
+        </div>
+        <span class="text-xs font-bold text-gold-400">اقرأ الدليل الكامل ←</span>
+      </a>
+
+      <a href="/guides/alumetal-vs-upvc" class="glass-card rounded-2xl p-7 hover:border-gold-500/40 transition flex flex-col justify-between space-y-4">
+        <div>
+          <span class="text-xs font-bold text-gold-400">مقارنة 03</span>
+          <h2 class="mt-2 text-xl font-extrabold text-white">الفرق بين خامات الألوميتال و UPVC للأبواب والشبابيك</h2>
+          <p class="mt-2 text-sm text-aluminum-300 leading-relaxed">
+            متى تختار UPVC لعزل الصوت والحرارة، ومتى يكون الألوميتال (PS أو جامبو) هو الخيار الأفضل؟
+          </p>
+        </div>
+        <span class="text-xs font-bold text-gold-400">اقرأ الدليل الكامل ←</span>
+      </a>
+    </div>
+  </section>
+</BaseLayout>

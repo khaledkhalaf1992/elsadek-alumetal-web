@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://elsadek-alumetal.com/sitemap-index.xml

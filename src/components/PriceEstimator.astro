@@ -1,0 +1,102 @@
+---
+import { SITE } from '../data/site';
+---
+
+<div class="glass-card rounded-2xl p-6 sm:p-8 border-gold-500/20">
+  <div class="mb-6">
+    <span class="text-xs font-bold text-gold-400">حاسبة الميزانية المبدئية</span>
+    <h3 class="mt-1 text-2xl font-extrabold text-white">احسب التكلفة التقريبية لمشروعك في 10 ثواني</h3>
+    <p class="mt-1 text-sm text-aluminum-400">
+      اختر نوع الخدمة والخامة والمساحة التقريبية، وهنطلعلك نطاق سعري مبدئي فوراً.
+    </p>
+  </div>
+
+  <div class="grid gap-5 sm:grid-cols-2">
+    <div>
+      <label for="est-service" class="block text-xs font-bold text-aluminum-300 mb-2">نوع الخدمة والخامة</label>
+      <select
+        id="est-service"
+        class="w-full rounded-xl border border-aluminum-300/15 bg-obsidian-950 px-4 py-3 text-sm text-white focus:border-gold-500 focus:outline-none"
+      >
+        <option value="cladding" data-min="4200" data-max="5500" data-unit="متر طولي">مطبخ كلادينج ألوميتال</option>
+        <option value="fiber" data-min="3400" data-max="4500" data-unit="متر طولي">مطبخ فايبر / ألوميتال كلاسيك</option>
+        <option value="upvc" data-min="3800" data-max="5200" data-unit="متر مربع">شبابيك وأبواب UPVC عازلة</option>
+        <option value="alumetal-win" data-min="2900" data-max="4200" data-unit="متر مربع">شبابيك وأبواب ألوميتال (PS / جامبو)</option>
+        <option value="maintenance" data-min="800" data-max="2500" data-unit="خدمة">صيانة / فك وتركيب ونقل مطبخ بالمنصورة</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="est-meters" class="block text-xs font-bold text-aluminum-300 mb-2">
+        المقاس التقريبي (<span id="est-unit-label">متر طولي</span>): <span id="est-meters-val" class="text-gold-400 font-black">6</span>
+      </label>
+      <input
+        id="est-meters"
+        type="range"
+        min="1"
+        max="25"
+        value="6"
+        class="w-full accent-gold-500 cursor-pointer mt-2"
+      />
+      <div class="flex justify-between text-[11px] text-aluminum-500 mt-1">
+        <span>1</span>
+        <span>12</span>
+        <span>25</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-xl bg-obsidian-950 border border-aluminum-300/10 p-5">
+    <div>
+      <div class="text-xs text-aluminum-400">التكلفة التقديرية المبدئية:</div>
+      <div id="est-result" class="mt-1 text-2xl sm:text-3xl font-black text-gradient-gold">
+        25,200 – 33,000 ج.م
+      </div>
+      <div class="mt-1 text-[11px] text-aluminum-500">* السعر النهائي يتحدد بدقة بعد المعاينة وتصميم الـ 3D (ديبوزيت 750 ج.م يُخصم بالكامل من العقد عند التنفيذ ليصبح التصميم مجانياً 100%).</div>
+    </div>
+
+    <a
+      id="est-wa-link"
+      href={`https://wa.me/${SITE.phones.primaryIntl}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="shrink-0 rounded-xl bg-gold-500 px-5 py-3 text-center text-sm font-bold text-obsidian-950 shadow-glow-gold hover:bg-gold-400 transition"
+    >
+      احصل على مقايسة + تصميم 3D
+    </a>
+  </div>
+</div>
+
+<script>
+  const serviceEl = document.getElementById('est-service') as HTMLSelectElement | null;
+  const metersEl = document.getElementById('est-meters') as HTMLInputElement | null;
+  const metersValEl = document.getElementById('est-meters-val');
+  const unitLabelEl = document.getElementById('est-unit-label');
+  const resultEl = document.getElementById('est-result');
+  const waLinkEl = document.getElementById('est-wa-link') as HTMLAnchorElement | null;
+
+  function updateEstimate() {
+    if (!serviceEl || !metersEl) return;
+    const option = serviceEl.selectedOptions[0];
+    const min = Number(option.dataset.min || 3500);
+    const max = Number(option.dataset.max || 4800);
+    const unit = option.dataset.unit || 'متر';
+    const qty = option.value === 'maintenance' ? 1 : Number(metersEl.value);
+
+    if (metersValEl) metersValEl.textContent = option.value === 'maintenance' ? 'تقدير مبدئي' : String(qty);
+    if (unitLabelEl) unitLabelEl.textContent = unit;
+
+    const totalMin = (min * qty).toLocaleString('en-US');
+    const totalMax = (max * qty).toLocaleString('en-US');
+    if (resultEl) resultEl.textContent = `${totalMin} – ${totalMax} ج.م`;
+
+    if (waLinkEl) {
+      const msg = `السلام عليكم، استخدمت حاسبة الميزانية لخدمة (${option.textContent}) بمقاس تقريبي (${qty} ${unit})، ومحتاج معاينة وتصميم 3D دقيق.`;
+      waLinkEl.href = `https://wa.me/201002012422?text=${encodeURIComponent(msg)}`;
+    }
+  }
+
+  serviceEl?.addEventListener('change', updateEstimate);
+  metersEl?.addEventListener('input', updateEstimate);
+  updateEstimate();
+</script>

@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FAQSection from '../../components/FAQSection.astro';
+
+const faqs = [
+  {
+    q: 'هل شبابيك الـ UPVC بتصفر مع الشمس؟',
+    a: 'القطاعات الأصلية المعالجة ضد الأشعة فوق البنفسجية (UV Resistant) لا يتغير لونها وتتحمل شمس مصر لسنوات طويلة.',
+  },
+  {
+    q: 'إيهما أفضل لباب البلكونة الكبير؟',
+    a: 'لو الفتحة كبيرة جداً ومعرضة لاستخدام يومي كثيف، الألوميتال الجامبو أو الـ PS الكبير ممتاز لقوة تحمله، أو الـ UPVC المدعم بحديد داخلي.',
+  },
+];
+---
+
+<BaseLayout
+  title="الفرق بين خامات الألوميتال و PVC (UPVC) للأبواب والشبابيك | الصادق للألوميتال"
+  description="مقارنة فنية واضحة بين الألوميتال و الـ UPVC للأبواب والشبابيك في عزل الصوت والحرارة والأسعار والقطاعات في المنصورة."
+  faqs={faqs}
+  breadcrumbs={[
+    { name: 'الرئيسية', url: '/' },
+    { name: 'أدلة المقارنة', url: '/guides' },
+    { name: 'الألوميتال أم UPVC', url: '/guides/alumetal-vs-upvc' },
+  ]}
+>
+  <article class="py-16">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-10">
+      <header class="space-y-4 border-b border-aluminum-300/10 pb-8">
+        <span class="text-xs font-bold text-gold-400">دليل الأبواب والشبابيك</span>
+        <h1 class="text-3xl sm:text-5xl font-black text-white leading-tight">
+          الفرق بين خامات <span class="text-gradient-gold">الألوميتال و UPVC</span> للأبواب والشبابيك
+        </h1>
+        <p class="text-base text-aluminum-300 leading-relaxed">
+          اختيار الشباك الصح بيفرق في هدوء البيت وفاتورة التكييف. إليك الفروق الحقيقية بين الألوميتال والـ UPVC.
+        </p>
+      </header>
+
+      <div class="overflow-x-auto glass-card rounded-2xl">
+        <table class="w-full text-right text-sm">
+          <thead class="bg-obsidian-950 text-gold-400 border-b border-aluminum-300/10">
+            <tr>
+              <th class="p-4 font-bold">وجه المقارنة</th>
+              <th class="p-4 font-bold">UPVC (بي في سي مدعم)</th>
+              <th class="p-4 font-bold">الألوميتال (PS / جامبو)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-aluminum-300/10 text-aluminum-200">
+            <tr>
+              <td class="p-4 font-bold text-white">عزل الصوت والأتربة</td>
+              <td class="p-4 text-emerald-400 font-semibold">عزل ممتاز بفضل اللحام الحراري للزوايا</td>
+              <td class="p-4">جيد جداً مع القطاعات الثقيلة وكاوتش EPDM</td>
+            </tr>
+            <tr>
+              <td class="p-4 font-bold text-white">العزل الحراري</td>
+              <td class="p-4 text-emerald-400 font-semibold">مادة عازلة بطبيعتها (لا ينقل الحرارة)</td>
+              <td class="p-4">ينقل حرارة أكثر إلا مع القطاعات العازلة (Thermal Break)</td>
+            </tr>
+            <tr>
+              <td class="p-4 font-bold text-white">الألوان والصلابة</td>
+              <td class="p-4">أبيض / بيج / خشابي (ألوان محددة)</td>
+              <td class="p-4 text-gold-400 font-semibold">ألوان لا نهائية وصلابة ممتازة للفتحات الكبيرة</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="glass-card rounded-2xl p-6 sm:p-8 border-gold-500/30 space-y-4">
+        <h2 class="text-xl font-extrabold text-white">توصية الصادق للألوميتال</h2>
+        <p class="text-sm text-aluminum-300 leading-relaxed">
+          لو شقتك على شارع رئيسي وفيه دوشة وتراب، <strong class="text-gold-400">شبابيك الـ UPVC بزجاج دبل</strong> هي الحل المثالي. ولو عندك فتحات واسعة أو محتاج ألوان معدنية مطابقة للواجهة، <strong class="text-white">الألوميتال PS الكبير أو الجامبو</strong> ممتاز جداً.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="/windows-doors" class="rounded-xl bg-gold-500 px-5 py-3 text-sm font-bold text-obsidian-950 hover:bg-gold-400 transition">
+            تصفح خدمة الشبابيك والأبواب ←
+          </a>
+          <a href="/design-3d" class="rounded-xl border border-aluminum-300/20 bg-obsidian-800 px-5 py-3 text-sm font-bold text-white">
+            اطلب معاينة ومقايسة
+          </a>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <FAQSection faqs={faqs} />
+</BaseLayout>

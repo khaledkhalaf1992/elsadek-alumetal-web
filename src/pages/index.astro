@@ -1,0 +1,294 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Design3DShowcase from '../components/Design3DShowcase.astro';
+import BeforeAfterSlider from '../components/BeforeAfterSlider.astro';
+import PriceEstimator from '../components/PriceEstimator.astro';
+import Request3DForm from '../components/Request3DForm.astro';
+import FreeDesignOffer from '../components/FreeDesignOffer.astro';
+import FAQSection from '../components/FAQSection.astro';
+import { SITE, whatsappUrl } from '../data/site';
+
+const homeFaqs = [
+  {
+    q: 'هل تصميم المطبخ الـ 3D مجاني؟ وما هي شروط المعاينة؟',
+    a: 'تصميم مطبخك مجاني 100% مهما كانت المساحة وبأي عدد تعديلات تطلبها عند التعاقد على التنفيذ. فقط يتم دفع ديبوزيت جدية 750 ج.م قبل المعاينة ورفع المقاسات وتصميم الـ 3D، وفي حال التعاقد يتم خصم الـ 750 ج.م بالكامل من قيمة العقد ويُحسب ضمن مقدم التنفيذ.',
+  },
+  {
+    q: 'إزاي بشوف تصميم مطبخي 3D قبل التنفيذ؟',
+    a: 'بعد المعاينة ورفع المقاسات الدقيقة، بنصمم مطبخك على منصة الصادق للألوميتال وبنبعتلك رابط معاينة تفاعلي على واتساب تقدر تلف منه المطبخ 360 درجة وتشوف الألوان والتوزيع قبل ما نبدأ تصنيع.',
+  },
+  {
+    q: 'إيه المناطق اللي بتغطيها الصادق للألوميتال؟',
+    a: 'نغطي مدينة المنصورة بالكامل (حي الجامعة، توريل، المشاية، طلخا، شارع جيهان...) وجميع مراكز الدقهلية مثل ميت غمر والسنبلاوين ودكرنس وأجا وبلقاس وشربين.',
+  },
+  {
+    q: 'هل عندكم خدمة صيانة وفك ونقل مطابخ في المنصورة؟',
+    a: 'نعم، لدينا فريق متخصص في صيانة المطابخ الألوميتال، تغيير المفصلات والمجاري والضلف، وتعديل وفك ونقل المطابخ بالكامل عند الانتقال لشقة جديدة داخل المنصورة والدقهلية.',
+  },
+  {
+    q: 'أيهما أفضل للمطبخ: الكلادينج أم الفايبر أم الـ HDF؟',
+    a: 'الألوميتال الكلادينج يتفوق في مقاومة المياه والحرارة والحشرات والعمر الافتراضي الطويل مقارنة بالـ HDF. يمكنك قراءة المقارنة التفصيلية في قسم أدلة الاختيار بالموقع.',
+  },
+];
+---
+
+<BaseLayout
+  title="الصادق للألوميتال | تصميم مطابخ 3D وألوميتال و UPVC وصيانة مطابخ بالمنصورة"
+  description="اطلب معاينة وتصميم 3D لمطبخك قبل التنفيذ مع الصادق للألوميتال في المنصورة والدقهلية. مطابخ كلادينج وفايبر، شبابيك وأبواب ألوميتال و UPVC، صيانة ونقل مطابخ، وتشطيب صيدليات وعيادات."
+  faqs={homeFaqs}
+>
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden bg-grid-architectural pt-14 pb-20 lg:pt-24 lg:pb-28">
+    <div class="pointer-events-none absolute -top-24 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-gold-500/10 blur-3xl"></div>
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid items-center gap-12 lg:grid-cols-12">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex flex-wrap items-center gap-2 rounded-full border border-gold-500/30 bg-gold-500/10 px-4 py-1.5 text-xs font-bold text-gold-400">
+            <span>📍 المنصورة والدقهلية</span>
+            <span class="text-aluminum-500">•</span>
+            <span>نشاط تجاري موثق على خرائط جوجل</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black text-white leading-[1.18]">
+            مطبخك مش مجرد ألوميتال..
+            <span class="block mt-2 text-gradient-gold">شوفه 3D قبل التنفيذ واستلمه على المفتاح</span>
+          </h1>
+
+          <p class="max-w-2xl text-base sm:text-lg leading-relaxed text-aluminum-300">
+            في <strong class="text-white">الصادق للألوميتال</strong> بنرفع مقاسات مطبخك، ونبعتلك <strong class="text-gold-400">رابط معاينة 3D تفاعلي</strong> تشوف فيه كل زاوية ولون قبل التصنيع، ثم ننفذه بنفس الدقة بخامات الكلادينج والفايبر وقطاعات الـ UPVC والألوميتال الأصلية.
+          </p>
+
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a
+              href="/design-3d"
+              class="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-gold-500 to-gold-400 px-6 py-4 text-sm sm:text-base font-extrabold text-obsidian-950 shadow-glow-gold transition hover:brightness-110"
+            >
+              اطلب معاينة وتصميم 3D لمطبخك الآن
+            </a>
+            <a
+              href="/portfolio"
+              class="inline-flex items-center justify-center gap-2 rounded-xl border border-aluminum-300/20 bg-obsidian-800/80 px-6 py-4 text-sm sm:text-base font-bold text-white transition hover:border-gold-500/50 hover:text-gold-400"
+            >
+              تصفح أعمالنا الحقيقية
+            </a>
+          </div>
+
+          <!-- Trust Metrics -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-aluminum-300/10 max-w-xl">
+            <div>
+              <div class="text-2xl sm:text-3xl font-black text-white">100%</div>
+              <div class="text-xs text-aluminum-400 mt-0.5">مطابقة الـ 3D للواقع</div>
+            </div>
+            <div>
+              <div class="text-2xl sm:text-3xl font-black text-gold-400">+1000</div>
+              <div class="text-xs text-aluminum-400 mt-0.5">صورة وفيديو حقيقي</div>
+            </div>
+            <div>
+              <div class="text-2xl sm:text-3xl font-black text-white">48 ساعة</div>
+              <div class="text-xs text-aluminum-400 mt-0.5">صيانة ونقل بالمنصورة</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Right Visual Card -->
+        <div class="lg:col-span-5">
+          <div class="glass-card rounded-3xl p-6 shadow-card-dark space-y-5 border-gold-500/20">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-gold-400 bg-gold-500/10 px-3 py-1 rounded-full">معاينة حية من منصتنا</span>
+              <span class="text-xs text-aluminum-400">?share=064b3020ff</span>
+            </div>
+
+            <div class="rounded-2xl bg-gradient-to-br from-obsidian-950 via-slate-900 to-amber-950/30 border border-aluminum-300/10 p-6 text-center space-y-4">
+              <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-gold-500/15 text-gold-400">
+                <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" />
+                </svg>
+              </div>
+              <h2 class="text-lg font-extrabold text-white">جرب تشوف نموذج مطبخ 3D بنفسك</h2>
+              <p class="text-xs leading-relaxed text-aluminum-400">
+                لف المطبخ 360 درجة وشوف تقسيمة الضلف والنيش والزوايا زي ما بنبعتها لعملائنا بالظبط.
+              </p>
+              <a
+                href={SITE.links.sample3D}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-obsidian-800 border border-gold-500/40 py-3 text-sm font-bold text-gold-400 hover:bg-gold-500 hover:text-obsidian-950 transition"
+              >
+                فتح المعاينة التفاعلية 3D ↗
+              </a>
+            </div>
+
+            <div class="flex items-center justify-between text-xs text-aluminum-400 pt-1">
+              <span>📞 {SITE.phones.primary}</span>
+              <a href={whatsappUrl('السلام عليكم، محتاج أستفسر عن تصميم مطبخ 3D')} target="_blank" rel="noopener noreferrer" class="text-emerald-400 font-bold hover:underline">
+                تواصل واتساب مباشر ←
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3D to Reality Showcase -->
+  <Design3DShowcase />
+
+  <!-- Free Design 100% Offer -->
+  <FreeDesignOffer />
+
+  <!-- Core Services Grid -->
+  <section class="py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs font-bold text-gold-400">خدماتنا المتكاملة</span>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-black text-white">كل حلول الألوميتال والـ UPVC في مكان واحد</h2>
+        <p class="mt-3 text-sm sm:text-base text-aluminum-400">
+          من المطابخ الحديثة والمساحات الصغيرة حتى الصيانة الفورية وتشطيب الصيدليات والعيادات.
+        </p>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        <a href="/kitchens" class="group glass-card rounded-2xl p-6 transition hover:-translate-y-1 hover:border-gold-500/40 flex flex-col justify-between">
+          <div>
+            <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-gold-500/15 text-gold-400 text-xl font-bold">01</div>
+            <h3 class="text-xl font-extrabold text-white group-hover:text-gold-400 transition">مطابخ ألوميتال 3D</h3>
+            <p class="mt-2 text-sm leading-relaxed text-aluminum-400">
+              كلادينج وفايبر بأحدث ألوان 2027، وحلول ذكية لاستغلال المساحات الصغيرة والزوايا.
+            </p>
+          </div>
+          <span class="mt-5 inline-flex items-center gap-1 text-xs font-bold text-gold-400">اكتشف التصاميم ←</span>
+        </a>
+
+        <a href="/windows-doors" class="group glass-card rounded-2xl p-6 transition hover:-translate-y-1 hover:border-gold-500/40 flex flex-col justify-between">
+          <div>
+            <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-sky-500/15 text-sky-400 text-xl font-bold">02</div>
+            <h3 class="text-xl font-extrabold text-white group-hover:text-gold-400 transition">شبابيك وأبواب UPVC</h3>
+            <p class="mt-2 text-sm leading-relaxed text-aluminum-400">
+              قطاعات ألوميتال (PS وجامبو) و UPVC عازل للصوت والأتربة والحرارة بزجاج دبل.
+            </p>
+          </div>
+          <span class="mt-5 inline-flex items-center gap-1 text-xs font-bold text-gold-400">المواصفات والقطاعات ←</span>
+        </a>
+
+        <a href="/maintenance-mansoura" class="group glass-card rounded-2xl p-6 transition hover:-translate-y-1 hover:border-gold-500/40 flex flex-col justify-between">
+          <div>
+            <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400 text-xl font-bold">03</div>
+            <h3 class="text-xl font-extrabold text-white group-hover:text-gold-400 transition">صيانة ونقل بالمنصورة</h3>
+            <p class="mt-2 text-sm leading-relaxed text-aluminum-400">
+              صيانة وتعديل المطابخ، تغيير المفصلات والضلف، وفك وتركيب ونقل المطابخ بالمنصورة.
+            </p>
+          </div>
+          <span class="mt-5 inline-flex items-center gap-1 text-xs font-bold text-gold-400">اطلب فني صيانة ←</span>
+        </a>
+
+        <a href="/commercial-fitout" class="group glass-card rounded-2xl p-6 transition hover:-translate-y-1 hover:border-gold-500/40 flex flex-col justify-between">
+          <div>
+            <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-amber-500/15 text-amber-400 text-xl font-bold">04</div>
+            <h3 class="text-xl font-extrabold text-white group-hover:text-gold-400 transition">صيدليات وعيادات</h3>
+            <p class="mt-2 text-sm leading-relaxed text-aluminum-400">
+              تشطيب متكامل للصيدليات والعيادات والمحلات بوحدات ألوميتال عملية وسهلة التعقيم.
+            </p>
+          </div>
+          <span class="mt-5 inline-flex items-center gap-1 text-xs font-bold text-gold-400">حلول الأنشطة التجارية ←</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Before/After + Estimator -->
+  <section class="py-16 bg-obsidian-900 border-y border-aluminum-300/10">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
+      <BeforeAfterSlider />
+      <PriceEstimator />
+    </div>
+  </section>
+
+  <!-- Buyer Guides Hub (SEO Content Clusters) -->
+  <section class="py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="text-xs font-bold text-gold-400">أدلة اختيار الخامات</span>
+          <h2 class="mt-2 text-3xl font-black text-white">اختار صح قبل ما تدفع: مقارنات فنية من واقع الشغل</h2>
+        </div>
+        <a href="/guides" class="text-sm font-bold text-gold-400 hover:underline">عرض كل الأدلة ←</a>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-3">
+        <a href="/guides/cladding-vs-fiber" class="glass-card rounded-2xl p-6 hover:border-gold-500/40 transition">
+          <span class="text-xs font-bold text-gold-400">مقارنة مطابخ</span>
+          <h3 class="mt-2 text-lg font-extrabold text-white">إيه الفرق بين الكلادينج والفايبر؟</h3>
+          <p class="mt-2 text-sm text-aluminum-400">مقارنة صريحة في السعر، التحمل، التنظيف، والألوان المناسبة لمطبخك.</p>
+        </a>
+        <a href="/guides/alumetal-vs-hdf" class="glass-card rounded-2xl p-6 hover:border-gold-500/40 transition">
+          <span class="text-xs font-bold text-gold-400">اختيار الخامة</span>
+          <h3 class="mt-2 text-lg font-extrabold text-white">أفضل خامات المطابخ: ألوميتال أم HDF؟</h3>
+          <p class="mt-2 text-sm text-aluminum-400">ليه الألوميتال الكلادينج بيكسب في الرطوبة والحشرات والعمر الافتراضي في مصر؟</p>
+        </a>
+        <a href="/guides/alumetal-vs-upvc" class="glass-card rounded-2xl p-6 hover:border-gold-500/40 transition">
+          <span class="text-xs font-bold text-gold-400">أبواب وشبابيك</span>
+          <h3 class="mt-2 text-lg font-extrabold text-white">الفرق بين الألوميتال و UPVC للشبابيك</h3>
+          <p class="mt-2 text-sm text-aluminum-400">متى تختار UPVC لعزل الصوت والحرارة ومتى يكون الألوميتال أفضل؟</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Google Business & Social Proof + Booking Form -->
+  <section class="py-20 bg-obsidian-900 border-t border-aluminum-300/10">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-10 lg:grid-cols-12 items-start">
+        <div class="lg:col-span-5 space-y-6">
+          <span class="text-xs font-bold text-gold-400">موثوقية حقيقية</span>
+          <h2 class="text-3xl font-black text-white">تواصل مع الصادق للألوميتال مباشرة</h2>
+          <p class="text-sm leading-relaxed text-aluminum-300">
+            تقدر تراجع تقييمات عملائنا وموقعنا على خريطة جوجل الموثقة، أو تشوف آلاف الصور والفيديوهات الطبيعية من داخل شقق عملائنا على صفحتنا الرسمية.
+          </p>
+
+          <div class="space-y-3">
+            <a
+              href={SITE.links.googleMaps}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center justify-between glass-card rounded-xl p-4 hover:border-gold-500/40 transition"
+            >
+              <div>
+                <div class="text-sm font-bold text-white">📍 موقعنا وتقييمات العملاء على جوجل</div>
+                <div class="text-xs text-aluminum-400">نشاط تجاري موثق — المنصورة، الدقهلية</div>
+              </div>
+              <span class="text-gold-400 text-sm font-bold">فتح الخريطة ↗</span>
+            </a>
+
+            <a
+              href={SITE.links.facebook}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center justify-between glass-card rounded-xl p-4 hover:border-gold-500/40 transition"
+            >
+              <div>
+                <div class="text-sm font-bold text-white">📘 صفحتنا الرسمية على فيسبوك</div>
+                <div class="text-xs text-aluminum-400">آلاف الصور والفيديوهات على الطبيعة</div>
+              </div>
+              <span class="text-gold-400 text-sm font-bold">مشاهدة الأعمال ↗</span>
+            </a>
+          </div>
+
+          <div class="glass-card rounded-xl p-5 space-y-2">
+            <div class="text-xs font-bold text-aluminum-400">أرقام التواصل المباشر:</div>
+            <div class="flex flex-wrap gap-4 text-base font-extrabold text-white" dir="ltr">
+              <a href={`tel:${SITE.phones.primary}`} class="hover:text-gold-400">{SITE.phones.primary}</a>
+              <span class="text-aluminum-600">•</span>
+              <a href={`tel:${SITE.phones.secondary}`} class="hover:text-gold-400">{SITE.phones.secondary}</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <Request3DForm />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <FAQSection faqs={homeFaqs} />
+</BaseLayout>
