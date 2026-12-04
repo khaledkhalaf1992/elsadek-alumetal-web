@@ -7,57 +7,61 @@ interface Props {
 }
 
 const {
-  title = 'شاهد الفرق: قبل وبعد التعديل والتشطيب',
-  subtitle = 'اسحب المؤشر يمين وشمال لمقارنة حالة المطبخ قبل التعديل وبعد تسليم الصادق للألوميتال.',
+  title = 'شاهد الفرق: من مساحات ضيقة ومطابخ قديمة إلى تشطيب عصري',
+  subtitle = 'اسحب المؤشر يمين وشمال لمقارنة الحالة قبل التنفيذ وبعد تسليم الصادق للألوميتال.',
   beforeLabel = 'قبل التنفيذ / التعديل',
   afterLabel = 'بعد تسليم الصادق',
 } = Astro.props;
 ---
 
-<div class="glass-card rounded-2xl p-6 sm:p-8">
+<div class="showroom-card rounded-2xl p-6 sm:p-8">
   <div class="mb-6">
-    <h3 class="text-2xl font-extrabold text-white">{title}</h3>
-    <p class="mt-1.5 text-sm text-aluminum-400">{subtitle}</p>
+    <h3 class="text-2xl font-extrabold text-charcoal-900">{title}</h3>
+    <p class="mt-1.5 text-sm text-charcoal-500">{subtitle}</p>
   </div>
 
   <div
-    class="ba-container relative aspect-[16/9] min-h-[260px] w-full overflow-hidden rounded-xl border border-aluminum-300/15 select-none"
+    class="ba-container relative aspect-[16/9] min-h-[260px] w-full overflow-hidden rounded-xl border border-ivory-300 select-none"
     dir="ltr"
   >
-    <!-- After Layer (Base) -->
-    <div class="absolute inset-0 bg-gradient-to-br from-slate-800 via-obsidian-800 to-amber-900/40 flex flex-col items-center justify-center p-6 text-center" dir="rtl">
-      <div class="rounded-full bg-emerald-500/20 border border-emerald-400/40 px-4 py-1 text-xs font-bold text-emerald-300 mb-3">
-        {afterLabel}
+    <!-- After Layer (Base - Real Photo) -->
+    <div class="absolute inset-0">
+      <img
+        src="/images/kitchens/kitchen-modern-glass-led.jpg"
+        alt="مطبخ ألوميتال مودرن بعد التنفيذ"
+        loading="lazy"
+        class="h-full w-full object-cover"
+      />
+      <div class="absolute inset-0 bg-charcoal-950/35 flex flex-col items-end justify-end p-6 text-right" dir="rtl">
+        <span class="rounded-full bg-sage-700 px-4 py-1 text-xs font-bold text-white mb-2">
+          {afterLabel}
+        </span>
+        <div class="text-lg sm:text-2xl font-black text-white">مطبخ كلادينج مودرن + إضاءة LED</div>
       </div>
-      <div class="text-xl sm:text-2xl font-black text-white">مطبخ كلادينج مودرن + مفصلات سوفت كلوز</div>
-      <p class="mt-2 text-xs sm:text-sm text-aluminum-300 max-w-md">
-        ضلف متناسقة، إضاءة LED، استغلال كامل للزوايا، وتشطيب نظيف يقاوم المياه والحرارة.
-      </p>
     </div>
 
     <!-- Before Layer (Clipped) -->
     <div
-      class="ba-before absolute inset-0 bg-gradient-to-br from-stone-900 via-zinc-900 to-red-950/40 flex flex-col items-center justify-center p-6 text-center"
+      class="ba-before absolute inset-0 bg-gradient-to-br from-stone-800 via-stone-700 to-charcoal-900 flex flex-col items-center justify-center p-6 text-center"
       style="clip-path: inset(0 50% 0 0);"
       dir="rtl"
     >
-      <div class="rounded-full bg-rose-500/20 border border-rose-400/40 px-4 py-1 text-xs font-bold text-rose-300 mb-3">
+      <div class="rounded-full bg-rose-600/90 px-4 py-1 text-xs font-bold text-white mb-3">
         {beforeLabel}
       </div>
-      <div class="text-xl sm:text-2xl font-black text-aluminum-200">مطبخ قديم / مساحة مهدرة أو مفصلات تالفة</div>
-      <p class="mt-2 text-xs sm:text-sm text-aluminum-400 max-w-md">
+      <div class="text-xl sm:text-2xl font-black text-white">مطبخ قديم / مساحة مهدرة أو مفصلات تالفة</div>
+      <p class="mt-2 text-xs sm:text-sm text-ivory-200 max-w-md">
         ضلف مكسورة، رطوبة، توزيع غير عملي للمساحة، وصعوبة في التنظيف والاستخدام اليومي.
       </p>
     </div>
 
     <!-- Divider Handle -->
-    <div class="ba-handle absolute top-0 bottom-0 left-1/2 w-0.5 bg-gold-400 pointer-events-none">
-      <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 h-10 w-10 rounded-full bg-gold-500 text-obsidian-950 font-black flex items-center justify-center shadow-glow-gold text-sm">
+    <div class="ba-handle absolute top-0 bottom-0 left-1/2 w-0.5 bg-white shadow-lg pointer-events-none">
+      <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 h-10 w-10 rounded-full bg-bronze-500 text-white font-black flex items-center justify-center shadow-elevated text-sm border-2 border-white">
         ⇄
       </div>
     </div>
 
-    <!-- Invisible Range Input for Accessibility & Touch -->
     <input
       type="range"
       min="5"

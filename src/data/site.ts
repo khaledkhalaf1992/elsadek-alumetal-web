@@ -30,7 +30,7 @@ export const SITE = {
   },
   developer: {
     name: 'Khaled Khalaf',
-    nameAr: 'خالد خلف',
+    nameAr: 'خالد خلاف',
     url: 'https://khaledkhalaf.dev/',
   },
 };

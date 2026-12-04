@@ -1,27 +1,27 @@
 ---
 import { SITE, whatsappUrl } from '../data/site';
-const defaultWa = whatsappUrl('السلام عليكم، محتاج استفسر عن معاينة وتصميم 3D لمطبخ/ألوميتال');
+const defaultWa = whatsappUrl('السلام عليكم، محتاج أستفسر عن معاينة وتصميم 3D لمطبخ/ألوميتال');
 ---
 
 <!-- Mobile Sticky Bottom Bar -->
-<div class="fixed bottom-0 inset-x-0 z-40 flex items-center gap-2 border-t border-aluminum-300/15 bg-obsidian-950/95 p-2.5 backdrop-blur-lg md:hidden">
+<div class="fixed bottom-0 inset-x-0 z-40 flex items-center gap-2 border-t border-ivory-300 bg-white/95 p-2.5 backdrop-blur-lg md:hidden shadow-elevated">
   <a
     href={defaultWa}
     target="_blank"
     rel="noopener noreferrer"
-    class="flex-1 flex items-center justify-center gap-2 rounded-xl bg-emerald-600 py-2.5 text-sm font-bold text-white shadow-lg"
+    class="flex-1 flex items-center justify-center gap-2 rounded-xl bg-emerald-600 py-2.5 text-sm font-bold text-white shadow-sm"
   >
     <span>واتساب سريع</span>
   </a>
   <a
     href={`tel:${SITE.phones.primary}`}
-    class="flex items-center justify-center gap-1.5 rounded-xl border border-aluminum-300/20 bg-obsidian-800 px-4 py-2.5 text-sm font-bold text-white"
+    class="flex items-center justify-center gap-1.5 rounded-xl border border-ivory-300 bg-ivory-100 px-4 py-2.5 text-sm font-bold text-charcoal-900"
   >
     <span>اتصال</span>
   </a>
   <a
     href="/design-3d"
-    class="flex-1 flex items-center justify-center rounded-xl bg-gold-500 py-2.5 text-sm font-bold text-obsidian-950"
+    class="flex-1 flex items-center justify-center rounded-xl bg-bronze-500 py-2.5 text-sm font-bold text-white"
   >
     طلب تصميم 3D
   </a>
@@ -32,7 +32,7 @@ const defaultWa = whatsappUrl('السلام عليكم، محتاج استفسر
   href={defaultWa}
   target="_blank"
   rel="noopener noreferrer"
-  class="hidden md:flex fixed bottom-6 left-6 z-40 items-center gap-2.5 rounded-full bg-emerald-600 px-5 py-3 text-sm font-bold text-white shadow-2xl transition hover:bg-emerald-500 hover:scale-105"
+  class="hidden md:flex fixed bottom-6 left-6 z-40 items-center gap-2.5 rounded-full bg-emerald-600 px-5 py-3 text-sm font-bold text-white shadow-elevated transition hover:bg-emerald-700 hover:scale-105"
   aria-label="تواصل واتساب مع الصادق للألوميتال"
 >
   <span class="h-2.5 w-2.5 rounded-full bg-white animate-pulse"></span>

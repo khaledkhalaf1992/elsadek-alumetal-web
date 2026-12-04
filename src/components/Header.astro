@@ -3,19 +3,31 @@ import { NAV_LINKS, SITE } from '../data/site';
 const currentPath = Astro.url.pathname;
 ---
 
-<header class="sticky top-0 z-50 border-b border-aluminum-300/10 bg-obsidian-950/85 backdrop-blur-xl">
-  <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+<header class="sticky top-0 z-50 border-b border-ivory-300/80 bg-white/95 backdrop-blur-md">
+  <!-- Top Info Strip -->
+  <div class="hidden sm:block bg-charcoal-900 text-ivory-100 text-xs py-1.5">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <span>📍 المنصورة والدقهلية — معاينة وتصميم 3D مجاني 100% عند التعاقد</span>
+      <div class="flex items-center gap-4" dir="ltr">
+        <a href={`tel:${SITE.phones.primary}`} class="hover:text-bronze-400 transition">📞 {SITE.phones.primary}</a>
+        <span class="text-charcoal-700">|</span>
+        <a href={`tel:${SITE.phones.secondary}`} class="hover:text-bronze-400 transition">📞 {SITE.phones.secondary}</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
     <a href="/" class="flex items-center gap-3 group">
       <div
-        class="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 text-obsidian-950 font-black text-xl shadow-glow-gold transition-transform group-hover:scale-105"
+        class="flex h-11 w-11 items-center justify-center rounded-xl bg-charcoal-900 text-ivory-50 font-black text-xl shadow-soft transition-transform group-hover:scale-105 border-b-2 border-bronze-500"
       >
         ص
       </div>
       <div>
-        <div class="text-base sm:text-lg font-extrabold tracking-tight text-white">
+        <div class="text-base sm:text-lg font-extrabold tracking-tight text-charcoal-900">
           {SITE.name}
         </div>
-        <div class="text-[11px] text-aluminum-400">مطابخ 3D • ألوميتال • UPVC • المنصورة</div>
+        <div class="text-[11px] font-medium text-charcoal-500">مطابخ ألوميتال • شبابيك UPVC • صيانة</div>
       </div>
     </a>
 
@@ -30,10 +42,10 @@ const currentPath = Astro.url.pathname;
             <a
               href={link.href}
               class:list={[
-                'rounded-lg px-3 py-2 text-sm font-semibold transition-colors',
+                'rounded-lg px-3 py-2 text-sm font-bold transition-colors',
                 active
-                  ? 'bg-gold-500/15 text-gold-400'
-                  : 'text-aluminum-300 hover:bg-obsidian-800 hover:text-white',
+                  ? 'bg-bronze-50 text-bronze-600'
+                  : 'text-charcoal-700 hover:bg-ivory-100 hover:text-charcoal-950',
               ]}
             >
               {link.label}
@@ -46,9 +58,9 @@ const currentPath = Astro.url.pathname;
     <div class="flex items-center gap-2.5">
       <a
         href="/design-3d"
-        class="hidden sm:inline-flex items-center gap-2 rounded-xl bg-gradient-to-l from-gold-500 to-gold-400 px-4 py-2.5 text-sm font-bold text-obsidian-950 shadow-glow-gold transition hover:brightness-110"
+        class="hidden sm:inline-flex items-center gap-2 rounded-xl bg-bronze-500 px-4 py-2.5 text-sm font-bold text-white shadow-soft transition hover:bg-bronze-600"
       >
-        <span>اطلب تصميم 3D</span>
+        <span>احجز تصميم 3D</span>
         <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" />
         </svg>
@@ -57,7 +69,7 @@ const currentPath = Astro.url.pathname;
       <button
         id="mobile-menu-btn"
         type="button"
-        class="lg:hidden rounded-lg border border-aluminum-300/15 bg-obsidian-800 p-2 text-aluminum-200 hover:text-white"
+        class="lg:hidden rounded-lg border border-ivory-300 bg-ivory-50 p-2 text-charcoal-800 hover:bg-ivory-100"
         aria-label="فتح القائمة"
         aria-expanded="false"
       >
@@ -69,13 +81,13 @@ const currentPath = Astro.url.pathname;
   </div>
 
   <!-- Mobile Drawer -->
-  <div id="mobile-menu" class="hidden lg:hidden border-t border-aluminum-300/10 bg-obsidian-900 px-4 py-4">
+  <div id="mobile-menu" class="hidden lg:hidden border-t border-ivory-200 bg-white px-4 py-4">
     <nav class="flex flex-col gap-1.5" aria-label="قائمة الجوال">
       {
         NAV_LINKS.map((link) => (
           <a
             href={link.href}
-            class="rounded-lg px-3 py-2.5 text-sm font-semibold text-aluminum-200 hover:bg-obsidian-800 hover:text-gold-400"
+            class="rounded-lg px-3 py-2.5 text-sm font-bold text-charcoal-800 hover:bg-ivory-100 hover:text-bronze-600"
           >
             {link.label}
           </a>
@@ -83,7 +95,7 @@ const currentPath = Astro.url.pathname;
       }
       <a
         href="/design-3d"
-        class="mt-2 flex items-center justify-center gap-2 rounded-xl bg-gold-500 px-4 py-3 text-sm font-bold text-obsidian-950"
+        class="mt-2 flex items-center justify-center gap-2 rounded-xl bg-bronze-500 px-4 py-3 text-sm font-bold text-white"
       >
         اطلب معاينة وتصميم 3D لمطبخك الآن
       </a>

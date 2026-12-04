@@ -2,51 +2,111 @@
 import { SITE } from '../data/site';
 ---
 
-<section class="relative py-20 bg-obsidian-900 border-y border-aluminum-300/10">
+<section class="py-20 bg-ivory-100 border-y border-ivory-300/70">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
       <div class="max-w-2xl">
-        <span class="inline-flex items-center gap-2 rounded-full border border-gold-500/30 bg-gold-500/10 px-3.5 py-1 text-xs font-bold text-gold-400">
+        <span class="inline-flex items-center gap-2 rounded-full border border-bronze-400/40 bg-bronze-50 px-3.5 py-1 text-xs font-bold text-bronze-600">
           ✨ ميزة حصرية من الصادق للألوميتال
         </span>
-        <h2 class="mt-4 text-3xl sm:text-4xl font-black text-white leading-tight">
-          من التصميم الـ <span class="text-gradient-gold">3D التفاعلي</span> إلى التنفيذ على الطبيعة
+        <h2 class="mt-4 text-3xl sm:text-4xl font-black text-charcoal-900 leading-tight">
+          من التصميم الـ <span class="text-gradient-bronze">3D التفاعلي</span> إلى التنفيذ على الطبيعة
         </h2>
-        <p class="mt-3 text-aluminum-300 text-base leading-relaxed">
-          قبل ما تبدأ في التصنيع، بنبعتلك رابط معاينة 3D خاص بمطبخك تلفه وتشوف الألوان والزوايا وتعدل براحتك، وبعدها بتستلم نفس التصميم على أرض الواقع.
+        <p class="mt-3 text-charcoal-700 text-base leading-relaxed">
+          قبل ما نبدأ تصنيع مطبخك، بنبعتلك رابط معاينة 3D خاص بيك تلفه وتشوف الألوان والزوايا وتعدل براحتك، وبعدها بتستلم نفس التصميم في بيتك.
         </p>
       </div>
 
-      <div class="flex items-center gap-2 rounded-xl bg-obsidian-950 p-1.5 border border-aluminum-300/10 self-start">
-        <button
-          type="button"
-          data-showcase-tab="3d"
-          class="showcase-tab rounded-lg px-4 py-2 text-sm font-bold transition bg-gold-500 text-obsidian-950"
-        >
-          معاينة 3D تفاعلية
-        </button>
+      <div class="flex items-center gap-2 rounded-xl bg-white p-1.5 border border-ivory-300 shadow-soft self-start">
         <button
           type="button"
           data-showcase-tab="real"
-          class="showcase-tab rounded-lg px-4 py-2 text-sm font-bold transition text-aluminum-300 hover:text-white"
+          class="showcase-tab rounded-lg px-4 py-2 text-sm font-bold transition bg-charcoal-900 text-white"
         >
-          صور وفيديو بعد التنفيذ
+          صور بعد التنفيذ
+        </button>
+        <button
+          type="button"
+          data-showcase-tab="3d"
+          class="showcase-tab rounded-lg px-4 py-2 text-sm font-bold transition text-charcoal-700 hover:text-charcoal-950"
+        >
+          معاينة 3D تفاعلية
         </button>
       </div>
     </div>
 
-    <!-- Tab 1: Live 3D Share Preview -->
-    <div id="showcase-panel-3d" class="showcase-panel rounded-2xl border border-aluminum-300/15 bg-obsidian-950 overflow-hidden shadow-card-dark">
-      <div class="relative aspect-[16/9] min-h-[360px] w-full flex items-center justify-center bg-gradient-to-br from-obsidian-900 via-obsidian-950 to-slate-900">
+    <!-- Tab 1 (Default): Real Execution Showcase -->
+    <div id="showcase-panel-real" class="showcase-panel grid gap-6 md:grid-cols-3">
+      <div class="showroom-card rounded-2xl overflow-hidden flex flex-col justify-between">
+        <div class="relative aspect-[4/3] bg-ivory-200">
+          <img
+            src="/images/kitchens/kitchen-white-led-vitrine.jpg"
+            alt="مطبخ ألوميتال أبيض مع ضلف زجاجية بإضاءة LED دافئة بعد التسليم"
+            loading="lazy"
+            class="h-full w-full object-cover"
+          />
+          <span class="absolute top-3 right-3 text-xs font-bold text-white bg-charcoal-900/85 px-3 py-1 rounded-full">صورة حقيقية بعد التسليم</span>
+        </div>
+        <div class="p-5 space-y-2">
+          <p class="text-base font-bold text-charcoal-900">مطبخ ألوميتال أبيض × نيش زجاجي بإضاءة LED</p>
+          <div class="flex items-center justify-between text-xs text-charcoal-500">
+            <span>📍 المنصورة</span>
+            <a href="/portfolio" class="text-bronze-600 font-bold hover:underline">عرض الأعمال ←</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="showroom-card rounded-2xl overflow-hidden flex flex-col justify-between">
+        <div class="relative aspect-[4/3] bg-ivory-200">
+          <img
+            src="/images/kitchens/kitchen-l-beige-glossy.jpg"
+            alt="مطبخ كلادينج حرف L بيج جراي لامع من تنفيذ الصادق للألوميتال"
+            loading="lazy"
+            class="h-full w-full object-cover"
+          />
+          <span class="absolute top-3 right-3 text-xs font-bold text-white bg-sage-700/90 px-3 py-1 rounded-full">تنفيذ مطابق للـ 3D</span>
+        </div>
+        <div class="p-5 space-y-2">
+          <p class="text-base font-bold text-charcoal-900">مطبخ كلادينج حرف L بيج لامع + رخامة جرانيت</p>
+          <div class="flex items-center justify-between text-xs text-charcoal-500">
+            <span>📍 الدقهلية</span>
+            <a href="/portfolio" class="text-bronze-600 font-bold hover:underline">عرض الأعمال ←</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="showroom-card rounded-2xl overflow-hidden flex flex-col justify-between">
+        <div class="relative aspect-[4/3] bg-ivory-200">
+          <img
+            src="/images/kitchens/kitchen-spice-trolley-gray.jpg"
+            alt="وحدة ترولي توابل سحاب داخل مطبخ ألوميتال"
+            loading="lazy"
+            class="h-full w-full object-cover"
+          />
+          <span class="absolute top-3 right-3 text-xs font-bold text-white bg-bronze-600/90 px-3 py-1 rounded-full">تفاصيل وإكسسوارات</span>
+        </div>
+        <div class="p-5 space-y-2">
+          <p class="text-base font-bold text-charcoal-900">وحدة ترولي توابل سحاب لاستغلال المساحات</p>
+          <div class="flex items-center justify-between text-xs text-charcoal-500">
+            <span>📍 المنصورة</span>
+            <a href="/kitchens/small-spaces" class="text-bronze-600 font-bold hover:underline">المساحات الصغيرة ←</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 2: Live 3D Share Preview -->
+    <div id="showcase-panel-3d" class="showcase-panel hidden rounded-2xl border border-ivory-300 bg-white overflow-hidden shadow-elevated">
+      <div class="relative aspect-[16/9] min-h-[360px] w-full flex items-center justify-center bg-charcoal-900">
         <div id="preview-3d-placeholder" class="text-center p-6 max-w-lg space-y-5">
-          <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-gold-500/15 border border-gold-500/30 text-gold-400">
+          <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-bronze-500/20 border border-bronze-400/40 text-bronze-400">
             <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" />
             </svg>
           </div>
           <div>
             <h3 class="text-xl font-bold text-white">نموذج حي: مطبخ مودرن حرف L + نيش زجاجي</h3>
-            <p class="mt-2 text-sm text-aluminum-400">
+            <p class="mt-2 text-sm text-ivory-300">
               اضغط لتشغيل المعاينة التفاعلية ثلاثية الأبعاد، أو افتحها في شاشة كاملة ولف المطبخ بنفسك.
             </p>
           </div>
@@ -55,7 +115,7 @@ import { SITE } from '../data/site';
               id="load-3d-iframe"
               type="button"
               data-src={SITE.links.sample3D}
-              class="rounded-xl bg-gold-500 px-6 py-3 text-sm font-bold text-obsidian-950 shadow-glow-gold transition hover:bg-gold-400"
+              class="rounded-xl bg-bronze-500 px-6 py-3 text-sm font-bold text-white shadow-soft transition hover:bg-bronze-400"
             >
               ▶ تشغيل المعاينة 3D هنا
             </button>
@@ -63,7 +123,7 @@ import { SITE } from '../data/site';
               href={SITE.links.sample3D}
               target="_blank"
               rel="noopener noreferrer"
-              class="rounded-xl border border-aluminum-300/20 bg-obsidian-800 px-5 py-3 text-sm font-semibold text-white hover:border-gold-500/50"
+              class="rounded-xl border border-charcoal-700 bg-charcoal-800 px-5 py-3 text-sm font-semibold text-white hover:border-bronze-400"
             >
               فتح في شاشة كاملة ↗
             </a>
@@ -77,69 +137,9 @@ import { SITE } from '../data/site';
           allowfullscreen
         ></iframe>
       </div>
-      <div class="flex flex-wrap items-center justify-between gap-4 border-t border-aluminum-300/10 bg-obsidian-900/70 px-6 py-4 text-xs sm:text-sm text-aluminum-300">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-t border-ivory-200 bg-ivory-50 px-6 py-4 text-xs sm:text-sm text-charcoal-700">
         <span>✅ نفس الرابط التفاعلي اللي بنبعته لعملائنا على واتساب قبل التصنيع</span>
-        <a href="/design-3d" class="font-bold text-gold-400 hover:underline">عاوز تصميم 3D لمقاس مطبخك؟ اطلبه الآن ←</a>
-      </div>
-    </div>
-
-    <!-- Tab 2: Real Execution Showcase -->
-    <div id="showcase-panel-real" class="showcase-panel hidden grid gap-6 md:grid-cols-3">
-      <div class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between">
-        <div class="relative aspect-[4/3] bg-obsidian-950">
-          <img
-            src="/images/kitchens/kitchen-white-led-vitrine.jpg"
-            alt="مطبخ ألوميتال أبيض مع ضلف زجاجية بإضاءة LED دافئة بعد التسليم"
-            loading="lazy"
-            class="h-full w-full object-cover"
-          />
-          <span class="absolute top-3 right-3 text-xs font-bold text-gold-400 bg-obsidian-950/85 px-3 py-1 rounded-full">صورة حقيقية بعد التسليم</span>
-        </div>
-        <div class="p-4 space-y-2">
-          <p class="text-sm font-bold text-white">مطبخ ألوميتال أبيض × نيش زجاجي بإضاءة LED</p>
-          <div class="flex items-center justify-between text-xs text-aluminum-400">
-            <span>📍 المنصورة</span>
-            <a href="/portfolio" class="text-gold-400 font-bold hover:underline">عرض الأعمال ←</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between">
-        <div class="relative aspect-[4/3] bg-obsidian-950">
-          <img
-            src="/images/kitchens/kitchen-l-beige-glossy.jpg"
-            alt="مطبخ كلادينج حرف L بيج جراي لامع من تنفيذ الصادق للألوميتال"
-            loading="lazy"
-            class="h-full w-full object-cover"
-          />
-          <span class="absolute top-3 right-3 text-xs font-bold text-emerald-400 bg-obsidian-950/85 px-3 py-1 rounded-full">تنفيذ مطابق للـ 3D</span>
-        </div>
-        <div class="p-4 space-y-2">
-          <p class="text-sm font-bold text-white">مطبخ كلادينج حرف L بيج لامع + رخامة جرانيت</p>
-          <div class="flex items-center justify-between text-xs text-aluminum-400">
-            <span>📍 الدقهلية</span>
-            <a href="/portfolio" class="text-gold-400 font-bold hover:underline">عرض الأعمال ←</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between">
-        <div class="relative aspect-[4/3] bg-obsidian-950">
-          <img
-            src="/images/kitchens/kitchen-spice-trolley-gray.jpg"
-            alt="وحدة ترولي توابل سحاب داخل مطبخ ألوميتال"
-            loading="lazy"
-            class="h-full w-full object-cover"
-          />
-          <span class="absolute top-3 right-3 text-xs font-bold text-sky-400 bg-obsidian-950/85 px-3 py-1 rounded-full">تفاصيل وإكسسوارات</span>
-        </div>
-        <div class="p-4 space-y-2">
-          <p class="text-sm font-bold text-white">وحدة ترولي توابل سحاب لاستغلال المساحات</p>
-          <div class="flex items-center justify-between text-xs text-aluminum-400">
-            <span>📍 المنصورة</span>
-            <a href="/kitchens/small-spaces" class="text-gold-400 font-bold hover:underline">المساحات الصغيرة ←</a>
-          </div>
-        </div>
+        <a href="/design-3d" class="font-bold text-bronze-600 hover:underline">عاوز تصميم 3D لمقاس مطبخك؟ اطلبه الآن ←</a>
       </div>
     </div>
   </div>
@@ -154,11 +154,11 @@ import { SITE } from '../data/site';
     tab.addEventListener('click', () => {
       const target = tab.dataset.showcaseTab;
       tabs.forEach((t) => {
-        t.classList.remove('bg-gold-500', 'text-obsidian-950');
-        t.classList.add('text-aluminum-300');
+        t.classList.remove('bg-charcoal-900', 'text-white');
+        t.classList.add('text-charcoal-700');
       });
-      tab.classList.add('bg-gold-500', 'text-obsidian-950');
-      tab.classList.remove('text-aluminum-300');
+      tab.classList.add('bg-charcoal-900', 'text-white');
+      tab.classList.remove('text-charcoal-700');
 
       if (target === '3d') {
         panel3d?.classList.remove('hidden');

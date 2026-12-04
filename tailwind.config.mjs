@@ -4,24 +4,30 @@ export default {
   theme: {
     extend: {
       colors: {
-        obsidian: {
-          950: '#07090D',
-          900: '#0D1117',
-          800: '#161C26',
-          700: '#1F2937',
+        ivory: {
+          50: '#FDFCFA',
+          100: '#F7F4EE',
+          200: '#EDE7DC',
+          300: '#DDD3C2',
         },
-        aluminum: {
-          50: '#F8FAFC',
-          100: '#F1F5F9',
-          200: '#E2E8F0',
-          300: '#CBD5E1',
-          400: '#94A3B8',
-          500: '#64748B',
+        charcoal: {
+          950: '#161A1E',
+          900: '#1F242A',
+          800: '#2E353E',
+          700: '#454E59',
+          500: '#6B7480',
         },
-        gold: {
-          400: '#E5BE67',
-          500: '#D4A853',
-          600: '#B88933',
+        bronze: {
+          400: '#C88D48',
+          500: '#AD722F',
+          600: '#8F5B20',
+          50: '#FAF4EC',
+          100: '#F3E5D2',
+        },
+        sage: {
+          700: '#264E4A',
+          600: '#2F625D',
+          50: '#EEF5F4',
         },
       },
       fontFamily: {
@@ -29,8 +35,8 @@ export default {
         display: ['"Cairo"', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
-        'glow-gold': '0 0 30px -5px rgba(212, 168, 83, 0.3)',
-        'card-dark': '0 20px 40px -15px rgba(0, 0, 0, 0.5)',
+        'soft': '0 10px 30px -10px rgba(31, 36, 42, 0.08)',
+        'elevated': '0 20px 45px -15px rgba(31, 36, 42, 0.14)',
       },
     },
   },

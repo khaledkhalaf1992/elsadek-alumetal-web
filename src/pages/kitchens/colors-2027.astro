@@ -13,16 +13,16 @@ import { COLORS_2027 } from '../../data/colors2027';
     { name: 'ألوان مطابخ 2027', url: '/kitchens/colors-2027' },
   ]}
 >
-  <section class="bg-grid-architectural py-16 lg:py-24 border-b border-aluminum-300/10">
+  <section class="bg-gradient-to-b from-ivory-100 to-white py-16 lg:py-24 border-b border-ivory-300/80">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl space-y-5">
-        <span class="inline-block rounded-full bg-gold-500/10 border border-gold-500/30 px-3.5 py-1 text-xs font-bold text-gold-400">
+        <span class="inline-block rounded-full bg-bronze-50 border border-bronze-400/40 px-3.5 py-1 text-xs font-bold text-bronze-600">
           تريندات 2027 للمطابخ
         </span>
-        <h1 class="text-3xl sm:text-5xl font-black text-white leading-tight">
-          أحدث <span class="text-gradient-gold">ألوان وتصميمات مطابخ 2027</span>
+        <h1 class="text-3xl sm:text-5xl font-black text-charcoal-900 leading-tight">
+          أحدث <span class="text-gradient-bronze">ألوان وتصميمات مطابخ 2027</span>
         </h1>
-        <p class="text-base sm:text-lg text-aluminum-300 leading-relaxed">
+        <p class="text-base sm:text-lg text-charcoal-700 leading-relaxed">
           محتارة في اختيار لون المطبخ؟ جمعنالك أشهر التركيبات اللونية المطلوبة في 2027، وتقدري تجربي أي لون منهم على تصميم مطبخك 3D قبل التنفيذ.
         </p>
       </div>
@@ -34,20 +34,20 @@ import { COLORS_2027 } from '../../data/colors2027';
       <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {
           COLORS_2027.map((c) => (
-            <div class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between">
+            <div class="showroom-card rounded-2xl overflow-hidden flex flex-col justify-between">
               <div class="h-32 flex">
                 <div class="flex-1" style={`background-color: ${c.hex};`}></div>
                 <div class="w-1/3" style={`background-color: ${c.secondaryHex};`}></div>
               </div>
               <div class="p-6 space-y-3 flex-1 flex flex-col justify-between">
                 <div>
-                  <div class="text-xs font-bold text-gold-400">{c.finish}</div>
-                  <h2 class="mt-1 text-xl font-extrabold text-white">{c.name}</h2>
-                  <p class="mt-2 text-sm text-aluminum-300 leading-relaxed">{c.tip}</p>
+                  <div class="text-xs font-bold text-bronze-600">{c.finish}</div>
+                  <h2 class="mt-1 text-xl font-extrabold text-charcoal-900">{c.name}</h2>
+                  <p class="mt-2 text-sm text-charcoal-700 leading-relaxed">{c.tip}</p>
                 </div>
-                <div class="pt-3 border-t border-aluminum-300/10 flex items-center justify-between text-xs text-aluminum-400">
+                <div class="pt-3 border-t border-ivory-300/80 flex items-center justify-between text-xs text-charcoal-500">
                   <span>مناسب لـ: {c.bestFor}</span>
-                  <a href="/design-3d" class="text-gold-400 font-bold hover:underline">جربه 3D ←</a>
+                  <a href="/design-3d" class="text-bronze-600 font-bold hover:underline">جربه 3D ←</a>
                 </div>
               </div>
             </div>
@@ -57,7 +57,7 @@ import { COLORS_2027 } from '../../data/colors2027';
     </div>
   </section>
 
-  <section class="py-16 bg-obsidian-900 border-t border-aluminum-300/10">
+  <section class="py-16 bg-ivory-100 border-t border-ivory-300/80">
     <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
       <Request3DForm defaultService="تصميم وتنفيذ مطبخ ألوميتال 3D" />
     </div>

@@ -25,16 +25,16 @@ const faqs = [
     { name: 'مطابخ للمساحات الصغيرة', url: '/kitchens/small-spaces' },
   ]}
 >
-  <section class="bg-grid-architectural py-16 lg:py-24 border-b border-aluminum-300/10">
+  <section class="bg-gradient-to-b from-ivory-100 to-white py-16 lg:py-24 border-b border-ivory-300/80">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl space-y-5">
-        <span class="inline-block rounded-full bg-gold-500/10 border border-gold-500/30 px-3.5 py-1 text-xs font-bold text-gold-400">
+        <span class="inline-block rounded-full bg-bronze-50 border border-bronze-400/40 px-3.5 py-1 text-xs font-bold text-bronze-600">
           استغلال ذكي للمساحات الضيقة
         </span>
-        <h1 class="text-3xl sm:text-5xl font-black text-white leading-tight">
-          مطابخ للمساحات الصغيرة <span class="text-gradient-gold">بأقصى سعة تخزين ممكنة</span>
+        <h1 class="text-3xl sm:text-5xl font-black text-charcoal-900 leading-tight">
+          مطابخ للمساحات الصغيرة <span class="text-gradient-bronze">بأقصى سعة تخزين ممكنة</span>
         </h1>
-        <p class="text-base sm:text-lg text-aluminum-300 leading-relaxed">
+        <p class="text-base sm:text-lg text-charcoal-700 leading-relaxed">
           المطبخ الصغير مش عائق! في الصادق للألوميتال بنحول المساحات الضيقة (2×2 أو 2×3 متر) إلى مطابخ مريحة وواسعة الحركة عبر تقسيم هندسي مدروس وتصميم 3D تفاعلي قبل التنفيذ.
         </p>
       </div>
@@ -43,7 +43,7 @@ const faqs = [
 
   <section class="py-16">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <h2 class="text-2xl sm:text-3xl font-black text-white mb-8">6 قواعد بنطبقها في مطابخ المساحات الصغيرة</h2>
+      <h2 class="text-2xl sm:text-3xl font-black text-charcoal-900 mb-8">6 قواعد بنطبقها في مطابخ المساحات الصغيرة</h2>
       <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {[
           ['1. دواليب رأسية للسقف', 'إضافة دور علوي إضافي للتخزين الموسمي يوفر 35% مساحة إضافية.'],
@@ -53,16 +53,16 @@ const faqs = [
           ['5. دمج الأجهزة (Built-in)', 'تخصيص مكان دقيق للغسالة والميكروويف والفرن بدون زحمة على الرخام.'],
           ['6. تجربة الحركة 3D', 'بتشوف فتح الأبواب والأدراج في نموذج 3D قبل ما نبدأ تصنيع.'],
         ].map(([title, desc]) => (
-          <div class="glass-card rounded-2xl p-6">
-            <h3 class="text-lg font-extrabold text-gold-400">{title}</h3>
-            <p class="mt-2 text-sm text-aluminum-300 leading-relaxed">{desc}</p>
+          <div class="showroom-card rounded-2xl p-6">
+            <h3 class="text-lg font-extrabold text-bronze-600">{title}</h3>
+            <p class="mt-2 text-sm text-charcoal-700 leading-relaxed">{desc}</p>
           </div>
         ))}
       </div>
     </div>
   </section>
 
-  <section class="py-16 bg-obsidian-900 border-t border-aluminum-300/10">
+  <section class="py-16 bg-ivory-100 border-t border-ivory-300/80">
     <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
       <Request3DForm defaultService="مطبخ للمساحات الصغيرة" />
     </div>

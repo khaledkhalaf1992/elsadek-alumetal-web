@@ -9,23 +9,16 @@
   }
 
   body {
-    @apply bg-obsidian-950 text-aluminum-100 antialiased selection:bg-gold-500/30 selection:text-gold-400;
+    @apply bg-ivory-50 text-charcoal-900 antialiased selection:bg-bronze-100 selection:text-bronze-600;
   }
 }
 
 @layer utilities {
-  .bg-grid-architectural {
-    background-image:
-      linear-gradient(to right, rgba(203, 213, 225, 0.04) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(203, 213, 225, 0.04) 1px, transparent 1px);
-    background-size: 40px 40px;
+  .showroom-card {
+    @apply bg-white border border-ivory-300/80 shadow-soft;
   }
 
-  .text-gradient-gold {
-    @apply bg-gradient-to-l from-gold-400 via-amber-200 to-gold-500 bg-clip-text text-transparent;
-  }
-
-  .glass-card {
-    @apply bg-obsidian-800/70 backdrop-blur-md border border-aluminum-300/10;
+  .text-gradient-bronze {
+    @apply bg-gradient-to-l from-bronze-600 via-bronze-500 to-bronze-400 bg-clip-text text-transparent;
   }
 }
