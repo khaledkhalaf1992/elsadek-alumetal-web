@@ -6,7 +6,7 @@ import BeforeAfterSlider from '../components/BeforeAfterSlider.astro';
 import PriceEstimator from '../components/PriceEstimator.astro';
 import Request3DForm from '../components/Request3DForm.astro';
 import FAQSection from '../components/FAQSection.astro';
-import { SITE, whatsappUrl } from '../data/site';
+import { SITE } from '../data/site';
 
 const homeFaqs = [
   {
@@ -33,97 +33,93 @@ const homeFaqs = [
   description="اطلب معاينة وتصميم 3D لمطبخك قبل التنفيذ مع الصادق للألوميتال في المنصورة والدقهلية. مطابخ كلادينج وفايبر، شبابيك وأبواب ألوميتال و UPVC، صيانة ونقل مطابخ، وتشطيب صيدليات وعيادات."
   faqs={homeFaqs}
 >
-  <!-- Warm Kitchen Showroom Hero -->
-  <section class="relative overflow-hidden bg-gradient-to-b from-ivory-100 via-ivory-50 to-white pt-10 pb-16 lg:pt-16 lg:pb-24 border-b border-ivory-200">
+  <!-- Editorial Architectural Split Hero -->
+  <section class="relative bg-ivory-50 pt-8 pb-14 lg:pt-12 lg:pb-20 border-b border-ivory-200">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="grid items-center gap-10 lg:grid-cols-12">
-        <!-- Text Column -->
-        <div class="lg:col-span-6 space-y-6">
-          <div class="inline-flex flex-wrap items-center gap-2 rounded-full border border-bronze-400/40 bg-bronze-50 px-4 py-1.5 text-xs font-bold text-bronze-600">
-            <span>📍 المنصورة والدقهلية</span>
-            <span>•</span>
-            <span>نشاط تجاري موثق على خرائط جوجل</span>
+      <div class="grid items-stretch gap-8 lg:grid-cols-12">
+        <!-- Editorial Typography Column -->
+        <div class="lg:col-span-6 flex flex-col justify-between py-4 space-y-8">
+          <div class="space-y-6">
+            <div class="inline-flex items-center gap-2.5 rounded-full border border-charcoal-900/15 bg-white px-4 py-1.5 text-xs font-semibold text-charcoal-800 shadow-soft">
+              <span class="h-2 w-2 rounded-full bg-bronze-500"></span>
+              <span>المنصورة والدقهلية • موثق على خرائط جوجل</span>
+            </div>
+
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.4rem] font-bold text-charcoal-900 leading-[1.15]">
+              مطبخك يتصمّم <span class="text-gradient-bronze">3D مجاناً</span>
+              <span class="block mt-1">وتستلمه مطابقاً للواقع</span>
+            </h1>
+
+            <p class="text-base sm:text-lg leading-relaxed text-charcoal-700 max-w-xl">
+              في <strong class="text-charcoal-950">الصادق للألوميتال</strong> بنرفع المقاسات الهندسية لمطبخك، ونبعتلك رابط معاينة ثلاثي الأبعاد تلف منه المطبخ وتعدّل الألوان براحتك، وبعدها ننفذه بالكلادينج والفايبر وقطاعات الـ UPVC الأصلية.
+            </p>
+
+            <div class="flex flex-wrap gap-3 pt-1">
+              <a
+                href="/design-3d"
+                class="inline-flex items-center justify-center gap-2 rounded-2xl bg-charcoal-900 px-7 py-4 text-sm sm:text-base font-bold text-white shadow-elevated transition hover:bg-bronze-500"
+              >
+                احجز معاينة وتصميم 3D الآن
+              </a>
+              <a
+                href="/portfolio"
+                class="inline-flex items-center justify-center gap-2 rounded-2xl border border-ivory-300 bg-white px-6 py-4 text-sm sm:text-base font-bold text-charcoal-900 shadow-soft transition hover:border-charcoal-900"
+              >
+                معرض الصور الحقيقية
+              </a>
+            </div>
           </div>
 
-          <h1 class="text-3xl sm:text-5xl font-black text-charcoal-900 leading-[1.2]">
-            مطبخك بيتصمم <span class="text-gradient-bronze">3D مجاناً</span>
-            <span class="block mt-1">وتشوفه قبل ما نقطع لوح واحد</span>
-          </h1>
-
-          <p class="text-base sm:text-lg leading-relaxed text-charcoal-700">
-            في <strong class="text-charcoal-950">الصادق للألوميتال</strong> بنرفع مقاسات مطبخك، وبنبعتلك رابط معاينة 3D تفاعلي تلف منه المطبخ وتعدل براحتك، ثم ننفذه بالكلادينج والفايبر وقطاعات الـ UPVC الأصلية مطابقاً للواقع 100%.
-          </p>
-
-          <div class="flex flex-wrap gap-3 pt-1">
-            <a
-              href="/design-3d"
-              class="inline-flex items-center justify-center gap-2 rounded-xl bg-bronze-500 px-6 py-4 text-sm sm:text-base font-extrabold text-white shadow-soft transition hover:bg-bronze-600"
-            >
-              اطلب معاينة وتصميم 3D الآن
-            </a>
-            <a
-              href="/portfolio"
-              class="inline-flex items-center justify-center gap-2 rounded-xl border border-ivory-300 bg-white px-6 py-4 text-sm sm:text-base font-bold text-charcoal-900 shadow-soft transition hover:border-bronze-400 hover:text-bronze-600"
-            >
-              تصفح صور شغلنا على الطبيعة
-            </a>
-          </div>
-
-          <div class="grid grid-cols-3 gap-4 pt-5 border-t border-ivory-300">
+          <!-- Architectural Numbers Strip -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-ivory-200">
             <div>
-              <div class="text-2xl sm:text-3xl font-black text-charcoal-900">100%</div>
+              <div class="font-display text-2xl sm:text-3xl font-bold text-charcoal-900">100%</div>
               <div class="text-xs text-charcoal-500 mt-0.5">مطابقة الـ 3D للواقع</div>
             </div>
             <div>
-              <div class="text-2xl sm:text-3xl font-black text-bronze-600">+1000</div>
-              <div class="text-xs text-charcoal-500 mt-0.5">صورة وفيديو حقيقي</div>
+              <div class="font-display text-2xl sm:text-3xl font-bold text-bronze-600">+99</div>
+              <div class="text-xs text-charcoal-500 mt-0.5">عمل موثق بالصور</div>
             </div>
             <div>
-              <div class="text-2xl sm:text-3xl font-black text-sage-700">48 ساعة</div>
+              <div class="font-display text-2xl sm:text-3xl font-bold text-sage-700">48 س</div>
               <div class="text-xs text-charcoal-500 mt-0.5">صيانة ونقل بالمنصورة</div>
             </div>
           </div>
         </div>
 
-        <!-- Real Photo Collage Column -->
-        <div class="lg:col-span-6">
-          <div class="grid grid-cols-12 gap-3 sm:gap-4 items-stretch">
-            <div class="col-span-7 relative overflow-hidden rounded-3xl shadow-elevated border border-ivory-300 aspect-[3/4]">
+        <!-- Asymmetric Photo Showcase Column -->
+        <div class="lg:col-span-6 grid grid-cols-12 gap-4">
+          <div class="col-span-8 relative overflow-hidden rounded-[2rem] shadow-elevated border border-ivory-200 min-h-[380px] lg:min-h-[500px]">
+            <img
+              src="/images/kitchens/kitchen-wood-white-led-bar.jpg"
+              alt="مطبخ ألوميتال خشابي وأوف وايت بإضاءة LED وبار رخام أسود من تنفيذ الصادق للألوميتال"
+              class="h-full w-full object-cover"
+            />
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-charcoal-950/90 via-charcoal-950/40 to-transparent p-6 text-white">
+              <span class="inline-block rounded-full bg-bronze-500 px-3 py-1 text-[11px] font-bold">تنفيذ فعلي على الطبيعة</span>
+              <div class="mt-2 font-display text-xl font-bold">مطبخ خشابي × أوف وايت بإضاءة LED</div>
+            </div>
+          </div>
+
+          <div class="col-span-4 flex flex-col gap-4">
+            <div class="relative flex-1 overflow-hidden rounded-[1.5rem] shadow-soft border border-ivory-200">
               <img
-                src="/images/kitchens/kitchen-white-led-vitrine.jpg"
-                alt="مطبخ ألوميتال أبيض مع ضلف زجاجية وإضاءة LED من تنفيذ الصادق للألوميتال"
+                src="/images/kitchens/kitchen-white-smoked-glass-washer.jpg"
+                alt="مطبخ كلادينج أبيض مع زجاج فاميه"
                 class="h-full w-full object-cover"
               />
-              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-charcoal-950/85 via-charcoal-950/30 to-transparent p-4 text-white">
-                <span class="text-[11px] font-bold bg-bronze-500 px-2.5 py-0.5 rounded-full">تنفيذ فعلي</span>
-                <div class="mt-1 text-sm font-bold">مطبخ ألوميتال أبيض + إضاءة LED</div>
-              </div>
             </div>
 
-            <div class="col-span-5 flex flex-col gap-3 sm:gap-4">
-              <div class="relative flex-1 overflow-hidden rounded-2xl shadow-soft border border-ivory-300">
-                <img
-                  src="/images/kitchens/kitchen-l-beige-glossy.jpg"
-                  alt="مطبخ كلادينج حرف L بيج لامع"
-                  class="h-full w-full object-cover"
-                />
-              </div>
-
-              <div class="rounded-2xl bg-charcoal-900 p-4 text-white shadow-soft space-y-2.5">
-                <div class="text-xs font-bold text-bronze-400">نموذج 3D تفاعلي حي</div>
-                <p class="text-xs text-ivory-200 leading-relaxed">
-                  جرب تلف المطبخ 360 درجة بنفسك قبل التصنيع
-                </p>
-                <a
-                  href={SITE.links.sample3D}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex w-full items-center justify-center rounded-xl bg-bronze-500 py-2.5 text-xs font-bold text-white hover:bg-bronze-400 transition"
-                >
-                  افتح المعاينة 3D ↗
-                </a>
-              </div>
-            </div>
+            <a
+              href={SITE.links.sample3D}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group rounded-[1.5rem] bg-charcoal-900 p-5 text-white shadow-elevated flex flex-col justify-between hover:bg-charcoal-800 transition"
+            >
+              <div class="text-xs font-bold text-bronze-400">معاينة حية</div>
+              <div class="my-2 font-display text-base font-bold leading-snug">جرّب تلفّ مطبخ 3D بإيدك</div>
+              <div class="text-xs text-ivory-200 group-hover:text-bronze-400 transition">افتح النموذج ↗</div>
+            </a>
           </div>
         </div>
       </div>
@@ -136,67 +132,74 @@ const homeFaqs = [
   <!-- Free Design 100% Offer -->
   <FreeDesignOffer />
 
-  <!-- Core Services Grid with Real Photos -->
-  <section class="py-16">
+  <!-- Asymmetric Bento Services Section -->
+  <section class="py-20">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-2xl mx-auto mb-12">
-        <span class="text-xs font-bold text-bronze-600">خدماتنا المتكاملة</span>
-        <h2 class="mt-2 text-3xl sm:text-4xl font-black text-charcoal-900">كل حلول المطابخ والألوميتال والـ UPVC</h2>
-        <p class="mt-3 text-sm sm:text-base text-charcoal-500">
-          شغل متقن وخامات أصلية تتحمل الاستعمال اليومي في المنصورة والدقهلية.
-        </p>
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+        <div>
+          <span class="text-xs font-bold text-bronze-600">تخصصات الصادق للألوميتال</span>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-charcoal-900">حلول متكاملة للمطابخ والشبابيك والصيانة</h2>
+        </div>
+        <a href="/portfolio" class="text-sm font-bold text-charcoal-900 hover:text-bronze-600 transition">مشاهدة كل الأعمال ←</a>
       </div>
 
-      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-        <a href="/kitchens" class="group showroom-card rounded-2xl overflow-hidden transition hover:-translate-y-1 flex flex-col justify-between">
-          <div>
-            <img src="/images/kitchens/kitchen-u-wood-black-marble.jpg" alt="مطابخ ألوميتال كلادينج وفايبر" loading="lazy" class="aspect-[4/3] w-full object-cover group-hover:scale-105 transition duration-500" />
-            <div class="p-5">
-              <h3 class="text-lg font-extrabold text-charcoal-900 group-hover:text-bronze-600 transition">مطابخ ألوميتال 3D</h3>
-              <p class="mt-1.5 text-sm text-charcoal-600 leading-relaxed">كلادينج وفايبر بألوان 2027، وحلول ذكية للمساحات الصغيرة.</p>
-            </div>
+      <div class="grid gap-6 lg:grid-cols-12">
+        <!-- Bento 1: Kitchens (Large 7 cols) -->
+        <a href="/kitchens" class="lg:col-span-7 group relative overflow-hidden rounded-[2rem] shadow-soft border border-ivory-200 min-h-[340px] flex items-end">
+          <img src="/images/kitchens/kitchen-light-wood-black-tall.jpg" alt="مطابخ ألوميتال كلادينج وفايبر ومساحات صغيرة" loading="lazy" class="absolute inset-0 h-full w-full object-cover group-hover:scale-105 transition duration-700" />
+          <div class="absolute inset-0 bg-gradient-to-t from-charcoal-950/90 via-charcoal-950/35 to-transparent"></div>
+          <div class="relative p-7 text-white space-y-2 max-w-lg">
+            <span class="inline-block rounded-full bg-bronze-500 px-3 py-1 text-[11px] font-bold">01 • مطابخ 3D</span>
+            <h3 class="text-2xl sm:text-3xl font-bold">مطابخ ألوميتال كلادينج وفايبر</h3>
+            <p class="text-sm text-ivory-200">تصميمات مخصصة للمساحات الكبيرة والصغيرة بأحدث ألوان 2027 وإكسسوارات سوفت كلوز.</p>
           </div>
-          <div class="px-5 pb-5 text-xs font-bold text-bronze-600">اكتشف التصاميم ←</div>
         </a>
 
-        <a href="/windows-doors" class="group showroom-card rounded-2xl overflow-hidden transition hover:-translate-y-1 flex flex-col justify-between">
-          <div>
-            <img src="/images/windows-doors/window-upvc-georgian-grid.jpg" alt="شبابيك وأبواب ألوميتال و UPVC" loading="lazy" class="aspect-[4/3] w-full object-cover group-hover:scale-105 transition duration-500" />
-            <div class="p-5">
-              <h3 class="text-lg font-extrabold text-charcoal-900 group-hover:text-bronze-600 transition">شبابيك وأبواب UPVC</h3>
-              <p class="mt-1.5 text-sm text-charcoal-600 leading-relaxed">قطاعات PS وجامبو و UPVC عازل للصوت والأتربة بزجاج دبل.</p>
-            </div>
+        <!-- Bento 2: Windows & UPVC (5 cols) -->
+        <a href="/windows-doors" class="lg:col-span-5 group relative overflow-hidden rounded-[2rem] shadow-soft border border-ivory-200 min-h-[340px] flex items-end">
+          <img src="/images/windows-doors/win-upvc-double-casement-open.jpg" alt="شبابيك وأبواب ألوميتال و UPVC عازلة للصوت" loading="lazy" class="absolute inset-0 h-full w-full object-cover group-hover:scale-105 transition duration-700" />
+          <div class="absolute inset-0 bg-gradient-to-t from-charcoal-950/90 via-charcoal-950/35 to-transparent"></div>
+          <div class="relative p-7 text-white space-y-2">
+            <span class="inline-block rounded-full bg-sage-600 px-3 py-1 text-[11px] font-bold">02 • عزل تام</span>
+            <h3 class="text-2xl font-bold">شبابيك وأبواب ألوميتال و UPVC</h3>
+            <p class="text-sm text-ivory-200">قطاعات PS وجامبو و UPVC بزجاج دبل مانع للأتربة والضوضاء.</p>
           </div>
-          <div class="px-5 pb-5 text-xs font-bold text-bronze-600">المواصفات والقطاعات ←</div>
         </a>
 
-        <a href="/maintenance-mansoura" class="group showroom-card rounded-2xl overflow-hidden transition hover:-translate-y-1 flex flex-col justify-between">
-          <div>
-            <img src="/images/kitchens/kitchen-deep-drawers.jpg" alt="صيانة وتعديل وفك وتركيب ونقل مطابخ بالمنصورة" loading="lazy" class="aspect-[4/3] w-full object-cover group-hover:scale-105 transition duration-500" />
-            <div class="p-5">
-              <h3 class="text-lg font-extrabold text-charcoal-900 group-hover:text-bronze-600 transition">صيانة ونقل بالمنصورة</h3>
-              <p class="mt-1.5 text-sm text-charcoal-600 leading-relaxed">تغيير مفصلات وضلف، وتعديل وفك وتركيب ونقل المطابخ بالمنصورة.</p>
-            </div>
+        <!-- Bento 3: Maintenance Mansoura (5 cols) -->
+        <a href="/maintenance-mansoura" class="lg:col-span-5 group showroom-card rounded-[2rem] overflow-hidden flex flex-col justify-between hover:border-bronze-400 transition">
+          <div class="aspect-[16/10] overflow-hidden">
+            <img src="/images/kitchens/kitchen-light-wood-drawers-upper.jpg" alt="صيانة وتعديل وفك وتركيب ونقل مطابخ في المنصورة" loading="lazy" class="h-full w-full object-cover group-hover:scale-105 transition duration-500" />
           </div>
-          <div class="px-5 pb-5 text-xs font-bold text-bronze-600">اطلب فني صيانة ←</div>
+          <div class="p-6 space-y-2">
+            <span class="text-xs font-bold text-sage-700">03 • خدمة سريعة بالمنصورة</span>
+            <h3 class="text-xl font-bold text-charcoal-900 group-hover:text-bronze-600 transition">صيانة وتعديل وفك ونقل مطابخ في المنصورة</h3>
+            <p class="text-sm text-charcoal-600">تغيير مفصلات ومجاري وضلف، ونقل وتعديل المطبخ بالكامل للشقة الجديدة خلال 48 ساعة.</p>
+          </div>
         </a>
 
-        <a href="/commercial-fitout" class="group showroom-card rounded-2xl overflow-hidden transition hover:-translate-y-1 flex flex-col justify-between">
-          <div>
-            <img src="/images/custom-units/window-exhaust-fan-cutout.jpg" alt="تشطيب صيدليات وعيادات بوحدات ألوميتال" loading="lazy" class="aspect-[4/3] w-full object-cover group-hover:scale-105 transition duration-500" />
-            <div class="p-5">
-              <h3 class="text-lg font-extrabold text-charcoal-900 group-hover:text-bronze-600 transition">صيدليات وعيادات</h3>
-              <p class="mt-1.5 text-sm text-charcoal-600 leading-relaxed">تشطيب متكامل للصيدليات والعيادات بوحدات ألوميتال سهلة التعقيم.</p>
-            </div>
+        <!-- Bento 4: Commercial & Bathroom Vanities (7 cols) -->
+        <a href="/commercial-fitout" class="lg:col-span-7 group showroom-card rounded-[2rem] overflow-hidden grid sm:grid-cols-2 hover:border-bronze-400 transition">
+          <div class="overflow-hidden min-h-[240px]">
+            <img src="/images/gallery/138_115902190196682.jpg" alt="تشطيب صيدليات وعيادات بوحدات ألوميتال وفاترينات زجاجية" loading="lazy" class="h-full w-full object-cover group-hover:scale-105 transition duration-500" />
           </div>
-          <div class="px-5 pb-5 text-xs font-bold text-bronze-600">حلول الأنشطة التجارية ←</div>
+          <div class="p-7 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <span class="text-xs font-bold text-bronze-600">04 • وحدات تجارية وطبية</span>
+              <h3 class="text-2xl font-bold text-charcoal-900 group-hover:text-bronze-600 transition">تشطيب صيدليات وعيادات ووحدات حمامات</h3>
+              <p class="text-sm text-charcoal-600 leading-relaxed">
+                أدراج أدوية، دواليب تعقيم، فاترينات عرض، ووحدات أحواض مقاومة للمياه والرطوبة 100%.
+              </p>
+            </div>
+            <span class="text-xs font-bold text-bronze-600">اطلب معاينة هندسية ←</span>
+          </div>
         </a>
       </div>
     </div>
   </section>
 
   <!-- Interactive Before/After + Estimator -->
-  <section class="py-16 bg-ivory-100 border-y border-ivory-300/70">
+  <section class="py-16 bg-ivory-100 border-y border-ivory-200">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
       <BeforeAfterSlider />
       <PriceEstimator />
@@ -209,7 +212,7 @@ const homeFaqs = [
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
         <div>
           <span class="text-xs font-bold text-bronze-600">أدلة اختيار الخامات</span>
-          <h2 class="mt-2 text-3xl font-black text-charcoal-900">اختار صح قبل ما تدفع: مقارنات فنية من واقع الشغل</h2>
+          <h2 class="mt-2 text-3xl font-bold text-charcoal-900">اختار صح قبل ما تدفع: مقارنات فنية من واقع الشغل</h2>
         </div>
         <a href="/guides" class="text-sm font-bold text-bronze-600 hover:underline">عرض كل الأدلة ←</a>
       </div>
@@ -217,17 +220,17 @@ const homeFaqs = [
       <div class="grid gap-6 md:grid-cols-3">
         <a href="/guides/cladding-vs-fiber" class="showroom-card rounded-2xl p-6 hover:border-bronze-400 transition">
           <span class="text-xs font-bold text-bronze-600">مقارنة مطابخ</span>
-          <h3 class="mt-2 text-lg font-extrabold text-charcoal-900">إيه الفرق بين الكلادينج والفايبر؟</h3>
+          <h3 class="mt-2 text-lg font-bold text-charcoal-900">إيه الفرق بين الكلادينج والفايبر؟</h3>
           <p class="mt-2 text-sm text-charcoal-600">مقارنة صريحة في السعر، التحمل، التنظيف، والألوان المناسبة لمطبخك.</p>
         </a>
         <a href="/guides/alumetal-vs-hdf" class="showroom-card rounded-2xl p-6 hover:border-bronze-400 transition">
           <span class="text-xs font-bold text-bronze-600">اختيار الخامة</span>
-          <h3 class="mt-2 text-lg font-extrabold text-charcoal-900">أفضل خامات المطابخ: ألوميتال أم HDF؟</h3>
+          <h3 class="mt-2 text-lg font-bold text-charcoal-900">أفضل خامات المطابخ: ألوميتال أم HDF؟</h3>
           <p class="mt-2 text-sm text-charcoal-600">ليه الألوميتال الكلادينج بيكسب في الرطوبة والحشرات والعمر الافتراضي في مصر؟</p>
         </a>
         <a href="/guides/alumetal-vs-upvc" class="showroom-card rounded-2xl p-6 hover:border-bronze-400 transition">
           <span class="text-xs font-bold text-bronze-600">أبواب وشبابيك</span>
-          <h3 class="mt-2 text-lg font-extrabold text-charcoal-900">الفرق بين الألوميتال و UPVC للشبابيك</h3>
+          <h3 class="mt-2 text-lg font-bold text-charcoal-900">الفرق بين الألوميتال و UPVC للشبابيك</h3>
           <p class="mt-2 text-sm text-charcoal-600">متى تختار UPVC لعزل الصوت والحرارة ومتى يكون الألوميتال أفضل؟</p>
         </a>
       </div>
@@ -235,12 +238,12 @@ const homeFaqs = [
   </section>
 
   <!-- Google Business & Booking Form -->
-  <section class="py-16 bg-ivory-100 border-t border-ivory-300/70">
+  <section class="py-16 bg-ivory-100 border-t border-ivory-200">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="grid gap-10 lg:grid-cols-12 items-start">
         <div class="lg:col-span-5 space-y-6">
           <span class="text-xs font-bold text-bronze-600">موثوقية حقيقية</span>
-          <h2 class="text-3xl font-black text-charcoal-900">تواصل مع الصادق للألوميتال مباشرة</h2>
+          <h2 class="text-3xl font-bold text-charcoal-900">تواصل مع الصادق للألوميتال مباشرة</h2>
           <p class="text-sm leading-relaxed text-charcoal-700">
             تقدر تراجع تقييمات عملائنا وموقعنا على خريطة جوجل الموثقة، أو تشوف صور وفيديوهات الشغل على الطبيعة على صفحتنا الرسمية.
           </p>

@@ -1,7 +1,18 @@
 ---
+import fs from 'node:fs';
+import path from 'node:path';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { PORTFOLIO_ITEMS } from '../data/portfolio';
 import { SITE } from '../data/site';
+
+const galleryDir = path.join(process.cwd(), 'public', 'images', 'gallery');
+const allGalleryPhotos = fs.existsSync(galleryDir)
+  ? fs
+      .readdirSync(galleryDir)
+      .filter((f) => /\.(jpg|jpeg|png|webp)$/i.test(f))
+      .sort()
+      .map((f) => `/images/gallery/${f}`)
+  : [];
 
 const categories = [
   { id: 'all', label: 'الكل' },
@@ -135,7 +146,67 @@ const categories = [
       </div>
     </div>
   </section>
+
+  <!-- Full 169-Photo Real Archive from Facebook -->
+  <section class="py-16 bg-ivory-100 border-t border-ivory-200">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-bold text-bronze-600">أرشيف الأعمال الحقيقية</span>
+          <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-charcoal-900">
+            كل صور أعمالنا على الطبيعة ({allGalleryPhotos.length} صورة)
+          </h2>
+        </div>
+        <span class="text-xs text-charcoal-500">مصورة مباشرة من داخل شقق وعيادات وصيدليات عملائنا</span>
+      </div>
+
+      <div id="full-gallery-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
+        {
+          allGalleryPhotos.map((src, idx) => (
+            <a
+              href={src}
+              target="_blank"
+              rel="noopener noreferrer"
+              class:list={[
+                'gallery-archive-item group relative aspect-square overflow-hidden rounded-xl border border-ivory-300 bg-white shadow-soft',
+                idx >= 24 ? 'hidden' : '',
+              ]}
+            >
+              <img
+                src={src}
+                alt={`عمل من تنفيذ الصادق للألوميتال رقم ${idx + 1}`}
+                loading="lazy"
+                class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+              />
+            </a>
+          ))
+        }
+      </div>
+
+      {allGalleryPhotos.length > 24 && (
+        <div class="mt-8 text-center">
+          <button
+            id="show-all-gallery-btn"
+            type="button"
+            class="rounded-xl bg-charcoal-900 px-8 py-3.5 text-sm font-bold text-white shadow-soft hover:bg-bronze-500 transition"
+          >
+            عرض باقي الـ {allGalleryPhotos.length} صورة كاملة ↓
+          </button>
+        </div>
+      )}
+    </div>
+  </section>
 </BaseLayout>
+
+<script>
+  const showAllBtn = document.getElementById('show-all-gallery-btn');
+  showAllBtn?.addEventListener('click', () => {
+    document.querySelectorAll('.gallery-archive-item.hidden').forEach((el) => {
+      el.classList.remove('hidden');
+    });
+    showAllBtn.remove();
+  });
+</script>
 
 <script>
   const filterBtns = document.querySelectorAll<HTMLButtonElement>('.portfolio-filter');

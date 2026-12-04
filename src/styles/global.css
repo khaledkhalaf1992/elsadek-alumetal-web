@@ -5,7 +5,11 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    font-family: 'Cairo', 'Tajawal', system-ui, sans-serif;
+    font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'El Messiri', 'IBM Plex Sans Arabic', system-ui, sans-serif;
   }
 
   body {
@@ -15,7 +19,7 @@
 
 @layer utilities {
   .showroom-card {
-    @apply bg-white border border-ivory-300/80 shadow-soft;
+    @apply bg-white border border-ivory-200 shadow-soft;
   }
 
   .text-gradient-bronze {
