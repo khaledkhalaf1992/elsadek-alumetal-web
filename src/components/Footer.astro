@@ -1,5 +1,6 @@
 ---
 import { SITE } from '../data/site';
+import BrandLogo from './BrandLogo.astro';
 ---
 
 <footer class="border-t border-ivory-300 bg-charcoal-900 text-ivory-200 pt-16 pb-24 md:pb-10">
@@ -7,12 +8,10 @@ import { SITE } from '../data/site';
     <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
       <!-- Brand -->
       <div class="space-y-4">
-        <div class="flex items-center gap-3">
-          <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-bronze-500 text-white font-black text-lg">
-            ص
-          </div>
+        <a href="/" class="inline-flex items-center gap-3 group">
+          <BrandLogo variant="footer" />
           <span class="text-lg font-extrabold text-white">{SITE.name}</span>
-        </div>
+        </a>
         <p class="text-sm leading-relaxed text-ivory-300/80">
           خبرة عملية في تصميم وتنفيذ مطابخ الألوميتال بنظام المعاينة ثلاثية الأبعاد (3D) قبل التصنيع، وأبواب وشبابيك الألوميتال والـ UPVC، وصيانة وتعديل ونقل المطابخ بالمنصورة والدقهلية.
         </p>

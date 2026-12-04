@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="16" fill="#12231F"/>
+  <!-- Architectural 3D Kitchen / Aluminum Profile Emblem -->
+  <path d="M32 12L50 22.5V41.5L32 52L14 41.5V22.5L32 12Z" stroke="#FAF8F4" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Mitered Aluminum Cabinet / Door Panels -->
+  <path d="M32 12V32M32 32L50 22.5M32 32L14 22.5" stroke="#FAF8F4" stroke-width="2.2" stroke-linejoin="round"/>
+  <!-- Copper Accent Facet (3D Precision) -->
+  <path d="M32 32L50 22.5V41.5L32 52V32Z" fill="#C86D44" fill-opacity="0.9"/>
+  <!-- Inner Cabinet Handle / Frame Detail -->
+  <path d="M38 35V43" stroke="#FAF8F4" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M21 29.5L27 33V43.5L21 40V29.5Z" stroke="#DC855D" stroke-width="1.8" stroke-linejoin="round"/>
+</svg>

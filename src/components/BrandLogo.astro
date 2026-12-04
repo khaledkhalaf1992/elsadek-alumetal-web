@@ -1,0 +1,50 @@
+---
+interface Props {
+  variant?: 'header' | 'footer';
+}
+
+const { variant = 'header' } = Astro.props;
+const isHeader = variant === 'header';
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 64 64"
+  fill="none"
+  class:list={['shrink-0 transition-transform duration-300 group-hover:scale-105', isHeader ? 'h-11 w-11' : 'h-10 w-10']}
+  aria-hidden="true"
+>
+  <rect
+    width="64"
+    height="64"
+    rx="16"
+    fill={isHeader ? '#12231F' : '#1B322C'}
+    stroke={isHeader ? 'none' : '#2E4740'}
+    stroke-width="1.5"
+  />
+  <!-- Isometric 3D Kitchen & Aluminum Frame -->
+  <path
+    d="M32 12L50 22.5V41.5L32 52L14 41.5V22.5L32 12Z"
+    stroke="#FAF8F4"
+    stroke-width="2.4"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M32 32L50 22.5V41.5L32 52V32Z"
+    fill="#C86D44"
+    fill-opacity="0.92"
+  />
+  <path
+    d="M32 12V32M32 32L50 22.5M32 32L14 22.5"
+    stroke="#FAF8F4"
+    stroke-width="2.2"
+    stroke-linejoin="round"
+  />
+  <path d="M38 35V43" stroke="#FAF8F4" stroke-width="2.4" stroke-linecap="round" />
+  <path
+    d="M20.5 29L27 32.8V43.5L20.5 39.7V29Z"
+    stroke="#DC855D"
+    stroke-width="1.8"
+    stroke-linejoin="round"
+  />
+</svg>
