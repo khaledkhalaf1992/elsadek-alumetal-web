@@ -27,7 +27,7 @@ export const PORTFOLIO_ITEMS: ProjectItem[] = [
       'تصميم مطبخ مودرن مع وحدة نيش زجاجية مضاءة بـ LED دافئ، مصمم 3D أولاً ثم منفذ بدقة تامة.',
     image: '/images/kitchens/kitchen-white-led-vitrine.jpg',
     alt: 'مطبخ ألوميتال أبيض مع ضلف زجاجية بإضاءة LED دافئة من تنفيذ الصادق للألوميتال',
-    share3dUrl: 'https://8cb15537.elsadek-alumetal-studio.pages.dev/?share=064b3020ff',
+    share3dUrl: 'https://elsadek-alumetal-studio.pages.dev/?share=064b3020ff',
     hasVideo: true,
     highlights: ['إضاءة LED مخفية', 'مفصلات سوفت كلوز', 'مقاوم للرطوبة'],
   },
@@ -42,7 +42,7 @@ export const PORTFOLIO_ITEMS: ProjectItem[] = [
       'استغلال مثالي لزاوية المطبخ بحرف L مع تقسيم وحدات علوية وسفلية متناسقة مع الرخام.',
     image: '/images/kitchens/kitchen-l-beige-glossy.jpg',
     alt: 'مطبخ ألوميتال كلادينج حرف L بيج لامع مع رخامة جرانيت',
-    share3dUrl: 'https://8cb15537.elsadek-alumetal-studio.pages.dev/?share=064b3020ff',
+    share3dUrl: 'https://elsadek-alumetal-studio.pages.dev/?share=064b3020ff',
     highlights: ['كلادينج أصلي', 'تقسيم حرف L', 'سهل التنظيف'],
   },
   {
@@ -69,7 +69,7 @@ export const PORTFOLIO_ITEMS: ProjectItem[] = [
       'تصميم ذكي للمساحات المحدودة مع تخصيص أماكن الأجهزة الكهربائية واستغلال الارتفاع بالكامل.',
     image: '/images/kitchens/kitchen-compact-black-white.jpg',
     alt: 'مطبخ ألوميتال مدمج أبيض وأسود للمساحات الصغيرة',
-    share3dUrl: 'https://8cb15537.elsadek-alumetal-studio.pages.dev/?share=064b3020ff',
+    share3dUrl: 'https://elsadek-alumetal-studio.pages.dev/?share=064b3020ff',
     highlights: ['تخصيص أماكن الأجهزة', 'لون فاتح يوسع المساحة', 'تشطيب مودرن'],
   },
   {

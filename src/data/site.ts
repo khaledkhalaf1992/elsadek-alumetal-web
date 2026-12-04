@@ -25,8 +25,8 @@ export const SITE = {
   links: {
     googleMaps: 'https://share.google/L92Qo3xPEHVbdcvR9',
     facebook: 'https://www.facebook.com/profile.php?id=100067680054923',
-    studioPortal: 'https://8cb15537.elsadek-alumetal-studio.pages.dev/',
-    sample3D: 'https://8cb15537.elsadek-alumetal-studio.pages.dev/?share=064b3020ff',
+    studioPortal: 'https://elsadek-alumetal-studio.pages.dev/',
+    sample3D: 'https://elsadek-alumetal-studio.pages.dev/?share=064b3020ff',
   },
   developer: {
     name: 'Khaled Khalaf',
