@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import BrandLogo from '../../components/BrandLogo.astro';
 import { SITE } from '../../data/site';
 
 const passport = {
@@ -189,28 +190,56 @@ const passport = {
           </button>
         </form>
 
-        <!-- Printable QR Card -->
+        <!-- Printable Branded QR Sticker Card -->
         <div class="lg:col-span-5 showroom-card rounded-2xl p-6 text-center space-y-4">
-          <div class="text-xs font-bold text-bronze-600">ملصق المطبخ (QR Sticker)</div>
-          <div class="mx-auto w-44 rounded-2xl border-2 border-charcoal-900 bg-white p-3 shadow-soft">
-            <img src="/qr-demo-01.png" alt="رمز QR لصفحة ضمان المطبخ" class="w-full h-auto" />
-            <div class="mt-2 text-[11px] font-extrabold text-charcoal-900">{passport.code}</div>
-            <div class="text-[10px] text-charcoal-500">امسح الكود للضمان والصيانة</div>
+          <div class="text-xs font-bold text-bronze-600">ملصق المطبخ الاحترافي (QR Sticker)</div>
+
+          <div
+            id="printable-qr-sticker"
+            class="mx-auto max-w-[280px] overflow-hidden rounded-2xl border-2 border-charcoal-900 bg-white shadow-elevated text-center"
+          >
+            <!-- Top Branded Header -->
+            <div class="bg-charcoal-900 px-4 py-3 text-white flex items-center justify-center gap-2.5 border-b-2 border-bronze-500">
+              <BrandLogo variant="footer" />
+              <div class="text-right">
+                <div class="font-display text-base font-bold leading-tight text-white">{SITE.name}</div>
+                <div class="text-[10px] text-bronze-400 font-semibold">جواز ضمان المطبخ الرقمي</div>
+              </div>
+            </div>
+
+            <!-- QR Body -->
+            <div class="p-4 space-y-2.5 bg-ivory-50">
+              <div class="mx-auto w-40 rounded-xl border border-ivory-300 bg-white p-2 shadow-soft">
+                <img src="/qr-demo-01.png" alt="رمز QR لصفحة ضمان المطبخ" class="w-full h-auto" />
+              </div>
+              <div class="text-xs font-extrabold text-charcoal-900">
+                امسح الكود لتفاصيل الضمان وطلب الصيانة
+              </div>
+              <div class="inline-block rounded-md bg-charcoal-900 px-2.5 py-0.5 text-[11px] font-bold text-ivory-100" dir="ltr">
+                {passport.code}
+              </div>
+            </div>
+
+            <!-- Bottom Phone Strip -->
+            <div class="bg-bronze-500 px-3 py-2 text-[11px] font-extrabold text-white" dir="ltr">
+              📞 {SITE.phones.primary} • {SITE.phones.secondary}
+            </div>
           </div>
+
           <div class="flex flex-wrap justify-center gap-2">
             <a
-              href="/qr-demo-01.png"
-              download={`QR-${passport.code}.png`}
+              href="/qr-sticker-demo-01.png"
+              download={`Sticker-${passport.code}.png`}
               class="rounded-xl bg-charcoal-900 px-4 py-2.5 text-xs font-bold text-white hover:bg-bronze-500 transition"
             >
-              تحميل صورة الـ QR للطباعة ↓
+              تحميل الستيكر جاهز للطباعة ↓
             </a>
             <button
               type="button"
               onclick="window.print()"
               class="rounded-xl border border-ivory-300 bg-white px-4 py-2.5 text-xs font-bold text-charcoal-900 hover:border-charcoal-900 transition"
             >
-              طباعة البطاقة 🖨️
+              طباعة الستيكر 🖨️
             </button>
           </div>
         </div>
