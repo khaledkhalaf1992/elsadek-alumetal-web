@@ -1,0 +1,898 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import FAQSection from '../components/FAQSection.astro';
+import { SITE } from '../data/site';
+import { KITCHEN_MATERIALS } from '../data/materials';
+
+const palettes = [
+  { id: 'cashmere', name: 'كشمير × أوف وايت', lower: '#C8B9A6', upper: '#F3EFE7', counter: '#2B2B2E' },
+  { id: 'anthracite', name: 'فحمي × خشبي', lower: '#33383F', upper: '#9C734B', counter: '#E9E4DA' },
+  { id: 'olive', name: 'زيتوني × شامبين', lower: '#5D6B58', upper: '#D4A853', counter: '#F2EFE9' },
+  { id: 'pearl', name: 'أبيض لؤلؤي × أسود', lower: '#F1F5F9', upper: '#1D1D20', counter: '#3A3A3F' },
+  { id: 'petrol', name: 'أزرق بترولي × رخام', lower: '#1E3A4C', upper: '#E2E8F0', counter: '#EDEAE4' },
+  { id: 'latte', name: 'بيج لاتيه × برونز', lower: '#B8A088', upper: '#6E553D', counter: '#2E2A26' },
+];
+
+const plannerData = {
+  materials: KITCHEN_MATERIALS.map((m) => ({ id: m.id, name: m.name, min: m.min, max: m.max })),
+  palettes,
+  primaryIntl: SITE.phones.primaryIntl,
+};
+
+const faqs = [
+  {
+    q: 'المخطط ده بديل عن المعاينة؟',
+    a: 'لا. المخطط أداة تقدير سريعة بتديك تصور مبدئي للشكل والتكلفة، لكن المقاسات النهائية بتترفع بالليزر على الطبيعة، والتوزيع الدقيق للأجهزة والمواسير بيتحدد في المعاينة. المخطط بيوفّر عليك وقت كبير في تحديد الاتجاه قبل ما تحجز.',
+  },
+  {
+    q: 'هل التقدير السعري في المخطط دقيق؟',
+    a: 'التقدير بيغطي الخامة والتركيب للمتر الطولي، وبيديك نطاق واقعي مبني على أسعار التنفيذ الفعلية. السعر النهائي بيتأثر بعدد الوحدات، نوع الإكسسوارات، والرخام والأجهزة، وبيتحدد بدقة بعد رفع المقاسات.',
+  },
+  {
+    q: 'إيه الفرق بين الشكل المفتوح وحرف L؟',
+    a: 'الخط المفتوح مناسب للمساحات الضيقة والجدران الطويلة، وبيخلّي الحركة أسهل في الممر الواحد. حرف L بيستغل الزاوية ويزود مساحة الرخام والتخزين، ومثالي لما يكون فيه زاوية ميتة في المطبخ.',
+  },
+  {
+    q: 'أقدر أغير اللون بعد ما أطلب؟',
+    a: 'أيوه، التصميم بيتبعتلك كرابط تفاعلي وتقدر تلف المطبخ وتغيّر الألوان براحتك قبل اعتماد أي حاجة، وبنعدّل معاك لحد ما توصل للشكل اللي بتحبه.',
+  },
+];
+---
+
+<BaseLayout
+  title="مخطط المطبخ بالمقاسات: صمّم مطبخك وشوف الشكل والتكلفة"
+  description="حدد مقاسات مطبخك، اختار الخامة واللون، وشوف تصميم مبدئي بالحجم الحقيقي مع تقدير للتكلفة في دقيقة — من الصادق للألوميتال، المنصورة والدقهلية."
+  breadcrumbs={[
+    { name: 'الرئيسية', url: '/' },
+    { name: 'مخطط المطبخ', url: '/kitchen-planner' },
+  ]}
+  faqs={faqs}
+  service={{
+    name: 'تصميم وتنفيذ مطابخ ألوميتال 3D',
+    description:
+      'مخطط تفاعلي للمطبخ بالمقاسات مع اختيار الخامة واللون وتقدير مبدئي للتكلفة، يتبعه معاينة هندسية وتصميم 3D قبل التنفيذ.',
+    url: '/kitchen-planner',
+  }}
+>
+  <script type="application/json" id="planner-data" set:html={JSON.stringify(plannerData)} />
+
+  <!-- Intro -->
+  <section class="border-b border-charcoal-900/10 bg-ivory-50">
+    <div class="mx-auto max-w-7xl px-4 pb-10 pt-12 sm:px-6 lg:px-8 lg:pt-16">
+      <div class="max-w-3xl">
+        <p class="eyebrow">مخطّط المطبخ</p>
+        <h1 class="mt-4 font-display text-[2.1rem] font-bold leading-[1.12] tracking-tight text-charcoal-950 sm:text-5xl">
+          مطبخك بالمقاس،
+          <span class="block text-charcoal-700">شوفه قبل ما تدفع جنيه</span>
+        </h1>
+        <p class="mt-5 max-w-2xl text-[15px] leading-relaxed text-charcoal-700 sm:text-base">
+          حرّك المقاسات واختار الخامة واللون، والرسمة هتتحدّث معاك على طول مع نطاق سعر مبدئي.
+          لما توصل للشكل اللي يعجبك، ابعتلنا الإعدادات ونحدد معاك المعاينة ورفع المقاسات الدقيقة.
+        </p>
+        <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 text-[12.5px] font-semibold text-charcoal-600">
+          <span class="flex items-center gap-2"><Icon name="ruler" class="h-4 w-4 text-bronze-600" /> مقاسات بالمتر الطولي</span>
+          <span class="flex items-center gap-2"><Icon name="palette" class="h-4 w-4 text-bronze-600" /> ٦ تركيبات لونية</span>
+          <span class="flex items-center gap-2"><Icon name="calculator" class="h-4 w-4 text-bronze-600" /> تقدير فوري للتكلفة</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Planner -->
+  <section class="bg-ivory-100/60">
+    <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+      <div class="grid gap-6 lg:grid-cols-12 lg:gap-8">
+        <!-- Preview column -->
+        <div class="lg:col-span-7">
+          <div class="lg:sticky lg:top-24">
+            <div class="overflow-hidden rounded-2xl border border-charcoal-900/10 bg-charcoal-950">
+              <div class="flex items-center justify-between border-b border-white/10 px-4 py-2.5">
+                <div class="flex items-center gap-2">
+                  <span class="h-2 w-2 rounded-full bg-bronze-400"></span>
+                  <span class="text-[11px] font-bold tracking-[0.14em] text-ivory-300/70">معاينة مبدئية</span>
+                </div>
+                <span id="plan-shape-label" class="rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] font-bold text-ivory-100">حرف L</span>
+              </div>
+              <div id="plan-stage" class="blueprint-dark px-2 py-4 sm:px-4"></div>
+            </div>
+
+            <!-- Price -->
+            <div class="mt-4 rounded-2xl border border-charcoal-900/10 bg-white p-5 sm:p-6">
+              <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+                <div>
+                  <p class="text-[11px] font-bold tracking-[0.14em] text-charcoal-500">التقدير المبدئي للمشروع</p>
+                  <p id="plan-price" class="num mt-1.5 font-display text-3xl font-bold tracking-tight text-charcoal-950 sm:text-4xl" aria-live="polite">
+                    ٠ ج.م
+                  </p>
+                  <p id="plan-price-note" class="mt-1.5 text-[11.5px] text-charcoal-500">
+                    شامل الخامة والتركيب للمتر الطولي · لا يشمل الأجهزة الكهربائية
+                  </p>
+                </div>
+                <div class="flex shrink-0 gap-2">
+                  <button id="plan-download" type="button" class="btn-ghost !px-4 !py-2.5 !text-[13px]" title="تنزيل صورة التصميم">
+                    <Icon name="download" class="h-4 w-4" /> صورة
+                  </button>
+                  <a id="plan-send" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary !px-4 !py-2.5 !text-[13px]">
+                    <Icon name="whatsapp" class="h-4 w-4" /> اطلب معاينة
+                  </a>
+                </div>
+              </div>
+
+              <dl class="mt-5 grid grid-cols-3 gap-3 border-t border-charcoal-900/10 pt-4 text-center">
+                <div>
+                  <dt class="text-[10.5px] text-charcoal-500">المتر الطولي</dt>
+                  <dd id="plan-meters" class="num mt-1 text-sm font-bold text-charcoal-900">—</dd>
+                </div>
+                <div class="border-x border-charcoal-900/10">
+                  <dt class="text-[10.5px] text-charcoal-500">عدد الوحدات</dt>
+                  <dd id="plan-units" class="num mt-1 text-sm font-bold text-charcoal-900">—</dd>
+                </div>
+                <div>
+                  <dt class="text-[10.5px] text-charcoal-500">سعر المتر</dt>
+                  <dd id="plan-unit-price" class="num mt-1 text-sm font-bold text-charcoal-900">—</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+
+        <!-- Controls column -->
+        <div class="lg:col-span-5">
+          <div class="space-y-4">
+            <!-- Dimensions -->
+            <fieldset class="rounded-2xl border border-charcoal-900/10 bg-white p-5">
+              <legend class="sr-only">المقاسات</legend>
+              <div class="mb-4 flex items-center gap-2">
+                <Icon name="ruler" class="h-4 w-4 text-bronze-600" />
+                <h2 class="text-sm font-bold text-charcoal-950">المقاسات</h2>
+              </div>
+
+              <div class="space-y-5">
+                <div>
+                  <div class="flex items-baseline justify-between">
+                    <label for="in-l" class="text-[13px] font-semibold text-charcoal-700">طول الجدار الرئيسي</label>
+                    <output id="out-l" for="in-l" class="num text-sm font-bold text-charcoal-950">٣.٢ م</output>
+                  </div>
+                  <input id="in-l" type="range" min="1.8" max="6" step="0.1" value="3.2" class="planner-range mt-2" />
+                </div>
+
+                <div>
+                  <div class="flex items-baseline justify-between">
+                    <label for="in-l2" class="text-[13px] font-semibold text-charcoal-700">طول الجدار الجانبي</label>
+                    <output id="out-l2" for="in-l2" class="num text-sm font-bold text-charcoal-950">١.٦ م</output>
+                  </div>
+                  <input id="in-l2" type="range" min="0" max="4" step="0.1" value="1.6" class="planner-range mt-2" />
+                  <p class="mt-1.5 text-[11px] text-charcoal-500">خلّيه صفر لو المطبخ على خط واحد.</p>
+                </div>
+
+                <div>
+                  <div class="flex items-baseline justify-between">
+                    <label for="in-h" class="text-[13px] font-semibold text-charcoal-700">ارتفاع السقف</label>
+                    <output id="out-h" for="in-h" class="num text-sm font-bold text-charcoal-950">٢.٧٠ م</output>
+                  </div>
+                  <input id="in-h" type="range" min="2.3" max="3.4" step="0.05" value="2.7" class="planner-range mt-2" />
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Material -->
+            <fieldset class="rounded-2xl border border-charcoal-900/10 bg-white p-5">
+              <legend class="sr-only">الخامة</legend>
+              <div class="mb-3 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <Icon name="layers" class="h-4 w-4 text-bronze-600" />
+                  <h2 class="text-sm font-bold text-charcoal-950">الخامة</h2>
+                </div>
+                <a href="/guides/cladding-vs-fiber" class="text-[11px] font-bold text-bronze-600 hover:underline">قارن الخامات</a>
+              </div>
+              <div id="material-options" class="space-y-2"></div>
+            </fieldset>
+
+            <!-- Colour -->
+            <fieldset class="rounded-2xl border border-charcoal-900/10 bg-white p-5">
+              <legend class="sr-only">اللون</legend>
+              <div class="mb-3 flex items-center gap-2">
+                <Icon name="palette" class="h-4 w-4 text-bronze-600" />
+                <h2 class="text-sm font-bold text-charcoal-950">تركيبة اللون</h2>
+              </div>
+              <div id="palette-options" class="grid grid-cols-3 gap-2"></div>
+              <p id="palette-name" class="mt-3 text-[12px] font-semibold text-charcoal-600"></p>
+            </fieldset>
+
+            <!-- Details -->
+            <fieldset class="rounded-2xl border border-charcoal-900/10 bg-white p-5">
+              <legend class="sr-only">التفاصيل</legend>
+              <div class="mb-3 flex items-center gap-2">
+                <Icon name="cabinet" class="h-4 w-4 text-bronze-600" />
+                <h2 class="text-sm font-bold text-charcoal-950">التفاصيل</h2>
+              </div>
+
+              <div class="space-y-4">
+                <div>
+                  <p class="mb-2 text-[12.5px] font-semibold text-charcoal-700">المقابض</p>
+                  <div id="handle-options" class="grid grid-cols-3 gap-2"></div>
+                </div>
+
+                <label class="flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-charcoal-900/10 bg-ivory-50 px-3.5 py-3">
+                  <span>
+                    <span class="block text-[12.5px] font-semibold text-charcoal-800">وحدة تخزين رأسية</span>
+                    <span class="mt-0.5 block text-[11px] text-charcoal-500">عمود حتى السقف للفرن أو التلاجة</span>
+                  </span>
+                  <input id="in-tall" type="checkbox" class="peer sr-only" />
+                  <span class="relative h-6 w-11 shrink-0 rounded-full bg-charcoal-900/15 transition peer-checked:bg-bronze-500 peer-focus-visible:ring-2 peer-focus-visible:ring-bronze-500/40">
+                    <span class="absolute right-0.5 top-0.5 h-5 w-5 rounded-full bg-white shadow transition peer-checked:-translate-x-5"></span>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
+            <p class="px-1 text-[11px] leading-relaxed text-charcoal-500">
+              <Icon name="info" class="mr-1 inline h-3.5 w-3.5 align-[-2px] text-charcoal-400" />
+              الرسمة تقديرية للتوضيح ومش مقياس تنفيذي. المقاسات النهائية بتترفع بالليزر في المعاينة.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="border-t border-charcoal-900/10 bg-white">
+    <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <div class="grid gap-8 md:grid-cols-3">
+        {
+          [
+            ['01', 'خطط هنا', 'حدد المقاسات والخامة واللون وشوف التقدير المبدئي في أقل من دقيقة.'],
+            ['02', 'ابعت الإعدادات', 'اضغط «اطلب معاينة» وهيتبعتلنا كل اللي اخترته مع نطاق السعر على واتساب.'],
+            ['03', 'معاينة وتصميم 3D', 'بنرفع المقاسات على الطبيعة ونصمم مطبخك 3D ونبعتلك رابط المعاينة التفاعلي.'],
+          ].map(([num, title, desc]) => (
+            <div class="border-t-2 border-charcoal-900/10 pt-5">
+              <span class="num font-display text-sm font-bold text-bronze-600">{num}</span>
+              <h2 class="mt-2 text-lg font-bold text-charcoal-950">{title}</h2>
+              <p class="mt-2 text-sm leading-relaxed text-charcoal-600">{desc}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <FAQSection faqs={faqs} title="أسئلة عن المخطط" />
+</BaseLayout>
+
+<style>
+  .planner-range {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 4px;
+    border-radius: 999px;
+    background: #e8e2d5;
+    outline: none;
+  }
+  .planner-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 999px;
+    background: #12231f;
+    border: 3px solid #fff;
+    box-shadow: 0 1px 4px rgba(18, 35, 31, 0.35);
+    cursor: grab;
+  }
+  .planner-range::-webkit-slider-thumb:active {
+    cursor: grabbing;
+  }
+  .planner-range::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 999px;
+    background: #12231f;
+    border: 3px solid #fff;
+    box-shadow: 0 1px 4px rgba(18, 35, 31, 0.35);
+    cursor: grab;
+  }
+</style>
+
+<script>
+  type Mat = { id: string; name: string; min: number; max: number };
+  type Pal = { id: string; name: string; lower: string; upper: string; counter: string };
+
+  const dataEl = document.getElementById('planner-data');
+  const DATA = JSON.parse(dataEl?.textContent || '{}') as {
+    materials: Mat[];
+    palettes: Pal[];
+    primaryIntl: string;
+  };
+
+  const state = {
+    L: 3.2,
+    L2: 1.6,
+    H: 2.7,
+    material: 'cladding-flex',
+    palette: 'cashmere',
+    handle: 'soft',
+    tall: false,
+  };
+
+  const HANDLES = [
+    { id: 'bar', name: 'بار عادي', factor: 1 },
+    { id: 'soft', name: 'سوفت كلوز', factor: 1.06 },
+    { id: 'premium', name: 'بروفيليوم', factor: 1.13 },
+  ];
+
+  /* ── helpers ─────────────────────────────────────────────── */
+  const clamp = (v: number, a: number, b: number) => Math.min(Math.max(v, a), b);
+
+  function shade(hex: string, amt: number): string {
+    const n = parseInt(hex.replace('#', ''), 16);
+    let r = (n >> 16) & 255;
+    let g = (n >> 8) & 255;
+    let b = n & 255;
+    if (amt >= 0) {
+      r += (255 - r) * amt;
+      g += (255 - g) * amt;
+      b += (255 - b) * amt;
+    } else {
+      r *= 1 + amt;
+      g *= 1 + amt;
+      b *= 1 + amt;
+    }
+    return (
+      '#' +
+      [r, g, b]
+        .map((v) => Math.round(clamp(v, 0, 255)).toString(16).padStart(2, '0'))
+        .join('')
+    );
+  }
+
+  const fmt = (n: number) => Math.round(n).toLocaleString('en-US');
+  const round100 = (n: number) => Math.round(n / 100) * 100;
+
+  /* ── isometric scene ─────────────────────────────────────── */
+  const K = Math.cos(Math.PI / 6);
+  const SK = 0.5;
+  const SCALE = 100;
+
+  type Pt = [number, number, number];
+
+  function buildScene(): string {
+    const parts: string[] = [];
+    const bbox = { minX: Infinity, minY: Infinity, maxX: -Infinity, maxY: -Infinity };
+
+    const proj = (p: Pt): [number, number] => {
+      const X = (p[0] - p[2]) * K * SCALE;
+      const Y = (p[0] + p[2]) * SK * SCALE - p[1] * SCALE;
+      if (X < bbox.minX) bbox.minX = X;
+      if (X > bbox.maxX) bbox.maxX = X;
+      if (Y < bbox.minY) bbox.minY = Y;
+      if (Y > bbox.maxY) bbox.maxY = Y;
+      return [X, Y];
+    };
+
+    const poly = (list: Pt[], fill: string, stroke = 'none', sw = 0, extra = '') => {
+      const pts = list.map((p) => proj(p)).map((p) => `${p[0].toFixed(2)},${p[1].toFixed(2)}`).join(' ');
+      return `<polygon points="${pts}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" ${extra}/>`;
+    };
+
+    const line = (a: Pt, b: Pt, stroke: string, sw = 1, extra = '') => {
+      const p1 = proj(a);
+      const p2 = proj(b);
+      return `<line x1="${p1[0].toFixed(2)}" y1="${p1[1].toFixed(2)}" x2="${p2[0].toFixed(2)}" y2="${p2[1].toFixed(2)}" stroke="${stroke}" stroke-width="${sw}" ${extra}/>`;
+    };
+
+    const pal = DATA.palettes.find((p) => p.id === state.palette) ?? DATA.palettes[0];
+    const mat = DATA.materials.find((m) => m.id === state.material) ?? DATA.materials[0];
+
+    const L = state.L;
+    const L2 = state.L2 > 0.7 ? state.L2 : 0;
+    const H = state.H;
+    const D = Math.max(L2 + 0.55, 1.5);
+    const W = L + 0.35;
+
+    const BASE_H = 0.88;
+    const BASE_D = 0.6;
+    const TOP_T = 0.045;
+    const UPPER_Y0 = 1.44;
+    const UPPER_H = 0.72;
+    const UPPER_D = 0.34;
+    const TALL_W = 0.68;
+
+    const xEnd = state.tall ? L - TALL_W : L;
+    const sinkX = clamp(L * 0.44, 0.72, Math.max(0.72, L - 0.72));
+    const hobX = clamp(L * 0.8, 0.6, Math.max(0.6, xEnd - 0.45));
+
+    /* ── shell ── */
+    parts.push(poly([[0, 0, 0], [W, 0, 0], [W, H, 0], [0, H, 0]], 'url(#wallA)'));
+    parts.push(poly([[0, 0, 0], [0, 0, D], [0, H, D], [0, H, 0]], 'url(#wallB)'));
+    parts.push(poly([[0, 0, 0], [W, 0, 0], [W, 0, D], [0, 0, D]], '#EFE9DE'));
+
+    // floor grid
+    for (let gx = 0.6; gx < W - 0.01; gx += 0.6) parts.push(line([gx, 0, 0], [gx, 0, D], '#DDD4C4', 1));
+    for (let gz = 0.6; gz < D - 0.01; gz += 0.6) parts.push(line([0, 0, gz], [W, 0, gz], '#DDD4C4', 1));
+
+    // wall base shadow
+    parts.push(poly([[0, 0, 0], [W, 0, 0], [W, 0.08, 0], [0, 0.08, 0]], '#E3DACA', 'none', 0, 'opacity="0.55"'));
+    parts.push(poly([[0, 0, 0], [0, 0, D], [0, 0.08, D], [0, 0.08, 0]], '#DED4C2', 'none', 0, 'opacity="0.55"'));
+
+    /* ── window over sink ── */
+    const winHalf = 0.52;
+    const winY0 = UPPER_Y0 + 0.02;
+    const winY1 = Math.min(winY0 + 0.95, H - 0.28);
+    if (winY1 - winY0 > 0.5) {
+      parts.push(
+        poly(
+          [[sinkX - winHalf, winY0, 0.012], [sinkX + winHalf, winY0, 0.012], [sinkX + winHalf, winY1, 0.012], [sinkX - winHalf, winY1, 0.012]],
+          'url(#glass)',
+          shade(pal.lower, 0.55),
+          2.5
+        )
+      );
+      // mullions
+      parts.push(line([sinkX, winY0, 0.014], [sinkX, winY1, 0.014], shade(pal.lower, 0.55), 2));
+      parts.push(line([sinkX - winHalf, (winY0 + winY1) / 2, 0.014], [sinkX + winHalf, (winY0 + winY1) / 2, 0.014], shade(pal.lower, 0.55), 2));
+    }
+
+    /* ── backsplash ── */
+    const backY0 = BASE_H + TOP_T;
+    parts.push(
+      poly(
+        [[0, backY0, 0.008], [xEnd, backY0, 0.008], [xEnd, UPPER_Y0, 0.008], [0, UPPER_Y0, 0.008]],
+        shade(pal.upper, 0.12),
+        'none',
+        0,
+        'opacity="0.9"'
+      )
+    );
+
+    /* ── base run along x (back wall) ── */
+    const frontX = shade(pal.lower, -0.16);
+    const rightX = shade(pal.lower, 0.02);
+    const topX = shade(pal.lower, 0.14);
+    const gapCol = shade(pal.lower, -0.42);
+
+    parts.push(poly([[xEnd, 0, BASE_D], [xEnd, BASE_H, BASE_D], [xEnd, BASE_H, 0], [xEnd, 0, 0]], rightX));
+    parts.push(poly([[0, 0, BASE_D], [xEnd, 0, BASE_D], [xEnd, BASE_H, BASE_D], [0, BASE_H, BASE_D]], frontX));
+    parts.push(poly([[0, BASE_H, 0], [xEnd, BASE_H, 0], [xEnd, BASE_H, BASE_D], [0, BASE_H, BASE_D]], topX));
+
+    // doors + plinth
+    const nDoors = Math.max(1, Math.round(xEnd / 0.6));
+    const step = xEnd / nDoors;
+    for (let i = 1; i < nDoors; i++) {
+      parts.push(line([i * step, 0.1, BASE_D + 0.002], [i * step, BASE_H, BASE_D + 0.002], gapCol, 1.4));
+    }
+    parts.push(poly([[0, 0, BASE_D + 0.002], [xEnd, 0, BASE_D + 0.002], [xEnd, 0.1, BASE_D + 0.002], [0, 0.1, BASE_D + 0.002]], gapCol));
+    parts.push(line([0, 0.1, BASE_D + 0.003], [xEnd, 0.1, BASE_D + 0.003], gapCol, 1.4));
+
+    // handle rails
+    for (let i = 0; i < nDoors; i++) {
+      const a = i * step + step * 0.16;
+      const b = (i + 1) * step - step * 0.16;
+      parts.push(line([a, BASE_H - 0.12, BASE_D + 0.004], [b, BASE_H - 0.12, BASE_D + 0.004], '#C9A27E', 2.4, 'opacity="0.85"'));
+    }
+
+    /* ── base run along z (side wall) ── */
+    if (L2 > 0) {
+      const z0 = BASE_D;
+      const z1 = L2;
+      parts.push(poly([[BASE_D, 0, z1], [BASE_D, BASE_H, z1], [0, BASE_H, z1], [0, 0, z1]], shade(pal.lower, -0.24)));
+      parts.push(poly([[BASE_D, 0, z0], [BASE_D, 0, z1], [BASE_D, BASE_H, z1], [BASE_D, BASE_H, z0]], shade(pal.lower, -0.1)));
+      parts.push(poly([[0, BASE_H, z0], [BASE_D, BASE_H, z0], [BASE_D, BASE_H, z1], [0, BASE_H, z1]], topX));
+
+      const nz = Math.max(1, Math.round((z1 - z0) / 0.6));
+      const zstep = (z1 - z0) / nz;
+      for (let i = 1; i < nz; i++) {
+        parts.push(line([BASE_D + 0.002, 0.1, z0 + i * zstep], [BASE_D + 0.002, BASE_H, z0 + i * zstep], gapCol, 1.4));
+      }
+      parts.push(poly([[BASE_D + 0.002, 0, z0], [BASE_D + 0.002, 0, z1], [BASE_D + 0.002, 0.1, z1], [BASE_D + 0.002, 0.1, z0]], gapCol));
+      for (let i = 0; i < nz; i++) {
+        const a = z0 + i * zstep + zstep * 0.16;
+        const b = z0 + (i + 1) * zstep - zstep * 0.16;
+        parts.push(line([BASE_D + 0.004, BASE_H - 0.12, a], [BASE_D + 0.004, BASE_H - 0.12, b], '#C9A27E', 2.4, 'opacity="0.85"'));
+      }
+    }
+
+    /* ── countertop ── */
+    const cTop = shade(pal.counter, 0.16);
+    const cFront = pal.counter;
+    const cSide = shade(pal.counter, -0.16);
+    parts.push(
+      poly(
+        [[0, BASE_H + TOP_T, -0.02], [xEnd, BASE_H + TOP_T, -0.02], [xEnd, BASE_H + TOP_T, BASE_D + 0.03], [0, BASE_H + TOP_T, BASE_D + 0.03]],
+        cTop
+      )
+    );
+    parts.push(
+      poly(
+        [[0, BASE_H, BASE_D + 0.03], [xEnd, BASE_H, BASE_D + 0.03], [xEnd, BASE_H + TOP_T, BASE_D + 0.03], [0, BASE_H + TOP_T, BASE_D + 0.03]],
+        cFront
+      )
+    );
+    parts.push(
+      poly(
+        [[xEnd, BASE_H, -0.02], [xEnd, BASE_H, BASE_D + 0.03], [xEnd, BASE_H + TOP_T, BASE_D + 0.03], [xEnd, BASE_H + TOP_T, -0.02]],
+        cSide
+      )
+    );
+    if (L2 > 0) {
+      parts.push(
+        poly(
+          [[-0.02, BASE_H + TOP_T, BASE_D], [BASE_D + 0.03, BASE_H + TOP_T, BASE_D], [BASE_D + 0.03, BASE_H + TOP_T, L2 + 0.02], [-0.02, BASE_H + TOP_T, L2 + 0.02]],
+          cTop
+        )
+      );
+      parts.push(
+        poly(
+          [[BASE_D + 0.03, BASE_H, BASE_D], [BASE_D + 0.03, BASE_H, L2 + 0.02], [BASE_D + 0.03, BASE_H + TOP_T, L2 + 0.02], [BASE_D + 0.03, BASE_H + TOP_T, BASE_D]],
+          cFront
+        )
+      );
+    }
+
+    /* ── sink ── */
+    const sinkY = BASE_H + TOP_T + 0.002;
+    const sinkZ0 = 0.12;
+    const sinkZ1 = 0.5;
+    parts.push(
+      poly(
+        [[sinkX - 0.36, sinkY, sinkZ0], [sinkX + 0.36, sinkY, sinkZ0], [sinkX + 0.36, sinkY, sinkZ1], [sinkX - 0.36, sinkY, sinkZ1]],
+        '#C6CCCE',
+        '#9AA3A6',
+        1.2
+      )
+    );
+    parts.push(
+      poly(
+        [[sinkX - 0.3, sinkY + 0.001, sinkZ0 + 0.06], [sinkX + 0.3, sinkY + 0.001, sinkZ0 + 0.06], [sinkX + 0.3, sinkY + 0.001, sinkZ1 - 0.06], [sinkX - 0.3, sinkY + 0.001, sinkZ1 - 0.06]],
+        '#8E979A'
+      )
+    );
+    // faucet
+    parts.push(line([sinkX, sinkY, sinkZ0 + 0.04], [sinkX, sinkY + 0.24, sinkZ0 + 0.04], '#6B7376', 3, 'stroke-linecap="round"'));
+    parts.push(line([sinkX, sinkY + 0.24, sinkZ0 + 0.04], [sinkX, sinkY + 0.24, sinkZ0 + 0.16], '#6B7376', 3, 'stroke-linecap="round"'));
+
+    /* ── hob ── */
+    if (hobX > 0.4) {
+      parts.push(
+        poly(
+          [[hobX - 0.3, sinkY, 0.1], [hobX + 0.3, sinkY, 0.1], [hobX + 0.3, sinkY, 0.5], [hobX - 0.3, sinkY, 0.5]],
+          '#23272A',
+          'none',
+          0,
+          'opacity="0.92"'
+        )
+      );
+      const burners: [number, number][] = [
+        [hobX - 0.15, 0.22],
+        [hobX + 0.15, 0.22],
+        [hobX - 0.15, 0.4],
+        [hobX + 0.15, 0.4],
+      ];
+      for (const [bx, bz] of burners) {
+        const c = proj([bx, sinkY + 0.001, bz]);
+        parts.push(
+          `<ellipse cx="${c[0].toFixed(2)}" cy="${c[1].toFixed(2)}" rx="11" ry="6.4" fill="none" stroke="#5A6165" stroke-width="2"/>`
+        );
+      }
+    }
+
+    /* ── tall unit ── */
+    if (state.tall) {
+      const tx0 = xEnd;
+      const tx1 = L;
+      const ty1 = Math.min(2.24, H - 0.18);
+      parts.push(poly([[tx1, 0, 0], [tx1, 0, BASE_D], [tx1, ty1, BASE_D], [tx1, ty1, 0]], shade(pal.lower, 0.02)));
+      parts.push(poly([[tx0, 0, BASE_D], [tx1, 0, BASE_D], [tx1, ty1, BASE_D], [tx0, ty1, BASE_D]], shade(pal.lower, -0.18)));
+      parts.push(poly([[tx0, ty1, 0], [tx1, ty1, 0], [tx1, ty1, BASE_D], [tx0, ty1, BASE_D]], shade(pal.lower, 0.12)));
+      parts.push(line([tx0, ty1 * 0.56, BASE_D + 0.003], [tx1, ty1 * 0.56, BASE_D + 0.003], gapCol, 1.4));
+      parts.push(line([(tx0 + tx1) / 2, 0.1, BASE_D + 0.003], [(tx0 + tx1) / 2, ty1, BASE_D + 0.003], gapCol, 1.4));
+    }
+
+    /* ── upper cabinets ── */
+    const upperY1 = Math.min(UPPER_Y0 + UPPER_H, H - 0.3);
+    const drawUpper = (a0: number, a1: number) => {
+      if (a1 - a0 < 0.34) return;
+      const uf = shade(pal.upper, -0.14);
+      const ur = shade(pal.upper, 0.03);
+      const ut = shade(pal.upper, 0.14);
+      parts.push(poly([[a1, UPPER_Y0, UPPER_D], [a1, upperY1, UPPER_D], [a1, upperY1, 0], [a1, UPPER_Y0, 0]], ur));
+      parts.push(poly([[a0, UPPER_Y0, UPPER_D], [a1, UPPER_Y0, UPPER_D], [a1, upperY1, UPPER_D], [a0, upperY1, UPPER_D]], uf));
+      parts.push(poly([[a0, upperY1, 0], [a1, upperY1, 0], [a1, upperY1, UPPER_D], [a0, upperY1, UPPER_D]], ut));
+      const n = Math.max(1, Math.round((a1 - a0) / 0.6));
+      const st = (a1 - a0) / n;
+      for (let i = 1; i < n; i++) {
+        parts.push(line([a0 + i * st, UPPER_Y0, UPPER_D + 0.002], [a0 + i * st, upperY1, UPPER_D + 0.002], shade(pal.upper, -0.4), 1.3));
+      }
+      parts.push(line([a0 + 0.06, UPPER_Y0 + 0.1, UPPER_D + 0.004], [a1 - 0.06, UPPER_Y0 + 0.1, UPPER_D + 0.004], '#C9A27E', 2.2, 'opacity="0.85"'));
+    };
+
+    drawUpper(0, sinkX - winHalf - 0.05);
+    drawUpper(sinkX + winHalf + 0.05, xEnd);
+
+    if (L2 > 1.15) {
+      const ua0 = BASE_D + 0.02;
+      const ua1 = L2 - 0.05;
+      const uf = shade(pal.upper, -0.22);
+      const ur = shade(pal.upper, -0.05);
+      const ut = shade(pal.upper, 0.1);
+      parts.push(poly([[UPPER_D, UPPER_Y0, ua1], [UPPER_D, upperY1, ua1], [0, upperY1, ua1], [0, UPPER_Y0, ua1]], ur));
+      parts.push(poly([[UPPER_D, UPPER_Y0, ua0], [UPPER_D, UPPER_Y0, ua1], [UPPER_D, upperY1, ua1], [UPPER_D, upperY1, ua0]], uf));
+      parts.push(poly([[0, upperY1, ua0], [UPPER_D, upperY1, ua0], [UPPER_D, upperY1, ua1], [0, upperY1, ua1]], ut));
+    }
+
+    /* ── fit viewBox ── */
+    const pad = 14;
+    const vx = bbox.minX - pad;
+    const vy = bbox.minY - pad;
+    const vw = bbox.maxX - bbox.minX + pad * 2;
+    const vh = bbox.maxY - bbox.minY + pad * 2;
+
+    const defs = `
+      <defs>
+        <linearGradient id="wallA" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#F7F4ED"/>
+          <stop offset="100%" stop-color="#E6DFD1"/>
+        </linearGradient>
+        <linearGradient id="wallB" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#EFEAE0"/>
+          <stop offset="100%" stop-color="#DCD3C2"/>
+        </linearGradient>
+        <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#DCE9EE"/>
+          <stop offset="55%" stop-color="#C6D8E0"/>
+          <stop offset="100%" stop-color="#E8F1F4"/>
+        </linearGradient>
+      </defs>`;
+
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vx.toFixed(1)} ${vy.toFixed(1)} ${vw.toFixed(1)} ${vh.toFixed(1)}" width="100%" role="img" aria-label="رسم تقديري لمطبخ ${mat.name} بتشطيب ${pal.name}">${defs}${parts.join('')}</svg>`;
+  }
+
+  /* ── pricing ─────────────────────────────────────────────── */
+  function computePrice() {
+    const mat = DATA.materials.find((m) => m.id === state.material) ?? DATA.materials[0];
+    const handle = HANDLES.find((h) => h.id === state.handle) ?? HANDLES[0];
+    const sideRun = state.L2 > 0.7 ? state.L2 - 0.6 : 0;
+    const meters = state.L + Math.max(0, sideRun);
+    const tallMin = state.tall ? 1800 : 0;
+    const tallMax = state.tall ? 2800 : 0;
+    const min = round100(meters * mat.min * handle.factor + tallMin);
+    const max = round100(meters * mat.max * handle.factor + tallMax);
+    return { min, max, meters, mat, handle };
+  }
+
+  /* ── render ──────────────────────────────────────────────── */
+  const stage = document.getElementById('plan-stage');
+  const priceEl = document.getElementById('plan-price');
+  const metersEl = document.getElementById('plan-meters');
+  const unitsEl = document.getElementById('plan-units');
+  const unitPriceEl = document.getElementById('plan-unit-price');
+  const shapeLabel = document.getElementById('plan-shape-label');
+  const paletteName = document.getElementById('palette-name');
+  const sendLink = document.getElementById('plan-send') as HTMLAnchorElement | null;
+
+  function render() {
+    if (stage) stage.innerHTML = buildScene();
+
+    const { min, max, meters, mat, handle } = computePrice();
+    if (priceEl) priceEl.textContent = `${fmt(min)} – ${fmt(max)} ج.م`;
+    if (metersEl) metersEl.textContent = `${meters.toFixed(1)} م`;
+    const units = Math.round(meters / 0.6) + (state.tall ? 1 : 0);
+    if (unitsEl) unitsEl.textContent = `${units} وحدة`;
+    if (unitPriceEl) unitPriceEl.textContent = `${fmt(mat.min)}–${fmt(mat.max)}`;
+
+    const pal = DATA.palettes.find((p) => p.id === state.palette) ?? DATA.palettes[0];
+    if (paletteName) paletteName.textContent = pal.name;
+
+    const shape = state.L2 > 0.7 ? 'حرف L' : 'خط مستقيم';
+    if (shapeLabel) shapeLabel.textContent = shape;
+
+    if (sendLink) {
+      const msg = [
+        'السلام عليكم، جربت مخطط المطبخ على الموقع وحابب أطلب معاينة:',
+        `• الشكل: ${shape}`,
+        `• الجدار الرئيسي: ${state.L.toFixed(1)} م`,
+        `• الجدار الجانبي: ${state.L2.toFixed(1)} م`,
+        `• ارتفاع السقف: ${state.H.toFixed(2)} م`,
+        `• الخامة: ${mat.name}`,
+        `• اللون: ${pal.name}`,
+        `• المقابض: ${handle.name}`,
+        state.tall ? '• وحدة تخزين رأسية: نعم' : '• وحدة تخزين رأسية: لا',
+        `• التقدير المبدئي: ${fmt(min)} – ${fmt(max)} ج.م`,
+        'محتاج معاينة ورفع مقاسات وتصميم 3D دقيق.',
+      ].join('\n');
+      sendLink.href = `https://wa.me/${DATA.primaryIntl}?text=${encodeURIComponent(msg)}`;
+    }
+
+    // sync slider outputs
+    setOut('out-l', `${state.L.toFixed(1)} م`);
+    setOut('out-l2', `${state.L2.toFixed(1)} م`);
+    setOut('out-h', `${state.H.toFixed(2)} م`);
+  }
+
+  function setOut(id: string, text: string) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = text;
+  }
+
+  /* ── controls ────────────────────────────────────────────── */
+  function buildControls() {
+    const matWrap = document.getElementById('material-options');
+    if (matWrap) {
+      matWrap.innerHTML = DATA.materials
+        .map(
+          (m) => `
+        <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-charcoal-900/10 bg-ivory-50 p-3 transition has-[:checked]:border-bronze-500 has-[:checked]:bg-bronze-50/60">
+          <input type="radio" name="material" value="${m.id}" class="mt-0.5 h-4 w-4 accent-[#c86d44]" ${m.id === state.material ? 'checked' : ''}/>
+          <span class="min-w-0 flex-1">
+            <span class="flex items-baseline justify-between gap-2">
+              <span class="text-[13px] font-bold text-charcoal-900">${m.name}</span>
+              <span class="num shrink-0 text-[11px] font-semibold text-charcoal-500">${fmt(m.min)}–${fmt(m.max)}/م</span>
+            </span>
+          </span>
+        </label>`
+        )
+        .join('');
+      matWrap.querySelectorAll<HTMLInputElement>('input[name="material"]').forEach((el) => {
+        el.addEventListener('change', () => {
+          state.material = el.value;
+          render();
+        });
+      });
+    }
+
+    const palWrap = document.getElementById('palette-options');
+    if (palWrap) {
+      palWrap.innerHTML = DATA.palettes
+        .map(
+          (p) => `
+        <button type="button" data-palette="${p.id}" aria-pressed="${p.id === state.palette}"
+          class="palette-btn group relative overflow-hidden rounded-lg border-2 p-1.5 transition ${p.id === state.palette ? 'border-charcoal-900' : 'border-transparent hover:border-charcoal-900/25'}">
+          <span class="flex h-9 overflow-hidden rounded">
+            <span class="w-2/3" style="background:${p.lower}"></span>
+            <span class="w-1/3" style="background:${p.upper}"></span>
+          </span>
+          <span class="mt-1 block truncate text-[10px] font-semibold text-charcoal-600">${p.name.split(' × ')[0]}</span>
+        </button>`
+        )
+        .join('');
+      palWrap.querySelectorAll<HTMLButtonElement>('.palette-btn').forEach((el) => {
+        el.addEventListener('click', () => {
+          state.palette = el.dataset.palette || state.palette;
+          palWrap.querySelectorAll<HTMLButtonElement>('.palette-btn').forEach((b) => {
+            b.setAttribute('aria-pressed', String(b === el));
+            b.classList.toggle('border-charcoal-900', b === el);
+            b.classList.toggle('border-transparent', b !== el);
+          });
+          render();
+        });
+      });
+    }
+
+    const handleWrap = document.getElementById('handle-options');
+    if (handleWrap) {
+      handleWrap.innerHTML = HANDLES.map(
+        (h) => `
+        <button type="button" data-handle="${h.id}" aria-pressed="${h.id === state.handle}"
+          class="handle-btn rounded-lg border px-2 py-2 text-[11.5px] font-bold transition ${h.id === state.handle ? 'border-charcoal-900 bg-charcoal-900 text-white' : 'border-charcoal-900/15 bg-ivory-50 text-charcoal-700 hover:border-charcoal-900/40'}">
+          ${h.name}
+        </button>`
+      ).join('');
+      handleWrap.querySelectorAll<HTMLButtonElement>('.handle-btn').forEach((el) => {
+        el.addEventListener('click', () => {
+          state.handle = el.dataset.handle || state.handle;
+          handleWrap.querySelectorAll<HTMLButtonElement>('.handle-btn').forEach((b) => {
+            const on = b === el;
+            b.setAttribute('aria-pressed', String(on));
+            b.classList.toggle('border-charcoal-900', on);
+            b.classList.toggle('bg-charcoal-900', on);
+            b.classList.toggle('text-white', on);
+            b.classList.toggle('border-charcoal-900/15', !on);
+            b.classList.toggle('bg-ivory-50', !on);
+            b.classList.toggle('text-charcoal-700', !on);
+          });
+          render();
+        });
+      });
+    }
+  }
+
+  function bindSliders() {
+    const l = document.getElementById('in-l') as HTMLInputElement | null;
+    const l2 = document.getElementById('in-l2') as HTMLInputElement | null;
+    const h = document.getElementById('in-h') as HTMLInputElement | null;
+    const tall = document.getElementById('in-tall') as HTMLInputElement | null;
+
+    l?.addEventListener('input', () => {
+      state.L = Number(l.value);
+      render();
+    });
+    l2?.addEventListener('input', () => {
+      state.L2 = Number(l2.value);
+      render();
+    });
+    h?.addEventListener('input', () => {
+      state.H = Number(h.value);
+      render();
+    });
+    tall?.addEventListener('change', () => {
+      state.tall = tall.checked;
+      render();
+    });
+  }
+
+  /* ── export ──────────────────────────────────────────────── */
+  async function downloadImage() {
+    const svg = stage?.querySelector('svg');
+    if (!svg) return;
+    const { min, max, meters, mat } = computePrice();
+    const pal = DATA.palettes.find((p) => p.id === state.palette) ?? DATA.palettes[0];
+
+    const vb = (svg.getAttribute('viewBox') || '0 0 800 600').split(/\s+/).map(Number);
+    const ratio = vb[3] / vb[2];
+    const Wpx = 1400;
+    const Hpx = Math.round(Wpx * ratio);
+    const footer = 132;
+
+    const clone = svg.cloneNode(true) as SVGSVGElement;
+    clone.setAttribute('width', String(Wpx));
+    clone.setAttribute('height', String(Hpx));
+    const xml = new XMLSerializer().serializeToString(clone);
+    const url = URL.createObjectURL(new Blob([xml], { type: 'image/svg+xml;charset=utf-8' }));
+
+    try {
+      if (document.fonts?.ready) await document.fonts.ready;
+      const img = new Image();
+      await new Promise<void>((resolve, reject) => {
+        img.onload = () => resolve();
+        img.onerror = () => reject(new Error('render failed'));
+        img.src = url;
+      });
+
+      const canvas = document.createElement('canvas');
+      canvas.width = Wpx;
+      canvas.height = Hpx + footer;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      ctx.fillStyle = '#FAF8F4';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0, Wpx, Hpx);
+
+      ctx.fillStyle = '#12231F';
+      ctx.fillRect(0, Hpx, Wpx, footer);
+      ctx.direction = 'rtl';
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#FAF8F4';
+      ctx.font = '700 34px "IBM Plex Sans Arabic", sans-serif';
+      ctx.fillText('الصادق للألوميتال', Wpx - 48, Hpx + 54);
+      ctx.font = '400 21px "IBM Plex Sans Arabic", sans-serif';
+      ctx.fillStyle = 'rgba(250,248,244,0.72)';
+      ctx.fillText(`${mat.name} · ${pal.name} · ${meters.toFixed(1)} متر طولي`, Wpx - 48, Hpx + 88);
+      ctx.textAlign = 'left';
+      ctx.font = '700 24px "IBM Plex Sans Arabic", sans-serif';
+      ctx.fillStyle = '#DC855D';
+      ctx.fillText(`${fmt(min)} – ${fmt(max)} ج.م`, 48, Hpx + 66);
+      ctx.font = '400 18px "IBM Plex Sans Arabic", sans-serif';
+      ctx.fillStyle = 'rgba(250,248,244,0.6)';
+      ctx.fillText('01002012422 · المنصورة والدقهلية', 48, Hpx + 96);
+
+      const a = document.createElement('a');
+      a.download = 'elsadek-kitchen-design.png';
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  }
+
+  document.getElementById('plan-download')?.addEventListener('click', () => {
+    downloadImage().catch(() => {});
+  });
+
+  /* ── init ────────────────────────────────────────────────── */
+  buildControls();
+  bindSliders();
+  render();
+</script>

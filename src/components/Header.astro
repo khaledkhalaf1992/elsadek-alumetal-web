@@ -1,101 +1,112 @@
 ---
 import { NAV_LINKS, SITE } from '../data/site';
 import BrandLogo from './BrandLogo.astro';
+import Icon from './Icon.astro';
 const currentPath = Astro.url.pathname;
+
+const isActive = (href: string) =>
+  href === '/' ? currentPath === '/' : currentPath.startsWith(href);
 ---
 
-<header class="sticky top-0 z-50 border-b border-ivory-300/80 bg-white/95 backdrop-blur-md">
+<header class="sticky top-0 z-50 border-b border-charcoal-900/10 bg-ivory-50/90 backdrop-blur-xl">
   <!-- Top Info Strip -->
-  <div class="hidden sm:block bg-charcoal-900 text-ivory-100 text-xs py-1.5">
-    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-      <span>📍 المنصورة والدقهلية — معاينة وتصميم 3D مجاني 100% عند التعاقد</span>
-      <div class="flex items-center gap-4" dir="ltr">
-        <a href={`tel:${SITE.phones.primary}`} class="hover:text-bronze-400 transition">📞 {SITE.phones.primary}</a>
-        <span class="text-charcoal-700">|</span>
-        <a href={`tel:${SITE.phones.secondary}`} class="hover:text-bronze-400 transition">📞 {SITE.phones.secondary}</a>
+  <div class="hidden border-b border-charcoal-900/10 bg-charcoal-950 text-ivory-100/90 md:block">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-1.5 text-[11px] lg:px-8">
+      <p class="flex items-center gap-2">
+        <Icon name="map-pin" class="h-3.5 w-3.5 text-bronze-400" />
+        <span>المنصورة والدقهلية — معاينة هندسية وتصميم 3D قبل التنفيذ</span>
+      </p>
+      <div class="flex items-center gap-5" dir="ltr">
+        <a href={`tel:${SITE.phones.primary}`} class="num flex items-center gap-1.5 transition hover:text-bronze-400">
+          <Icon name="phone" class="h-3.5 w-3.5" />{SITE.phones.primary}
+        </a>
+        <a href={`tel:${SITE.phones.secondary}`} class="num flex items-center gap-1.5 transition hover:text-bronze-400">
+          <Icon name="phone" class="h-3.5 w-3.5" />{SITE.phones.secondary}
+        </a>
       </div>
     </div>
   </div>
 
-  <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
-    <a href="/" class="flex items-center gap-3 group">
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+    <a href="/" class="group flex items-center gap-3" aria-label={`${SITE.name} — الصفحة الرئيسية`}>
       <BrandLogo variant="header" />
-      <div>
-        <div class="text-base sm:text-lg font-extrabold tracking-tight text-charcoal-900">
-          {SITE.name}
-        </div>
-        <div class="text-[11px] font-medium text-charcoal-500">مطابخ ألوميتال • شبابيك UPVC • صيانة</div>
-      </div>
+      <span class="leading-none">
+        <span class="block text-base font-extrabold tracking-tight text-charcoal-950 sm:text-lg">{SITE.name}</span>
+        <span class="mt-1 block text-[10.5px] font-medium tracking-wide text-charcoal-500">
+          مطابخ ألوميتال · شبابيك UPVC · صيانة
+        </span>
+      </span>
     </a>
 
-    <nav class="hidden lg:flex items-center gap-1" aria-label="التنقل الرئيسي">
+    <nav class="hidden items-center gap-0.5 xl:flex" aria-label="التنقل الرئيسي">
       {
-        NAV_LINKS.map((link) => {
-          const active =
-            link.href === '/'
-              ? currentPath === '/'
-              : currentPath.startsWith(link.href);
-          return (
-            <a
-              href={link.href}
-              class:list={[
-                'rounded-lg px-3 py-2 text-sm font-bold transition-colors',
-                active
-                  ? 'bg-bronze-50 text-bronze-600'
-                  : 'text-charcoal-700 hover:bg-ivory-100 hover:text-charcoal-950',
-              ]}
-            >
-              {link.label}
-            </a>
-          );
-        })
+        NAV_LINKS.map((link) => (
+          <a
+            href={link.href}
+            aria-current={isActive(link.href) ? 'page' : undefined}
+            class:list={[
+              'relative rounded-full px-3 py-2 text-[13px] font-bold transition-colors',
+              isActive(link.href)
+                ? 'text-bronze-600'
+                : 'text-charcoal-700 hover:text-charcoal-950',
+            ]}
+          >
+            {link.label}
+            {isActive(link.href) && (
+              <span class="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-bronze-500" />
+            )}
+          </a>
+        ))
       }
     </nav>
 
-    <div class="flex items-center gap-2.5">
-      <a
-        href="/design-3d"
-        class="hidden sm:inline-flex items-center gap-2 rounded-xl bg-bronze-500 px-4 py-2.5 text-sm font-bold text-white shadow-soft transition hover:bg-bronze-600"
-      >
-        <span>احجز تصميم 3D</span>
-        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" />
-        </svg>
+    <div class="flex items-center gap-2">
+      <a href="/kitchen-planner" class="hidden items-center gap-2 rounded-full bg-charcoal-900 px-4 py-2.5 text-[13px] font-bold text-white transition hover:bg-bronze-600 md:inline-flex">
+        <Icon name="ruler" class="h-4 w-4" />
+        <span>صمّم مطبخك</span>
       </a>
 
       <button
         id="mobile-menu-btn"
         type="button"
-        class="lg:hidden rounded-lg border border-ivory-300 bg-ivory-50 p-2 text-charcoal-800 hover:bg-ivory-100"
+        class="rounded-full border border-charcoal-900/15 bg-white p-2.5 text-charcoal-900 transition hover:border-charcoal-900 xl:hidden"
         aria-label="فتح القائمة"
+        aria-controls="mobile-menu"
         aria-expanded="false"
       >
-        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
+        <Icon name="menu" class="h-5 w-5" />
       </button>
     </div>
   </div>
 
   <!-- Mobile Drawer -->
-  <div id="mobile-menu" class="hidden lg:hidden border-t border-ivory-200 bg-white px-4 py-4">
-    <nav class="flex flex-col gap-1.5" aria-label="قائمة الجوال">
+  <div id="mobile-menu" class="hidden border-t border-charcoal-900/10 bg-ivory-50 xl:hidden">
+    <nav class="mx-auto flex max-w-7xl flex-col gap-0.5 px-4 py-3" aria-label="قائمة الجوال">
       {
         NAV_LINKS.map((link) => (
           <a
             href={link.href}
-            class="rounded-lg px-3 py-2.5 text-sm font-bold text-charcoal-800 hover:bg-ivory-100 hover:text-bronze-600"
+            aria-current={isActive(link.href) ? 'page' : undefined}
+            class:list={[
+              'flex items-center justify-between rounded-lg px-3 py-3 text-sm font-bold transition',
+              isActive(link.href)
+                ? 'bg-bronze-50 text-bronze-600'
+                : 'text-charcoal-800 hover:bg-white',
+            ]}
           >
-            {link.label}
+            <span>{link.label}</span>
+            <Icon name="arrow-left" class="h-4 w-4 opacity-40" />
           </a>
         ))
       }
-      <a
-        href="/design-3d"
-        class="mt-2 flex items-center justify-center gap-2 rounded-xl bg-bronze-500 px-4 py-3 text-sm font-bold text-white"
-      >
-        اطلب معاينة وتصميم 3D لمطبخك الآن
-      </a>
+      <div class="mt-2 grid grid-cols-2 gap-2">
+        <a href="/kitchen-planner" class="flex items-center justify-center gap-2 rounded-lg bg-charcoal-900 px-4 py-3 text-sm font-bold text-white">
+          <Icon name="ruler" class="h-4 w-4" /> صمّم مطبخك
+        </a>
+        <a href={`tel:${SITE.phones.primary}`} class="flex items-center justify-center gap-2 rounded-lg border border-charcoal-900/15 bg-white px-4 py-3 text-sm font-bold text-charcoal-900">
+          <Icon name="phone" class="h-4 w-4" /> اتصل بنا
+        </a>
+      </div>
     </nav>
   </div>
 </header>
@@ -106,5 +117,8 @@ const currentPath = Astro.url.pathname;
   btn?.addEventListener('click', () => {
     const isHidden = menu?.classList.toggle('hidden');
     btn.setAttribute('aria-expanded', String(!isHidden));
+    btn.innerHTML = isHidden
+      ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" class="h-5 w-5"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'
+      : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" class="h-5 w-5"><path d="M6 6l12 12M18 6 6 18"/></svg>';
   });
 </script>

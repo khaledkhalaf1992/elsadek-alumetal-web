@@ -1,5 +1,5 @@
 ---
-import SEOHead, { type FAQItem } from '../components/SEOHead.astro';
+import SEOHead, { type FAQItem, type ServiceItem } from '../components/SEOHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import FloatingCTA from '../components/FloatingCTA.astro';
@@ -9,22 +9,51 @@ interface Props {
   title: string;
   description: string;
   ogImage?: string;
+  ogImageAlt?: string;
   faqs?: FAQItem[];
   breadcrumbs?: { name: string; url: string }[];
   noindex?: boolean;
+  service?: ServiceItem;
+  article?: { headline: string; datePublished: string; dateModified?: string };
 }
 
-const { title, description, ogImage, faqs = [], breadcrumbs = [], noindex = false } = Astro.props;
+const {
+  title,
+  description,
+  ogImage,
+  ogImageAlt,
+  faqs = [],
+  breadcrumbs = [],
+  noindex = false,
+  service,
+  article,
+} = Astro.props;
 ---
 
 <!doctype html>
 <html lang="ar" dir="rtl">
   <head>
-    <SEOHead title={title} description={description} ogImage={ogImage} faqs={faqs} breadcrumbs={breadcrumbs} noindex={noindex} />
+    <SEOHead
+      title={title}
+      description={description}
+      ogImage={ogImage}
+      ogImageAlt={ogImageAlt}
+      faqs={faqs}
+      breadcrumbs={breadcrumbs}
+      noindex={noindex}
+      service={service}
+      article={article}
+    />
   </head>
   <body class="min-h-screen flex flex-col bg-ivory-50 text-charcoal-900">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:right-3 focus:z-[60] focus:rounded-lg focus:bg-charcoal-900 focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-white"
+    >
+      تخطَّ إلى المحتوى
+    </a>
     <Header />
-    <main class="flex-1">
+    <main id="main" class="flex-1">
       <slot />
     </main>
     <Footer />

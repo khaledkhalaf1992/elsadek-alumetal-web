@@ -6,14 +6,25 @@ export interface FAQItem {
   a: string;
 }
 
+export interface ServiceItem {
+  name: string;
+  description: string;
+  url: string;
+}
+
 interface Props {
   title: string;
   description: string;
   canonicalPath?: string;
   ogImage?: string;
+  ogImageAlt?: string;
   faqs?: FAQItem[];
   breadcrumbs?: { name: string; url: string }[];
   noindex?: boolean;
+  /** صفحة خدمة: تُضاف سكيما Service مرتبطة بالنشاط */
+  service?: ServiceItem;
+  /** عنوان المقال لسكيما Article (صفحات الأدلة) */
+  article?: { headline: string; datePublished: string; dateModified?: string };
 }
 
 const {
@@ -21,38 +32,154 @@ const {
   description,
   canonicalPath = Astro.url.pathname,
   ogImage = '/images/kitchens/kitchen-wood-white-led-bar.jpg',
+  ogImageAlt = 'مطبخ ألومنيوم مودرن من تنفيذ الصادق للألوميتال في المنصورة',
   faqs = [],
   breadcrumbs = [],
   noindex = false,
+  service,
+  article,
 } = Astro.props;
+
 const canonicalUrl = new URL(canonicalPath, SITE.domain).toString();
 const ogImageUrl = new URL(ogImage, SITE.domain).toString();
+const businessId = `${SITE.domain}/#business`;
 
+/* ── النشاط المحلي: كيان واحد يُعاد استخدامه في كل السكيما ───────────── */
 const localBusinessSchema = {
   '@context': 'https://schema.org',
   '@type': 'HomeAndConstructionBusiness',
+  '@id': businessId,
   name: SITE.name,
-  description: SITE.tagline,
+  legalName: SITE.legalName,
+  description: SITE.description,
   url: SITE.domain,
-  telephone: ['+201002012422', '+201032540808'],
+  image: new URL('/images/kitchens/kitchen-wood-white-led-bar.jpg', SITE.domain).toString(),
+  logo: new URL('/logo-512.png', SITE.domain).toString(),
+  telephone: [`+${SITE.phones.primaryIntl}`, `+${SITE.phones.secondaryIntl}`],
+  priceRange: SITE.priceRange,
+  currenciesAccepted: 'EGP',
+  paymentAccepted: 'Cash, Bank Transfer, InstaPay, Vodafone Cash',
   address: {
     '@type': 'PostalAddress',
-    addressLocality: 'المنصورة',
-    addressRegion: 'الدقهلية',
-    addressCountry: 'EG',
+    addressLocality: SITE.address.locality,
+    addressRegion: SITE.address.region,
+    addressCountry: SITE.address.country,
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: SITE.geo.lat,
+    longitude: SITE.geo.lng,
   },
   areaServed: SITE.serviceAreas.map((area) => ({
     '@type': 'City',
     name: area,
   })),
   sameAs: [SITE.links.facebook, SITE.links.googleMaps],
+  knowsAbout: [
+    'مطابخ ألوميتال',
+    'كلادينج',
+    'دبل فايبر',
+    'شبابيك UPVC',
+    'صيانة مطابخ',
+    'تشطيب صيدليات وعيادات',
+  ],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'خدمات الصادق للألوميتال',
+    itemListElement: [
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'تصميم وتنفيذ مطابخ ألوميتال 3D',
+          url: new URL('/kitchens', SITE.domain).toString(),
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'شبابيك وأبواب ألوميتال و UPVC',
+          url: new URL('/windows-doors', SITE.domain).toString(),
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'صيانة وتعديل ونقل مطابخ',
+          url: new URL('/maintenance-mansoura', SITE.domain).toString(),
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'تشطيب صيدليات وعيادات',
+          url: new URL('/commercial-fitout', SITE.domain).toString(),
+        },
+      },
+    ],
+  },
 };
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${SITE.domain}/#website`,
+  url: SITE.domain,
+  name: SITE.name,
+  inLanguage: SITE.lang,
+  publisher: { '@id': businessId },
+};
+
+const webpageSchema = {
+  '@context': 'https://schema.org',
+  '@type': article ? 'Article' : 'WebPage',
+  '@id': `${canonicalUrl}#webpage`,
+  url: canonicalUrl,
+  name: title,
+  description,
+  inLanguage: SITE.lang,
+  isPartOf: { '@id': `${SITE.domain}/#website` },
+  about: { '@id': businessId },
+  ...(ogImageUrl ? { primaryImageOfPage: { '@type': 'ImageObject', url: ogImageUrl } } : {}),
+  ...(article
+    ? {
+        headline: article.headline,
+        datePublished: article.datePublished,
+        dateModified: article.dateModified ?? article.datePublished,
+        author: { '@type': 'Organization', name: SITE.name, url: SITE.domain },
+        publisher: { '@id': businessId },
+      }
+    : {}),
+};
+
+const serviceSchema = service
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      name: service.name,
+      description: service.description,
+      url: new URL(service.url, SITE.domain).toString(),
+      serviceType: service.name,
+      provider: { '@id': businessId },
+      areaServed: SITE.serviceAreas.map((area) => ({ '@type': 'City', name: area })),
+      offers: {
+        '@type': 'Offer',
+        availability: 'https://schema.org/InStock',
+        priceCurrency: 'EGP',
+        url: new URL(service.url, SITE.domain).toString(),
+      },
+    }
+  : null;
 
 const faqSchema =
   faqs.length > 0
     ? {
         '@context': 'https://schema.org',
         '@type': 'FAQPage',
+        '@id': `${canonicalUrl}#faq`,
         mainEntity: faqs.map((item) => ({
           '@type': 'Question',
           name: item.q,
@@ -69,6 +196,7 @@ const breadcrumbSchema =
     ? {
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
+        '@id': `${canonicalUrl}#breadcrumbs`,
         itemListElement: breadcrumbs.map((crumb, idx) => ({
           '@type': 'ListItem',
           position: idx + 1,
@@ -81,25 +209,37 @@ const breadcrumbSchema =
 
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<meta name="theme-color" content="#12231F" />
 <title>{title}</title>
 <meta name="description" content={description} />
-{noindex && <meta name="robots" content="noindex, nofollow" />}
+<meta
+  name="robots"
+  content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}
+/>
 <link rel="canonical" href={canonicalUrl} />
+<link rel="alternate" hreflang="ar-EG" href={canonicalUrl} />
+<link rel="alternate" hreflang="x-default" href={canonicalUrl} />
 
-<meta property="og:type" content="website" />
-<meta property="og:locale" content="ar_EG" />
+<meta property="og:type" content={article ? 'article' : 'website'} />
+<meta property="og:locale" content={SITE.locale} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonicalUrl} />
 <meta property="og:site_name" content={SITE.name} />
 <meta property="og:image" content={ogImageUrl} />
-<meta property="og:image:alt" content={title} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={ogImageAlt} />
 
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={ogImageUrl} />
+<meta name="twitter:image:alt" content={ogImageAlt} />
+
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -109,5 +249,8 @@ const breadcrumbSchema =
 />
 
 <script type="application/ld+json" set:html={JSON.stringify(localBusinessSchema)} />
+<script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
+<script type="application/ld+json" set:html={JSON.stringify(webpageSchema)} />
+{serviceSchema && <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />}
 {faqSchema && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}
 {breadcrumbSchema && <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />}
