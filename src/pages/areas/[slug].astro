@@ -1,0 +1,213 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Request3DForm from '../../components/Request3DForm.astro';
+import FAQSection from '../../components/FAQSection.astro';
+import { AREA_PAGES } from '../../data/areas';
+import { PORTFOLIO_ITEMS } from '../../data/portfolio';
+import { SITE, whatsappUrl } from '../../data/site';
+
+export function getStaticPaths() {
+  return AREA_PAGES.map((area) => ({
+    params: { slug: area.slug },
+    props: { area },
+  }));
+}
+
+const { area } = Astro.props;
+
+const waMessage = `السلام عليكم، محتاج معاينة مطبخ ألوميتال في ${area.name}`;
+const waHref = whatsappUrl(waMessage);
+
+// Show the three strongest finished projects as local proof.
+const sampleProjects = PORTFOLIO_ITEMS.filter((p) => p.category === 'kitchens').slice(0, 3);
+
+const serviceSchema = {
+  name: `مطابخ ألوميتال وتصميم 3D في ${area.name}`,
+  description: area.metaDescription,
+  url: `/areas/${area.slug}`,
+};
+---
+
+<BaseLayout
+  title={`${area.title} | الصادق للألوميتال`}
+  description={area.metaDescription}
+  service={serviceSchema}
+  faqs={area.faqs}
+  breadcrumbs={[
+    { name: 'الرئيسية', url: '/' },
+    { name: 'مناطق الخدمة', url: '/areas' },
+    { name: area.name, url: `/areas/${area.slug}` },
+  ]}
+>
+  <!-- Hero -->
+  <section class="bg-gradient-to-b from-ivory-100 to-white py-14 border-b border-ivory-300/80">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <nav aria-label="مسار التنقل" class="mb-5 text-xs text-charcoal-500">
+        <a href="/" class="hover:text-bronze-600">الرئيسية</a>
+        <span class="mx-2">/</span>
+        <a href="/areas" class="hover:text-bronze-600">مناطق الخدمة</a>
+        <span class="mx-2">/</span>
+        <span class="text-charcoal-900 font-bold">{area.name}</span>
+      </nav>
+
+      <span class="inline-block rounded-full bg-bronze-50 border border-bronze-400/40 px-4 py-1 text-xs font-bold text-bronze-600">
+        تغطية {area.name} — معاينة ميدانية
+      </span>
+
+      <h1 class="mt-4 text-3xl sm:text-5xl font-black text-charcoal-900 leading-tight">
+        مطابخ ألوميتال وتصميم <span class="text-gradient-bronze">3D</span> في {area.name}
+      </h1>
+
+      <p class="mt-4 max-w-3xl text-base sm:text-lg text-charcoal-700 leading-relaxed">
+        {area.intro}
+      </p>
+
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a
+          href={waHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="rounded-xl bg-bronze-500 px-7 py-3.5 text-sm sm:text-base font-extrabold text-white shadow-soft hover:bg-bronze-600 transition"
+        >
+          احجز معاينة في {area.name} ←
+        </a>
+        <a
+          href="/kitchen-planner"
+          class="rounded-xl border border-charcoal-900/15 bg-white px-7 py-3.5 text-sm sm:text-base font-bold text-charcoal-900 hover:border-bronze-500 transition"
+        >
+          جرّب مخطط المطبخ والتكلفة
+        </a>
+      </div>
+
+      <dl class="mt-8 grid gap-3 sm:grid-cols-3">
+        <div class="rounded-xl border border-ivory-300 bg-white/70 p-4">
+          <dt class="text-xs font-bold text-charcoal-500">وقت المعاينة</dt>
+          <dd class="mt-1 text-sm font-bold text-charcoal-900">{area.leadTime}</dd>
+        </div>
+        <div class="rounded-xl border border-ivory-300 bg-white/70 p-4">
+          <dt class="text-xs font-bold text-charcoal-500">مناطق التغطية</dt>
+          <dd class="mt-1 text-sm font-bold text-charcoal-900">{area.neighborhoods.slice(0, 3).join('، ')}</dd>
+        </div>
+        <div class="rounded-xl border border-ivory-300 bg-white/70 p-4">
+          <dt class="text-xs font-bold text-charcoal-500">للتواصل المباشر</dt>
+          <dd class="mt-1 text-sm font-bold text-charcoal-900" dir="ltr">{SITE.phones.primary}</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- About the city -->
+  <section class="py-14">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 grid gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-7 space-y-4 text-sm sm:text-base text-charcoal-700 leading-relaxed">
+        {area.about.map((paragraph) => <p>{paragraph}</p>)}
+
+        <h2 class="pt-2 text-xl sm:text-2xl font-bold text-charcoal-900">
+          ليه تختارنا في {area.name}؟
+        </h2>
+        <ul class="space-y-3">
+          {
+            area.localReasons.map((reason) => (
+              <li class="rounded-xl border border-ivory-300 bg-white p-4 shadow-soft">
+                <div class="font-bold text-charcoal-900">{reason.title}</div>
+                <p class="mt-1 text-sm text-charcoal-700">{reason.body}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <aside class="lg:col-span-5 space-y-4">
+        <div class="rounded-2xl border border-ivory-300 bg-ivory-50 p-5">
+          <h2 class="text-base font-bold text-charcoal-900">مناطق بنغطيها في {area.name}</h2>
+          <ul class="mt-3 flex flex-wrap gap-2">
+            {
+              area.neighborhoods.map((n) => (
+                <li class="rounded-lg border border-ivory-300 bg-white px-3 py-1.5 text-xs font-bold text-charcoal-700">
+                  {n}
+                </li>
+              ))
+            }
+          </ul>
+          <p class="mt-3 text-xs text-charcoal-500">{area.landmark}</p>
+        </div>
+
+        <div class="rounded-2xl border border-bronze-400/30 bg-bronze-50 p-5">
+          <h2 class="text-base font-bold text-charcoal-900">خطوات الشغل معانا</h2>
+          <ol class="mt-3 space-y-2 text-sm text-charcoal-700 list-decimal list-inside">
+            <li>معاينة ورفع المقاسات الفعلية</li>
+            <li>تصميم 3D تفاعلي تشوفه قبل التنفيذ</li>
+            <li>اعتماد الخامات والألوان</li>
+            <li>تصنيع وتركيب وصيانة بعد التسليم</li>
+          </ol>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Local proof -->
+  <section class="py-14 bg-ivory-100 border-y border-ivory-200">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <h2 class="text-2xl sm:text-3xl font-bold text-charcoal-900">نماذج من شغلنا</h2>
+      <p class="mt-2 text-sm text-charcoal-700">
+        تنفيذات حقيقية على الطبيعة — مش صور من كتالوجات.
+      </p>
+      <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          sampleProjects.map((project) => (
+            <a
+              href="/portfolio"
+              class="group overflow-hidden rounded-2xl border border-ivory-300 bg-white shadow-soft"
+            >
+              <div class="aspect-[4/3] overflow-hidden">
+                <img
+                  src={project.image}
+                  alt={project.alt}
+                  width="800"
+                  height="600"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                />
+              </div>
+              <div class="p-4">
+                <div class="text-xs font-bold text-bronze-600">{project.material}</div>
+                <div class="mt-1 text-sm font-bold text-charcoal-900 leading-snug">{project.title}</div>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Form + FAQ -->
+  <section class="py-14">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <Request3DForm />
+    </div>
+  </section>
+
+  <FAQSection title={`أسئلة عن الخدمة في ${area.name}`} faqs={area.faqs} />
+
+  <!-- Other areas -->
+  <section class="py-14 bg-ivory-50 border-t border-ivory-200">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <h2 class="text-lg font-bold text-charcoal-900">بنخدم كمان في</h2>
+      <ul class="mt-4 flex flex-wrap gap-2">
+        {
+          AREA_PAGES.filter((a) => a.slug !== area.slug).map((a) => (
+            <li>
+              <a
+                href={`/areas/${a.slug}`}
+                class="inline-block rounded-lg border border-ivory-300 bg-white px-4 py-2 text-sm font-bold text-charcoal-700 hover:border-bronze-500 hover:text-bronze-600 transition"
+              >
+                مطابخ ألوميتال في {a.name}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

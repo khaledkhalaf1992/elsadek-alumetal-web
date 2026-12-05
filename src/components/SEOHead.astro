@@ -12,6 +12,13 @@ export interface ServiceItem {
   url: string;
 }
 
+export interface GalleryImage {
+  src: string;
+  caption: string;
+  width?: number;
+  height?: number;
+}
+
 interface Props {
   title: string;
   description: string;
@@ -25,6 +32,10 @@ interface Props {
   service?: ServiceItem;
   /** عنوان المقال لسكيما Article (صفحات الأدلة) */
   article?: { headline: string; datePublished: string; dateModified?: string };
+  /** صور المشاريع لسكيما ImageGallery (يساعد أرشفة الصور في بحث جوجل) */
+  galleryImages?: { src: string; caption: string; width?: number; height?: number }[];
+  /** اسم المعرض في السكيما؛ الافتراضي عنوان الصفحة */
+  galleryName?: string;
 }
 
 const {
@@ -38,6 +49,8 @@ const {
   noindex = false,
   service,
   article,
+  galleryImages = [],
+  galleryName,
 } = Astro.props;
 
 const canonicalUrl = new URL(canonicalPath, SITE.domain).toString();
@@ -205,6 +218,31 @@ const breadcrumbSchema =
         })),
       }
     : null;
+
+// ImageGallery tells Google the page holds a set of real project photos, which
+// is what makes them eligible for Image search and "صور" surfaces.
+const imageGallerySchema =
+  galleryImages.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'ImageGallery',
+        '@id': `${canonicalUrl}#gallery`,
+        name: galleryName ?? title,
+        url: canonicalUrl,
+        isPartOf: { '@id': `${canonicalUrl}#webpage` },
+        about: { '@id': businessId },
+        numberOfItems: galleryImages.length,
+        image: galleryImages.map((img) => ({
+          '@type': 'ImageObject',
+          contentUrl: new URL(img.src, SITE.domain).toString(),
+          name: img.caption,
+          description: img.caption,
+          ...(img.width ? { width: img.width } : {}),
+          ...(img.height ? { height: img.height } : {}),
+          creator: { '@id': businessId },
+        })),
+      }
+    : null;
 ---
 
 <meta charset="UTF-8" />
@@ -254,3 +292,4 @@ const breadcrumbSchema =
 {serviceSchema && <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />}
 {faqSchema && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}
 {breadcrumbSchema && <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />}
+{imageGallerySchema && <script type="application/ld+json" set:html={JSON.stringify(imageGallerySchema)} />}

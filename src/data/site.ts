@@ -61,10 +61,12 @@ export const DEFAULT_WA_MESSAGE =
 export const NAV_LINKS = [
   { label: 'الرئيسية', href: '/' },
   { label: 'مطابخ ألوميتال', href: '/kitchens' },
+  { label: 'الأسعار', href: '/prices' },
   { label: 'شبابيك و UPVC', href: '/windows-doors' },
   { label: 'مخطط المطبخ', href: '/kitchen-planner' },
   { label: 'صيانة مطابخ المنصورة', href: '/maintenance-mansoura' },
   { label: 'صيدليات وعيادات', href: '/commercial-fitout' },
   { label: 'معرض الأعمال', href: '/portfolio' },
+  { label: 'مناطق الخدمة', href: '/areas' },
   { label: 'أدلة المقارنة', href: '/guides' },
 ];

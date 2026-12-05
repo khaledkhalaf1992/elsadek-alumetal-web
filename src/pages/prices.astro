@@ -1,0 +1,220 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Request3DForm from '../components/Request3DForm.astro';
+import FAQSection from '../components/FAQSection.astro';
+import { KITCHEN_MATERIALS } from '../data/materials';
+import { SITE, whatsappUrl } from '../data/site';
+
+const faqs = [
+  {
+    q: 'سعر متر المطبخ الألوميتال كام في مصر؟',
+    a: 'نطاق سعر المتر الطولي عندنا من 3,200 ج.م للدبل فايبر الاقتصادي لحد 6,800 ج.م لشيت الألومنيوم الكامل. السعر بيشمل الهيكل والوحدات والتركيب، وبيتأثر بعدد الأدراج والإكسسوارات والرخام والأجهزة. الرقم النهائي بيتحدد بعد المعاينة ورفع المقاسات.',
+  },
+  {
+    q: 'هل السعر بيشمل التركيب والرخام والأجهزة؟',
+    a: 'السعر بيشمل الهيكل والوحدات والتركيب. الرخام والأجهزة (البوتاجاز والحوض والشفاط) وأي إكسسوارات خاصة بتتحدد في العرض النهائي بعد المعاينة، وبنكتب كل بند بالسعر بوضوح في العقد قبل التنفيذ.',
+  },
+  {
+    q: 'إيه الفرق اللي بيخلي سعر الخامات مختلف؟',
+    a: 'الفروق بتيجي من نوع اللوح وسماكته ومصدره. شيت الألومنيوم الكامل أغلى لأنه ألومنيوم خالص بدون حشو، والكلادينج الطري في الوسط، والدبل فايبر الأرخص لأنه ألواح PVC. الفرق في السعر بيقابله فرق في العمر والصلابة، وبنشرح الفرق على عينات حقيقية قبل الاختيار.',
+  },
+  {
+    q: 'هل فيه تكلفة غير المتر الطولي؟',
+    a: 'المتر الطولي بيغطي الوحدات الأساسية. أي إضافات زي الأدراج الإضافية، الأرفف الزجاجية، إضاءة LED، المفصلات الناعمة، أو تغيير الرخام بتتحسب بشكل منفصل وبتتكتب في العرض قبل التنفيذ. مفيش أي تكلفة مخفية.',
+  },
+  {
+    q: 'الديبوزيت كام وهل بيتخصم؟',
+    a: 'الديبوزيت 750 ج.م قبل المعاينة ورفع المقاسات والتصميم 3D، وبيتخصم بالكامل من قيمة العقد عند التعاقد ويُحسب ضمن مقدم التنفيذ. يعني مش مبلغ إضافي عليك.',
+  },
+  {
+    q: 'هل الأسعار بتتغير مع الوقت؟',
+    a: 'الأسعار المعروضة استرشادية وبتتأثر بتغير أسعار الألومنيوم والمواد الخام في السوق. السعر المثبت في العقد هو اللي بيمشي، ومش بنغيّره بعد التوقيع.',
+  },
+];
+
+const materialSchema = {
+  name: 'أسعار مطابخ الألوميتال بالمتر الطولي',
+  description:
+    'أسعار مطابخ ألوميتال في المنصورة والدقهلية حسب الخامة: شيت ألومنيوم، كلادينج طري، كلادينج قياسي، ودبل فايبر.',
+  url: '/prices',
+};
+
+const waHref = whatsappUrl('السلام عليكم، محتاج أعرف سعر مطبخ ألوميتال مقاسه كذا');
+
+const sorted = [...KITCHEN_MATERIALS].sort((a, b) => b.min - a.min);
+const lowest = Math.min(...KITCHEN_MATERIALS.map((m) => m.min));
+const highest = Math.max(...KITCHEN_MATERIALS.map((m) => m.max));
+
+// Offre catalog: each material becomes a priced Offer so search engines can
+// surface real ranges instead of guessing from prose.
+const offersSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'OfferCatalog',
+  name: 'أسعار مطابخ الألوميتال — الصادق للألوميتال',
+  url: new URL('/prices', SITE.domain).toString(),
+  itemListElement: sorted.map((m) => ({
+    '@type': 'Offer',
+    name: m.name,
+    description: m.description,
+    priceCurrency: 'EGP',
+    priceSpecification: {
+      '@type': 'UnitPriceSpecification',
+      minPrice: m.min,
+      maxPrice: m.max,
+      priceCurrency: 'EGP',
+      unitText: 'المتر الطولي',
+    },
+    availability: 'https://schema.org/InStock',
+    areaServed: SITE.serviceAreas.map((a) => ({ '@type': 'City', name: a })),
+    seller: { '@id': `${SITE.domain}/#business` },
+  })),
+};
+---
+
+<BaseLayout
+  title="أسعار مطابخ الألوميتال بالمتر 2026 | الصادق للألوميتال"
+  description="أسعار مطابخ ألوميتال واضحة بالمتر الطولي: من 3,200 لـ 6,800 ج.م حسب الخامة. تعرف على الفروق ومحتوى السعر بدون تكاليف مخفية."
+  service={materialSchema}
+  faqs={faqs}
+  breadcrumbs={[
+    { name: 'الرئيسية', url: '/' },
+    { name: 'الأسعار', url: '/prices' },
+  ]}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(offersSchema)} />
+
+  <!-- Hero -->
+  <section class="bg-gradient-to-b from-ivory-100 to-white py-14 border-b border-ivory-300/80">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <span class="inline-block rounded-full bg-bronze-50 border border-bronze-400/40 px-4 py-1 text-xs font-bold text-bronze-600">
+        أسعار معلنة — بدون مفاوضات مخفية
+      </span>
+      <h1 class="mt-4 text-3xl sm:text-5xl font-black text-charcoal-900 leading-tight">
+        أسعار مطابخ الألوميتال <span class="text-gradient-bronze">بالمتر الطولي</span>
+      </h1>
+      <p class="mt-4 max-w-3xl text-base sm:text-lg text-charcoal-700 leading-relaxed">
+        من <strong class="num">{lowest.toLocaleString('en-US')}</strong> إلى
+        <strong class="num">{highest.toLocaleString('en-US')}</strong> ج.م للمتر الطولي، حسب الخامة والتشطيب.
+        الأسعار دي استرشادية مبنية على تنفيذ فعلي في المنصورة والدقهلية، والسعر النهائي بيتحدد بعد المعاينة.
+      </p>
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a href={waHref} target="_blank" rel="noopener noreferrer"
+           class="rounded-xl bg-bronze-500 px-7 py-3.5 text-sm sm:text-base font-extrabold text-white shadow-soft hover:bg-bronze-600 transition">
+          اطلب عرض سعر لمطبخك ←
+        </a>
+        <a href="/kitchen-planner"
+           class="rounded-xl border border-charcoal-900/15 bg-white px-7 py-3.5 text-sm sm:text-base font-bold text-charcoal-900 hover:border-bronze-500 transition">
+          احسب تقدير مطبخك في دقيقة
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Price table -->
+  <section class="py-14">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <h2 class="text-2xl sm:text-3xl font-bold text-charcoal-900">نطاق السعر حسب الخامة</h2>
+      <p class="mt-2 text-sm text-charcoal-700">
+        السعر للمتر الطولي ويشمل الهيكل والوحدات والتركيب. الرخام والأجهزة والإكسسوارات الخاصة بتتحدد في العرض النهائي.
+      </p>
+
+      <div class="mt-6 overflow-x-auto rounded-2xl border border-ivory-300 bg-white shadow-soft">
+        <table class="w-full min-w-[720px] text-right text-sm">
+          <thead class="bg-charcoal-900 text-white">
+            <tr>
+              <th scope="col" class="px-5 py-4 font-bold">الخامة</th>
+              <th scope="col" class="px-5 py-4 font-bold">السعر للمتر الطولي</th>
+              <th scope="col" class="px-5 py-4 font-bold">الأنسب لـ</th>
+              <th scope="col" class="px-5 py-4 font-bold">التشطيب</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-ivory-200">
+            {
+              sorted.map((m) => (
+                <tr class="hover:bg-ivory-50 transition">
+                  <th scope="row" class="px-5 py-4 text-right">
+                    <div class="font-bold text-charcoal-900">{m.name}</div>
+                    <div class="mt-0.5 text-xs font-normal text-bronze-600">{m.tierLabel}</div>
+                  </th>
+                  <td class="px-5 py-4 whitespace-nowrap">
+                    <span class="num font-bold text-charcoal-900">
+                      {m.min.toLocaleString('en-US')} – {m.max.toLocaleString('en-US')}
+                    </span>
+                    <span class="text-xs text-charcoal-500"> ج.م/م.ط</span>
+                  </td>
+                  <td class="px-5 py-4 text-charcoal-700">{m.bestFor}</td>
+                  <td class="px-5 py-4 text-charcoal-700">{m.finish}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <p class="mt-3 text-xs text-charcoal-500">
+        * الأسعار استرشادية لسنة 2026 وقابلة للتغيير حسب أسعار المواد الخام. السعر المتفق عليه في العقد هو الملزم.
+      </p>
+
+      <!-- Material detail cards -->
+      <div class="mt-10 grid gap-4 sm:grid-cols-2">
+        {
+          sorted.map((m) => (
+            <article class="rounded-2xl border border-ivory-300 bg-white p-5 shadow-soft">
+              <div class="flex items-start justify-between gap-3">
+                <h3 class="font-bold text-charcoal-900">{m.name}</h3>
+                <span class="shrink-0 rounded-full bg-bronze-50 px-3 py-1 text-[11px] font-bold text-bronze-600">
+                  {m.tierLabel}
+                </span>
+              </div>
+              <p class="mt-2 text-sm text-charcoal-700 leading-relaxed">{m.description}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- What the price includes -->
+  <section class="py-14 bg-ivory-100 border-y border-ivory-200">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 grid gap-8 lg:grid-cols-2">
+      <div class="rounded-2xl border border-ivory-300 bg-white p-6">
+        <h2 class="text-lg font-bold text-charcoal-900">✅ السعر بيشمل</h2>
+        <ul class="mt-3 space-y-2 text-sm text-charcoal-700">
+          <li>• الهيكل والوحدات الأساسية للمتر الطولي</li>
+          <li>• التركيب في الموقع داخل المنصورة والدقهلية</li>
+          <li>• المفصلات والمجاري القياسية</li>
+          <li>• معاينة ورفع مقاسات وتصميم 3D قبل التنفيذ</li>
+          <li>• ضمان على التصنيع والتركيب</li>
+        </ul>
+      </div>
+      <div class="rounded-2xl border border-ivory-300 bg-white p-6">
+        <h2 class="text-lg font-bold text-charcoal-900">➕ بيتحدد بشكل منفصل</h2>
+        <ul class="mt-3 space-y-2 text-sm text-charcoal-700">
+          <li>• الرخام أو الجرانيت</li>
+          <li>• الأجهزة (بوتاجاز، حوض، شفاط)</li>
+          <li>• أدراج إضافية وأرفف زجاجية</li>
+          <li>• إضاءة LED ومفصلات ناعمة</li>
+          <li>• أي إكسسوارات خاصة تطلبها</li>
+        </ul>
+        <p class="mt-3 text-xs text-charcoal-500">
+          كل بند بيتكتب بسعره في العرض قبل التنفيذ — مفيش تكاليف مخفية.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Form -->
+  <section class="py-14">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <h2 class="text-2xl font-bold text-charcoal-900 text-center">عايز رقم دقيق لمطبخك؟</h2>
+      <p class="mt-2 text-center text-sm text-charcoal-700">
+        ابعت المقاس التقريبي وهنرد عليك بعرض سعر واضح.
+      </p>
+      <div class="mt-6">
+        <Request3DForm defaultService="تصميم وتنفيذ مطبخ ألوميتال 3D" />
+      </div>
+    </div>
+  </section>
+
+  <FAQSection title="أسئلة عن الأسعار" faqs={faqs} />
+</BaseLayout>

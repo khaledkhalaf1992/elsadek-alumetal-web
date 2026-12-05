@@ -1,5 +1,6 @@
 ---
 import { SITE } from '../data/site';
+import { AREA_PAGES } from '../data/areas';
 import BrandLogo from './BrandLogo.astro';
 import Icon from './Icon.astro';
 ---
@@ -55,6 +56,7 @@ import Icon from './Icon.astro';
         <h2 class="mb-4 text-[11px] font-bold tracking-[0.16em] text-bronze-400">أدلة وأدوات</h2>
         <ul class="space-y-2.5 text-sm text-ivory-300/75">
           <li><a href="/kitchen-planner" class="transition hover:text-white">مخطّط المطبخ بالمقاسات</a></li>
+          <li><a href="/prices" class="transition hover:text-white">أسعار المطابخ بالمتر</a></li>
           <li><a href="/guides/cladding-vs-fiber" class="transition hover:text-white">الكلادينج أم الفايبر؟</a></li>
           <li><a href="/guides/alumetal-vs-hdf" class="transition hover:text-white">ألوميتال أم HDF؟</a></li>
           <li><a href="/guides/alumetal-vs-upvc" class="transition hover:text-white">ألوميتال أم UPVC؟</a></li>
@@ -77,6 +79,15 @@ import Icon from './Icon.astro';
         <p class="text-xs leading-relaxed text-ivory-300/55">
           نخدم {SITE.serviceAreas.slice(0, 6).join(' · ')} وجميع مراكز الدقهلية.
         </p>
+        <ul class="flex flex-wrap gap-x-3 gap-y-1.5 text-[11px] text-ivory-300/60">
+          {AREA_PAGES.slice(0, 6).map((area) => (
+            <li>
+              <a href={`/areas/${area.slug}`} class="transition hover:text-bronze-400">
+                {area.name}
+              </a>
+            </li>
+          ))}
+        </ul>
         <a
           href={SITE.links.studioPortal}
           target="_blank"

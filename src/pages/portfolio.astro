@@ -6,12 +6,33 @@ import { PORTFOLIO_ITEMS } from '../data/portfolio';
 import { SITE } from '../data/site';
 
 const galleryDir = path.join(process.cwd(), 'public', 'images', 'gallery');
+const thumbsDir = path.join(galleryDir, 'thumbs');
+const fullDir = path.join(galleryDir, 'full');
+
+const has = (dir, base) => fs.existsSync(path.join(dir, `${base}.webp`));
+
+// The Facebook archive: full-size JPEG originals plus WebP derivatives built by
+// `npm run images:optimize`. Tiles use the 400px thumbnail, links open the
+// 1400px version, and the untouched original stays as the final fallback.
 const allGalleryPhotos = fs.existsSync(galleryDir)
   ? fs
       .readdirSync(galleryDir)
       .filter((f) => /\.(jpg|jpeg|png|webp)$/i.test(f))
       .sort()
-      .map((f) => `/images/gallery/${f}`)
+      .map((f) => {
+        const base = f.replace(/\.(jpg|jpeg|png|webp)$/i, '');
+        return {
+          thumb: has(thumbsDir, base)
+            ? `/images/gallery/thumbs/${base}.webp`
+            : `/images/gallery/${f}`,
+          full: has(fullDir, base)
+            ? `/images/gallery/full/${base}.webp`
+            : `/images/gallery/${f}`,
+          original: `/images/gallery/${f}`,
+          index: 0,
+        };
+      })
+      .map((photo, index) => ({ ...photo, index }))
   : [];
 
 const categories = [
@@ -22,11 +43,22 @@ const categories = [
   { id: 'maintenance', label: 'صيانة ونقل' },
   { id: 'commercial', label: 'صيدليات وعيادات' },
 ];
+
+// Schema only carries a representative slice: Google accepts a gallery of
+// many items, but 169 ImageObjects inflate the page for no ranking gain.
+const gallerySchemaImages = allGalleryPhotos.slice(0, 24).map((photo, idx) => ({
+  src: photo.thumb,
+  caption: `مطبخ أو تشطيب ألوميتال من تنفيذ الصادق للألوميتال بالمنصورة — صورة ${idx + 1}`,
+  width: 400,
+  height: 400,
+}));
 ---
 
 <BaseLayout
   title="معرض أعمال الصادق للألوميتال: صور وروابط 3D"
   description="تصفح نماذج حقيقية من مطابخ الألوميتال، المساحات الصغيرة، شبابيك الـ UPVC، وصيانة المطابخ وتشطيب الصيدليات بالمنصورة مع روابط المعاينة 3D."
+  galleryImages={gallerySchemaImages}
+  galleryName="معرض أعمال الصادق للألوميتال بالمنصورة — مطابخ وشبابيك وتشطيبات"
   breadcrumbs={[
     { name: 'الرئيسية', url: '/' },
     { name: 'معرض الأعمال', url: '/portfolio' },
@@ -162,20 +194,24 @@ const categories = [
 
       <div id="full-gallery-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
         {
-          allGalleryPhotos.map((src, idx) => (
+          allGalleryPhotos.map((photo) => (
             <a
-              href={src}
+              href={photo.full}
               target="_blank"
               rel="noopener noreferrer"
+              data-original={photo.original}
               class:list={[
                 'gallery-archive-item group relative aspect-square overflow-hidden rounded-xl border border-ivory-300 bg-white shadow-soft',
-                idx >= 24 ? 'hidden' : '',
+                photo.index >= 24 ? 'hidden' : '',
               ]}
             >
               <img
-                src={src}
-                alt={`عمل من تنفيذ الصادق للألوميتال رقم ${idx + 1}`}
+                src={photo.thumb}
+                alt={`مطبخ أو تشطيب ألوميتال من تنفيذ الصادق للألوميتال بالمنصورة — صورة ${photo.index + 1}`}
+                width="400"
+                height="400"
                 loading="lazy"
+                decoding="async"
                 class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
               />
             </a>
@@ -206,6 +242,104 @@ const categories = [
     });
     showAllBtn.remove();
   });
+
+  // Lightbox for the Facebook archive: keeps visitors on the page instead of
+  // bouncing them to a bare image URL, and lets them step through all photos.
+  const archiveItems = Array.from(
+    document.querySelectorAll<HTMLAnchorElement>('.gallery-archive-item'),
+  );
+
+  if (archiveItems.length > 0) {
+    const overlay = document.createElement('div');
+    overlay.id = 'gallery-lightbox';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-label', 'عارض صور أعمال الصادق للألوميتال');
+    overlay.className =
+      'fixed inset-0 z-[100] hidden items-center justify-center bg-charcoal-900/95 p-4 backdrop-blur-sm';
+    overlay.innerHTML = `
+      <button type="button" data-close class="absolute top-4 left-4 rounded-full bg-white/10 p-3 text-white hover:bg-white/20" aria-label="إغلاق">✕</button>
+      <button type="button" data-prev class="absolute right-4 top-1/2 -translate-y-1/2 rounded-full bg-white/10 p-4 text-2xl text-white hover:bg-white/20" aria-label="السابق">›</button>
+      <button type="button" data-next class="absolute left-4 top-1/2 -translate-y-1/2 rounded-full bg-white/10 p-4 text-2xl text-white hover:bg-white/20" aria-label="التالي">‹</button>
+      <figure class="flex max-h-full flex-col items-center gap-3">
+        <img data-img src="" alt="" class="max-h-[80vh] w-auto max-w-full rounded-xl object-contain shadow-2xl" />
+        <figcaption data-caption class="text-center text-sm text-white/80"></figcaption>
+      </figure>
+      <a data-original-link href="#" target="_blank" rel="noopener noreferrer"
+         class="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-lg bg-white/10 px-4 py-2 text-xs text-white/80 hover:bg-white/20">
+        فتح بالحجم الأصلي ↗
+      </a>`;
+    document.body.appendChild(overlay);
+
+    const imgEl = overlay.querySelector('[data-img]') as HTMLImageElement;
+    const captionEl = overlay.querySelector('[data-caption]') as HTMLElement;
+    const originalLink = overlay.querySelector('[data-original-link]') as HTMLAnchorElement;
+    let current = 0;
+
+    const visibleItems = () => archiveItems.filter((el) => !el.classList.contains('hidden'));
+
+    const render = () => {
+      const items = visibleItems();
+      if (items.length === 0) return;
+      current = ((current % items.length) + items.length) % items.length;
+      const item = items[current];
+      const img = item.querySelector('img');
+      imgEl.src = item.getAttribute('href') || '';
+      imgEl.alt = img?.getAttribute('alt') || '';
+      captionEl.textContent = `${current + 1} من ${items.length}`;
+      originalLink.href = item.dataset.original || item.getAttribute('href') || '#';
+    };
+
+    const open = (index: number) => {
+      current = index;
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      render();
+      (overlay.querySelector('[data-close]') as HTMLElement)?.focus();
+    };
+
+    const close = () => {
+      overlay.classList.add('hidden');
+      overlay.classList.remove('flex');
+      document.body.style.overflow = '';
+    };
+
+    archiveItems.forEach((item) => {
+      item.addEventListener('click', (event) => {
+        // Keep the plain link working when JS is available but the tap is a
+        // deliberate ctrl/cmd-click to open in a new tab.
+        if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+        event.preventDefault();
+        open(visibleItems().indexOf(item));
+      });
+    });
+
+    overlay.querySelector('[data-close]')?.addEventListener('click', close);
+    overlay.querySelector('[data-prev]')?.addEventListener('click', () => {
+      current -= 1;
+      render();
+    });
+    overlay.querySelector('[data-next]')?.addEventListener('click', () => {
+      current += 1;
+      render();
+    });
+    overlay.addEventListener('click', (event) => {
+      if (event.target === overlay) close();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (overlay.classList.contains('hidden')) return;
+      if (event.key === 'Escape') close();
+      if (event.key === 'ArrowRight') {
+        current -= 1;
+        render();
+      }
+      if (event.key === 'ArrowLeft') {
+        current += 1;
+        render();
+      }
+    });
+  }
 </script>
 
 <script>
