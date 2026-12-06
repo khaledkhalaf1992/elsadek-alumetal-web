@@ -3,6 +3,26 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Request3DForm from '../components/Request3DForm.astro';
 import Design3DShowcase from '../components/Design3DShowcase.astro';
 import FreeDesignOffer from '../components/FreeDesignOffer.astro';
+import FAQSection from '../components/FAQSection.astro';
+const faqs = [
+  {
+    q: 'التصميم 3D بفلوس ولا مجاني؟',
+    a: 'الديبوزيت 750 ج.م مقابل المعاينة ورفع المقاسات والتصميم، وبيتخصم بالكامل من قيمة العقد عند التعاقد. يعني لو كملت معانا التصميم مجاني فعلياً، ومش بتدفع مبلغ زيادة.',
+  },
+  {
+    q: 'التصميم بيوصلي إزاي وبعد قد إيه؟',
+    a: 'بعد المعاينة ورفع المقاسات، بنبعت رابط المعاينة التفاعلي على واتساب — تفتحه من الموبايل وتلف المطبخ من كل زاوية وتشوف الألوان والخامات قبل التصنيع.',
+  },
+  {
+    q: 'أقدر أعدّل التصميم بعد ما أشوفه؟',
+    a: 'أيوه. التعديلات مفتوحة في مرحلة التصميم قبل بدء التصنيع — تغيير الألوان أو توزيع الوحدات أو نوع الخامة. بنفضل نعدّل في التصميم بدل ما نعدّل بعد التصنيع.',
+  },
+  {
+    q: 'الفورم بيرسل بياناتي فين؟',
+    a: 'البيانات بتتحول لرسالة واتساب جاهزة بتفتحها بنفسك وتبعتاها من رقمك — مفيش تسجيل ولا قاعدة بيانات على الموقع، ومفيش رسائل تسويقية من غير موافقتك.',
+  },
+] as const;
+
 ---
 
 <BaseLayout
@@ -14,6 +34,7 @@ import FreeDesignOffer from '../components/FreeDesignOffer.astro';
       'معاينة ورفع مقاسات وتصميم 3D تفاعلي للمطبخ في المنصورة والدقهلية، تشوف المطبخ وتلفّه قبل التصنيع.',
     url: '/design-3d',
   }}
+  faqs={[...faqs]}
   breadcrumbs={[
     { name: 'الرئيسية', url: '/' },
     { name: 'اطلب تصميم 3D', url: '/design-3d' },
@@ -40,4 +61,6 @@ import FreeDesignOffer from '../components/FreeDesignOffer.astro';
   </section>
 
   <Design3DShowcase />
+
+  <FAQSection title="أسئلة عن المعاينة والتصميم" faqs={[...faqs]} />
 </BaseLayout>

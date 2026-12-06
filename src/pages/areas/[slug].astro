@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { galleryImage } from '../../lib/gallery';
 import Request3DForm from '../../components/Request3DForm.astro';
 import FAQSection from '../../components/FAQSection.astro';
 import { AREA_PAGES } from '../../data/areas';
@@ -161,7 +162,7 @@ const serviceSchema = {
             >
               <div class="aspect-[4/3] overflow-hidden">
                 <img
-                  src={project.image}
+                  src={galleryImage(project.image)}
                   alt={project.alt}
                   width="800"
                   height="600"

@@ -4,6 +4,8 @@ import path from 'node:path';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { PORTFOLIO_ITEMS } from '../data/portfolio';
 import { SITE } from '../data/site';
+import { galleryImage } from '../lib/gallery';
+import FAQSection from '../components/FAQSection.astro';
 
 const galleryDir = path.join(process.cwd(), 'public', 'images', 'gallery');
 const thumbsDir = path.join(galleryDir, 'thumbs');
@@ -46,6 +48,25 @@ const categories = [
 
 // Schema only carries a representative slice: Google accepts a gallery of
 // many items, but 169 ImageObjects inflate the page for no ranking gain.
+const faqs = [
+  {
+    q: 'صور المعرض دي صور حقيقية ولا تصميمات؟',
+    a: 'الصور من أعمال منفذة على الطبيعة في المنصورة والدقهلية — مطابخ وشبابيك وتشطيبات صيدليات وعيادات. التصميمات 3D بتتعرض بشكل منفصل في منصة المعاينة.',
+  },
+  {
+    q: 'أقدر أشوف مشروع كامل من الأول للآخر؟',
+    a: 'أيوه، فيه مشروعات ليها رابط معاينة 3D تفاعلي تشوف فيها التصميم والتفاصيل. اطلب الرابط على واتساب لو مشروع معين عاجبك.',
+  },
+  {
+    q: 'المشروع اللي عاجبني ده ينفع بنفس السعر؟',
+    a: 'السعر بيعتمد على المساحة والخامة والتشطيب، مش على شكل الصورة. ابعت صورة المشروع ومقاس المكان في واتساب وهنرد عليك بنطاق سعر واقعي.',
+  },
+  {
+    q: 'بتنفذوا بره المنصورة؟',
+    a: 'بنغطي المنصورة ومراكز الدقهلية. المشروعات البعيدة بتتحدد حسب الحجم والمسافة — كلمنا قبل ما تحجز معاينة.',
+  },
+] as const;
+
 const gallerySchemaImages = allGalleryPhotos.slice(0, 24).map((photo, idx) => ({
   src: photo.thumb,
   caption: `مطبخ أو تشطيب ألوميتال من تنفيذ الصادق للألوميتال بالمنصورة — صورة ${idx + 1}`,
@@ -58,6 +79,7 @@ const gallerySchemaImages = allGalleryPhotos.slice(0, 24).map((photo, idx) => ({
   title="معرض أعمال الصادق للألوميتال: صور وروابط 3D"
   description="تصفح نماذج حقيقية من مطابخ الألوميتال، المساحات الصغيرة، شبابيك الـ UPVC، وصيانة المطابخ وتشطيب الصيدليات بالمنصورة مع روابط المعاينة 3D."
   galleryImages={gallerySchemaImages}
+  faqs={[...faqs]}
   galleryName="معرض أعمال الصادق للألوميتال بالمنصورة — مطابخ وشبابيك وتشطيبات"
   breadcrumbs={[
     { name: 'الرئيسية', url: '/' },
@@ -120,7 +142,7 @@ const gallerySchemaImages = allGalleryPhotos.slice(0, 24).map((photo, idx) => ({
               <div>
                 <div class="relative aspect-[4/3] overflow-hidden border-b border-ivory-300/80 bg-ivory-100">
                   <img
-                    src={item.image}
+                    src={galleryImage(item.image)}
                     alt={item.alt}
                     width="800"
                     height="600"
@@ -235,6 +257,8 @@ const gallerySchemaImages = allGalleryPhotos.slice(0, 24).map((photo, idx) => ({
       )}
     </div>
   </section>
+
+  <FAQSection title="أسئلة عن المعرض والتنفيذ" faqs={[...faqs]} />
 </BaseLayout>
 
 <script>
