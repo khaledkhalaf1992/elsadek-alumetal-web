@@ -8,6 +8,9 @@ export default defineConfig({
     tailwind(),
     sitemap({
       filter: (page) => !page.includes('/warranty/'),
+      // lastmod tells Google which URLs actually changed on this deploy, so it
+      // re-crawls those first instead of re-reading all 26.
+      lastmod: new Date(),
       // Priority/sitemap hints: city landing pages are the commercial entries,
       // the gallery carries the image inventory.
       serialize(item) {

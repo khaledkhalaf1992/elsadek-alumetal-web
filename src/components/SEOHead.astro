@@ -88,6 +88,15 @@ const localBusinessSchema = {
     name: area,
   })),
   sameAs: [SITE.links.facebook, SITE.links.googleMaps],
+  contactPoint: [
+    {
+      '@type': 'ContactPoint',
+      telephone: `+${SITE.phones.primaryIntl}`,
+      contactType: 'customer service',
+      areaServed: 'EG',
+      availableLanguage: ['ar', 'en'],
+    },
+  ],
   knowsAbout: [
     'مطابخ ألوميتال',
     'كلادينج',
