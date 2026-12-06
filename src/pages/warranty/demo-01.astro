@@ -142,7 +142,7 @@ const passport = {
           {
             passport.photos.map((photo) => (
               <div class="overflow-hidden rounded-xl border border-ivory-200 bg-ivory-50">
-                <img src={photo.src} alt={photo.caption} class="aspect-[4/3] w-full object-cover" />
+                <img src={photo.src} alt={photo.caption} width="800" height="600" loading="lazy" decoding="async" class="aspect-[4/3] w-full object-cover" />
                 <div class="p-3 text-xs font-semibold text-charcoal-700">{photo.caption}</div>
               </div>
             ))
@@ -210,7 +210,7 @@ const passport = {
             <!-- QR Body -->
             <div class="p-4 space-y-2.5 bg-ivory-50">
               <div class="mx-auto w-40 rounded-xl border border-ivory-300 bg-white p-2 shadow-soft">
-                <img src="/qr-demo-01.png" alt="رمز QR لصفحة ضمان المطبخ" class="w-full h-auto" />
+                <img src="/qr-demo-01.png" alt="رمز QR لصفحة ضمان المطبخ" width="600" height="600" loading="lazy" decoding="async" class="w-full h-auto" />
               </div>
               <div class="text-xs font-extrabold text-charcoal-900">
                 امسح الكود لتفاصيل الضمان وطلب الصيانة
