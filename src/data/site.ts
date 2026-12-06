@@ -68,5 +68,7 @@ export const NAV_LINKS = [
   { label: 'صيدليات وعيادات', href: '/commercial-fitout' },
   { label: 'معرض الأعمال', href: '/portfolio' },
   { label: 'مناطق الخدمة', href: '/areas' },
+  { label: 'تواصل معنا', href: '/contact' },
+  { label: 'عن الورشة', href: '/about' },
   { label: 'أدلة المقارنة', href: '/guides' },
 ];

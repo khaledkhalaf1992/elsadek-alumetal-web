@@ -25,6 +25,8 @@
 - [تصميم 3D](https://elsadek-alumetal-web.pages.dev/design-3d): طلب معاينة وتصميم 3D تفاعلي لمطبخك.
 - [مخطط المطبخ بالمقاسات](https://elsadek-alumetal-web.pages.dev/kitchen-planner): أداة تفاعلية لتحديد مقاسات المطبخ وتقدير التكلفة مبدئياً.
 - [الأسعار بالمتر الطولي](https://elsadek-alumetal-web.pages.dev/prices): نطاق أسعار كل خامة (3,200–6,800 ج.م) وما يشمله السعر.
+- [تواصل وحجز معاينة](https://elsadek-alumetal-web.pages.dev/contact): واتساب وهاتف وخريطة، وفورم طلب معاينة.
+- [عن الورشة](https://elsadek-alumetal-web.pages.dev/about): خطوات الشغل وقواعد التعاقد والتغطية الجغرافية.
 
 ## مناطق الخدمة
 
@@ -52,3 +54,8 @@
 - الأسعار المذكورة استرشادية وتتغير حسب المقاسات والخامة ومستوى التشطيب.
 - التغطية تشمل المنصورة وجميع مراكز الدقهلية.
 - للتواصل والحجز: واتساب على 01002012422.
+
+## صفحات قانونية
+
+- [سياسة الخصوصية](https://elsadek-alumetal-web.pages.dev/privacy)
+- [شروط الاستخدام](https://elsadek-alumetal-web.pages.dev/terms)

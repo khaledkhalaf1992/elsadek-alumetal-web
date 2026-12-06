@@ -18,18 +18,26 @@ export default defineConfig({
         if (path.startsWith('/areas/') && path !== '/areas/') {
           return { ...item, changefreq: 'monthly', priority: 0.9 };
         }
-        if (['/kitchens', '/windows-doors', '/maintenance-mansoura', '/kitchen-planner'].includes(path)) {
+        if (['/kitchens', '/windows-doors', '/maintenance-mansoura', '/kitchen-planner', '/prices'].includes(path)) {
           return { ...item, changefreq: 'monthly', priority: 0.85 };
         }
-        if (path === '/portfolio') {
-          return { ...item, changefreq: 'weekly', priority: 0.8 };
+        if (path === '/areas') {
+          return { ...item, changefreq: 'monthly', priority: 0.8 };
+        }
+        if (path === '/portfolio' || path === '/design-3d' || path === '/contact') {
+          return { ...item, changefreq: 'monthly', priority: 0.8 };
         }
         return { ...item, changefreq: 'monthly', priority: 0.6 };
       },
     }),
   ],
   output: 'static',
+  // Emit /path/index.html but advertise /path everywhere (canonical + internal
+  // links), so crawlers never see two URLs for one page. Cloudflare Pages
+  // serves /path directly without a redirect.
+  trailingSlash: 'never',
   build: {
+    format: 'directory',
     inlineStylesheets: 'auto',
   },
 });
