@@ -80,8 +80,10 @@ function optimize(body,path){
   const local={
     '@type':'HomeAndConstructionBusiness','@id':businessId,name:'الصادق للألوميتال',url:origin+'/',
     telephone:['+201002012422','+201032540808'],
-    address:{'@type':'PostalAddress',streetAddress:'شارع مصطفى عبدالرازق',addressLocality:'المنصورة',addressRegion:'الدقهلية',addressCountry:'EG'},
-    sameAs:[facebook],hasMap:maps
+    address:{'@type':'PostalAddress',streetAddress:'شارع مصطفى عبدالرازق',addressLocality:'المنصورة',addressRegion:'الدقهلية',postalCode:'7661056',addressCountry:'EG'},
+    sameAs:[facebook],hasMap:maps,
+    priceRange:'مطابخ: 3,200–6,800 ج.م للمتر الطولي تقديريًا',
+    image:origin+'/images/kitchens/kitchen-wood-white-led-bar.jpg'
   };
   const visit=node=>{
     if(!node||typeof node!=='object')return;
@@ -112,7 +114,21 @@ function optimize(body,path){
   if(!kinds.has('WebPage')&&!kinds.has('CollectionPage')&&!kinds.has('Article')){
     const kind=['/guides/','/portfolio/'].includes(path)?'CollectionPage':path.split('/').length>3?'Article':'WebPage';
     const entry={'@type':kind,'@id':url+'#webpage',url,name:title,description,inLanguage:'ar-EG',publisher:provider};
-    if(kind==='Article')Object.assign(entry,{headline:title,author:provider});
+    if(kind==='Article'){
+      const windowGuide=path==='/guides/alumetal-vs-upvc/';
+      const photo=windowGuide?'/images/windows-doors/win-upvc-double-casement-open.jpg':'/images/kitchens/kitchen-white-smoked-glass-washer.jpg';
+      const caption=windowGuide?'شباك UPVC مفصلي بضلفتين وسلك من أعمال الصادق':'مطبخ كلادينج أبيض بزجاج فاميه من أعمال الصادق';
+      Object.assign(entry,{headline:title,author:provider,image:origin+photo});
+      if(!body.includes(photo)&&path.startsWith('/kitchens/')){
+        const src=body.match(/<img\b[^>]*\bsrc="(\/images\/kitchens\/[^"]+)"/i)?.[1];
+        if(src)entry.image=origin+src;
+      }
+      if(!body.includes(photo)&&path.startsWith('/guides/')){
+        const figure='<figure style="margin:1.5rem auto;max-width:660px"><img src="'+photo+'" alt="'+caption+'" width="660" height="330" style="width:100%;height:auto;max-height:330px;object-fit:cover;border-radius:14px"><figcaption style="font-size:.9rem;margin-top:.4rem">'+caption+'</figcaption></figure>';
+        if(body.includes('</article>'))body=body.replace('</article>',figure+'</article>');
+        else body=body.replace('</main>',figure+'</main>');
+      }
+    }
     extra.push(entry);
   }
   const services={'/kitchens/':'تصميم وتنفيذ مطابخ ألوميتال','/design-3d/':'معاينة وتصميم مطابخ ثلاثي الأبعاد','/windows-doors/':'تركيب الشبابيك والأبواب','/maintenance-mansoura/':'صيانة ونقل المطابخ','/commercial-fitout/':'تجهيز الصيدليات والعيادات والمحلات'};
