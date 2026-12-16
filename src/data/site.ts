@@ -4,7 +4,7 @@ export const SITE = {
   tagline: 'تصميم وتنفيذ مطابخ الألوميتال والشبابيك والـ UPVC بأعلى معايير الدقة في المنصورة والدقهلية',
   description:
     'تصميم وتنفيذ مطابخ ألوميتال وشبابيك UPVC وصيانة مطابخ في المنصورة والدقهلية، بمعاينة هندسية وتصميم 3D قبل التنفيذ.',
-  domain: 'https://elsadek-alumetal-web.pages.dev',
+  domain: 'https://elsadek.mansoura.city',
   locale: 'ar_EG',
   lang: 'ar',
   location: 'المنصورة، الدقهلية، مصر',

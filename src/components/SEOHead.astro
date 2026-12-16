@@ -53,7 +53,11 @@ const {
   galleryName,
 } = Astro.props;
 
-const canonicalUrl = new URL(canonicalPath, SITE.domain).toString();
+const canonical = new URL(canonicalPath, SITE.domain);
+if (!canonical.pathname.endsWith('/') && !canonical.pathname.split('/').pop()?.includes('.')) {
+  canonical.pathname += '/';
+}
+const canonicalUrl = canonical.toString();
 const ogImageUrl = new URL(ogImage, SITE.domain).toString();
 const businessId = `${SITE.domain}/#business`;
 
